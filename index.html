@@ -1,0 +1,1621 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nicole Sebastiani — Conversational AI Designer</title>
+<meta name="description" content="Diseño cómo conversa la IA. Agentes de voz, UX conversacional y research.">
+<meta name="theme-color" content="#E07C8E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Geist+Mono:wght@400;600&family=Instrument+Serif:ital@0;1&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --floral:#FFF8F1; --lavender:#D3EDE6; --peri:#E07C8E; --wisteria:#D33243; --aqua:#A9BF53;
+  --ink:#173B37; --ink-soft:#4A6763; --line:rgba(23,59,55,.14);
+  --display:'Geist',system-ui,sans-serif; --mono:'Geist Mono',ui-monospace,monospace; --serif:'Instrument Serif',Georgia,serif; --hand:'Caveat',cursive;
+  --chat-w:380px; --r:22px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--display);color:var(--ink);background:var(--floral);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+.mono{font-family:var(--mono)}
+.star{display:inline-block;width:1em;height:1em;background:currentColor;clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%)}
+:focus-visible{outline:3px solid var(--wisteria);outline-offset:3px;border-radius:6px}
+
+/* ---------- LAYOUT ---------- */
+.app{display:grid;grid-template-columns:var(--chat-w) 1fr;min-height:100vh}
+.chat{position:sticky;top:0;height:100vh;padding:14px;z-index:20}
+main{min-width:0}
+
+/* ---------- CHAT (home) ---------- */
+.phone{height:100%;border-radius:28px;display:flex;flex-direction:column;overflow:hidden;
+  background:linear-gradient(160deg,#A0D8CD,#3B9890 60%,#718804);box-shadow:0 20px 50px -20px rgba(23,59,55,.45)}
+.chat-head{display:flex;align-items:center;gap:12px;padding:16px 18px;background:rgba(247,244,234,.55);backdrop-filter:blur(10px)}
+.avatar{width:44px;height:44px;border-radius:50%;background:var(--floral);display:grid;place-items:center;flex:none;position:relative}
+.nk-face{background:radial-gradient(circle at 50% 40%,#fff,var(--aqua));overflow:visible}
+.nk-face .clip{width:100%;height:100%;border-radius:50%;overflow:hidden;display:block}
+.nk-face svg{width:100%;height:100%;display:block}
+.avatar::after{content:"";position:absolute;right:0;bottom:2px;width:10px;height:10px;border-radius:50%;background:#3fbf7f;border:2px solid var(--floral)}
+.chat-head b{display:block;font-size:16px}
+.chat-head small{font-family:var(--mono);font-size:11px;color:var(--ink-soft)}
+.msgs{flex:1;overflow-y:auto;padding:16px 14px;display:flex;flex-direction:column;gap:8px;scrollbar-width:thin}
+.msg{max-width:86%;padding:10px 13px 6px;border-radius:16px;font-size:14.5px;line-height:1.4;animation:pop .35s cubic-bezier(.2,1.4,.4,1) both}
+.msg time{display:block;text-align:right;font-family:var(--mono);font-size:9.5px;opacity:.55;margin-top:3px}
+.msg.fb{background:var(--floral);border-bottom-left-radius:4px;align-self:flex-start}
+.msg.fm{background:var(--ink);color:var(--floral);border-bottom-right-radius:4px;align-self:flex-end}
+.msg.file{padding:8px;width:240px}
+.file-card{display:flex;gap:10px;align-items:center;background:var(--lavender);border-radius:12px;padding:10px;text-decoration:none}
+.file-ico{width:34px;height:42px;border-radius:6px;background:var(--wisteria);color:var(--floral);font:600 10px var(--mono);display:grid;place-items:end center;padding-bottom:5px;clip-path:polygon(0 0,70% 0,100% 22%,100% 100%,0 100%)}
+.file-card small{display:block;font-family:var(--mono);font-size:10px;color:var(--ink-soft)}
+.typing{display:flex;gap:4px;padding:14px}
+.typing i{width:7px;height:7px;border-radius:50%;background:var(--ink-soft);animation:dot 1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+.chips{display:flex;flex-wrap:wrap;gap:6px;padding:8px 14px 4px}
+.chip{background:rgba(247,244,234,.8);border:1.5px solid var(--floral);padding:7px 12px;border-radius:99px;font-size:13px;font-weight:600;transition:.2s}
+.chip:hover{background:var(--ink);color:var(--floral);border-color:var(--ink);transform:translateY(-2px)}
+.chip[disabled]{opacity:.35;pointer-events:none}
+.compose{display:flex;gap:8px;padding:10px 14px 16px}
+.compose input{flex:1;min-width:0;border:0;border-radius:99px;padding:12px 16px;background:var(--floral);font:14px var(--display);color:var(--ink)}
+.compose button{width:42px;height:42px;border-radius:50%;background:var(--ink);color:var(--floral);display:grid;place-items:center;flex:none}
+@keyframes pop{from{opacity:0;transform:translateY(8px) scale(.9)}}
+@keyframes dot{50%{transform:translateY(-4px);opacity:.4}}
+
+/* ---------- HERO ---------- */
+section{padding:96px clamp(24px,6vw,96px);position:relative}
+.hero{min-height:100vh;display:grid;grid-template-columns:minmax(0,700px) minmax(300px,380px);padding-left:clamp(24px,4vw,80px);padding-right:clamp(24px,4vw,80px);justify-content:center;gap:clamp(24px,3vw,80px);align-items:center;overflow:hidden;padding-top:64px;padding-bottom:64px}
+.hero-txt{min-width:0}
+.hero .kicker{font-family:var(--mono);font-size:12px;white-space:nowrap;letter-spacing:.04em;color:var(--ink-soft);display:flex;gap:10px;align-items:center}
+.hero h1{font-size:clamp(44px,4.7vw,104px);line-height:.9;font-weight:800;letter-spacing:-.04em;margin:20px 0 26px}
+.hero h1 .hl{background:linear-gradient(transparent 62%,var(--aqua) 62% 92%,transparent 92%)}
+.hero h1 .strike{position:relative;color:var(--ink-soft);font-weight:400}
+.hero h1 .strike::after{content:"";position:absolute;left:-2%;right:-2%;top:52%;height:.08em;background:var(--ink);transform:rotate(-3deg)}
+.hero p.lead{font-size:clamp(18px,1.6vw,22px);max-width:560px;line-height:1.45;color:var(--ink-soft)}
+.hero p.lead b{color:var(--ink)}
+.stats{display:grid;grid-template-columns:repeat(3,max-content);column-gap:44px;margin-top:34px;font-family:var(--mono);font-size:12px;color:var(--ink-soft)}
+.stats div{display:grid;grid-template-rows:40px auto;align-items:end;row-gap:6px;max-width:150px}
+.stats{column-gap:clamp(20px,2.5vw,44px)!important}
+.stats b{font:800 36px/1 var(--display);color:var(--ink)}
+.stats b.inf{font:400 46px/.8 var(--serif)}
+/* simulador de emociones */
+.emo-card{background:var(--ink);color:var(--floral);border-radius:28px;padding:24px;box-shadow:0 30px 60px -30px rgba(23,59,55,.8);position:relative;transform:rotate(1.5deg)}
+.emo-top{display:flex;align-items:center;gap:8px;font-size:11px;letter-spacing:.08em;color:var(--aqua);text-transform:uppercase}
+.emo-top i{width:8px;height:8px;border-radius:50%;background:var(--wisteria);animation:caret 1.2s steps(1) infinite}
+.emo-card h3{font:400 30px/1.05 var(--serif);font-style:italic;margin:12px 0 14px}
+.emo-chips{display:flex;flex-wrap:wrap;gap:6px}
+.emo-chips button{border:1.5px solid rgba(255,248,241,.25);border-radius:99px;padding:7px 11px;font-size:13px;font-weight:600;transition:.2s}
+.emo-chips button:hover{border-color:var(--floral)}
+.emo-chips button[aria-pressed=true]{background:var(--floral);color:var(--ink);border-color:var(--floral)}
+.emo-screen{margin:16px 0 14px;background:rgba(255,248,241,.06);border:1px solid rgba(255,248,241,.12);border-radius:18px;padding:16px}
+.emo-meta{display:flex;justify-content:space-between;font:11px var(--mono);color:var(--peri)}
+.emo-wave{display:flex;align-items:center;gap:3px;height:46px;margin:12px 0}
+.emo-wave i{flex:1;height:18%;border-radius:3px;background:var(--aqua);opacity:.55;transition:height .12s}
+.emo-card.playing .emo-wave i{opacity:1}
+.emo-say{font:500 18px/1.35 var(--display);min-height:50px}
+.emo-play{display:flex;align-items:center;gap:10px;background:var(--aqua);color:var(--ink);border-radius:99px;padding:11px 18px;font-weight:700;font-size:14px;transition:.2s}
+.emo-play:hover{transform:translateY(-2px)}
+.emo-play span{width:24px;height:24px;border-radius:50%;background:var(--ink);color:var(--aqua);display:grid;place-items:center;font-size:10px}
+.emo-card small{display:block;margin-top:12px;font:11px var(--mono);color:var(--peri);opacity:.8}
+.floaty{position:absolute;color:var(--peri);animation:float 6s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-14px) rotate(20deg)}}
+.blob{position:absolute;right:-10%;top:-10%;width:60vw;height:60vw;max-width:780px;max-height:780px;border-radius:50%;
+  background:radial-gradient(circle at 30% 30%,var(--aqua),transparent 60%),radial-gradient(circle at 70% 60%,var(--peri),transparent 60%);filter:blur(60px);opacity:.55;z-index:-1}
+
+/* ---------- SECTION HEADERS ---------- */
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-soft);display:flex;align-items:center;gap:8px}
+h2{font-size:clamp(38px,5vw,72px);line-height:.95;letter-spacing:-.03em;font-weight:800;margin:14px 0 18px;max-width:900px}
+h2 em{font-style:normal;color:var(--wisteria)}
+.sub{max-width:600px;color:var(--ink-soft);font-size:18px;line-height:1.5}
+
+/* sticker fresita: se despega de verdad (frente + reverso doblado) */
+.hero-foot{display:flex;align-items:flex-end;justify-content:space-between;gap:20px 32px;flex-wrap:wrap;margin-top:34px}
+.hero-foot .stats{margin-top:0}
+.peel-slot{position:relative;width:150px;height:150px;flex:none;margin-left:auto}
+.under{position:absolute;inset:0;opacity:0;transition:opacity .2s;display:block;color:#D33243;text-decoration:none;transform:rotate(-10deg)}
+.under svg{width:100%;height:100%;overflow:visible;mix-blend-mode:multiply}
+.under:hover{color:var(--ink)}
+.sticker{position:absolute;left:10px;top:4px;width:130px;height:146px;cursor:grab;touch-action:none;user-select:none;transform:rotate(-8deg)}
+.sticker .front,.sticker .back-wrap,.sticker .back{position:absolute;left:0;top:0;width:130px;height:146px}
+.sticker .front{filter:drop-shadow(0 2px 1.5px rgba(23,59,55,.28))}
+.sticker .back-wrap{transform-origin:0 0;filter:drop-shadow(-4px 6px 5px rgba(23,59,55,.3));pointer-events:none}
+.sticker svg{width:100%;height:100%;display:block}
+.sticker.dragging{cursor:grabbing}
+.sticker.gone{animation:peelaway .7s cubic-bezier(.5,0,.8,.4) forwards;pointer-events:none}
+@keyframes peelaway{to{transform:translate(-120px,-260px) rotate(-260deg) scale(.4);opacity:0}}
+.peel-hint{position:absolute;right:calc(100% + 2px);top:18px;white-space:nowrap;transform:rotate(-8deg);transition:.3s;pointer-events:none}
+.peel-slot.peeled .peel-hint{opacity:0}
+
+/* ---------- ROBOTS ---------- */
+.bots{padding:0;height:560vh;background:var(--lavender)}
+.bots-stick{position:sticky;top:0;height:100vh;overflow:hidden;display:flex;flex-direction:column;padding:56px clamp(24px,5vw,80px) 28px}
+.bots h2{font-size:clamp(34px,4vw,56px);margin-bottom:0}
+.track-wrap{position:relative;flex:1;min-height:0}
+.ground{position:absolute;left:-10%;right:-10%;bottom:12%;height:2px;background:repeating-linear-gradient(90deg,var(--ink) 0 10px,transparent 10px 20px);opacity:.25}
+.track{position:absolute;left:0;bottom:12%;display:flex;will-change:transform}
+.bot{width:330px;flex:none;display:flex;flex-direction:column;align-items:center;position:relative;transition:transform .5s cubic-bezier(.2,1.3,.4,1),opacity .4s;opacity:.5;transform:scale(.62);transform-origin:bottom center;cursor:pointer}
+.bot.on{opacity:1;transform:scale(1)}
+.bot svg{width:290px;height:auto;overflow:visible}
+.bot .shadow{width:150px;height:16px;border-radius:50%;background:rgba(23,59,55,.18);margin-top:-8px}
+.bot .eyes{animation:blink 4s infinite;transform-box:fill-box;transform-origin:center}
+.bot:nth-child(2) .eyes{animation-delay:1.1s}.bot:nth-child(3) .eyes{animation-delay:2.3s}.bot:nth-child(4) .eyes{animation-delay:.6s}.bot:nth-child(5) .eyes{animation-delay:3s}
+.bot.on .body{animation:bob 1.8s ease-in-out infinite}
+.bot .mouth{display:none}
+.bot.talking .smile{display:none}
+.bot.talking .mouth{display:block;animation:talk .22s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:center}
+.bot.on .wave{animation:wave 1.2s ease-in-out infinite;transform-box:view-box;transform-origin:154px 172px}
+.bot.on .coins{animation:coin 1.6s ease-in-out infinite}
+.bot.on .sig{animation:spark .8s steps(2) infinite}
+.bot.on .spark{animation:spark .5s steps(2) infinite}
+.bot.on .case-bag{animation:swing 2s ease-in-out infinite;transform-box:view-box;transform-origin:180px 196px}
+@keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+@keyframes bob{50%{transform:translateY(-7px)}}
+@keyframes talk{from{transform:scaleY(.3)}to{transform:scaleY(1.2)}}
+@keyframes wave{50%{transform:rotate(-14deg)}}
+@keyframes coin{0%{transform:translateY(-14px);opacity:0}30%{opacity:1}100%{transform:translateY(20px);opacity:0}}
+@keyframes spark{50%{opacity:0}}
+@keyframes swing{50%{transform:rotate(6deg)}}
+.bubble{position:absolute;bottom:calc(100% - 6px);left:50%;transform:translateX(-50%) scale(.6);opacity:0;background:var(--floral);border-radius:16px;padding:9px 14px;font:500 14px var(--mono);white-space:nowrap;transition:.3s;box-shadow:0 8px 18px -8px rgba(23,59,55,.4);z-index:2}
+.bubble::after{content:"";position:absolute;left:50%;bottom:-6px;width:12px;height:12px;background:var(--floral);transform:translateX(-50%) rotate(45deg)}
+.bot.on .bubble{opacity:1;transform:translateX(-50%) scale(1)}
+.bot-name{font-family:var(--mono);font-size:13px;margin-top:10px;background:var(--floral);padding:5px 12px;border-radius:99px}
+.case{position:absolute;right:0;top:4px;bottom:4px;width:min(440px,42%);overflow-y:auto;scrollbar-width:thin;background:var(--floral);border-radius:var(--r);padding:24px 26px;box-shadow:0 20px 40px -24px rgba(23,59,55,.45)}
+.case .tag{display:inline-flex;gap:6px;align-items:center;font-family:var(--mono);font-size:11px;padding:4px 10px;border-radius:99px;background:var(--aqua)}
+.case h3{font-size:25px;letter-spacing:-.02em;margin:10px 0 8px;line-height:1.08}
+.case blockquote{font-size:15px;line-height:1.45;color:var(--wisteria);font-style:italic;margin-bottom:14px}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.kpis div{background:var(--lavender);border-radius:12px;padding:8px 10px}
+.kpis b{display:block;font-size:20px;line-height:1.1}
+.kpis small{font-size:11.5px;line-height:1.25;color:var(--ink-soft);display:block;margin-top:2px}
+.dec{list-style:none;display:grid;gap:4px;font-size:14px;margin-bottom:12px}
+.dec li::before{content:"✦ ";color:var(--wisteria)}
+.listen-row{display:flex;flex-wrap:wrap;gap:6px;align-items:center;border-top:1px dashed var(--line);padding-top:12px;margin-bottom:10px}
+.lbl-s{font-size:11px;color:var(--ink-soft);width:100%}
+.voice-btn{display:inline-flex;align-items:center;gap:7px;padding:7px 12px;border-radius:99px;border:1.5px solid var(--ink);font-size:13px;font-weight:600;transition:.2s}
+.voice-btn:hover,.voice-btn.playing{background:var(--ink);color:var(--floral)}
+.eq{display:inline-flex;gap:2px;align-items:flex-end;height:12px}.eq i{width:3px;height:5px;background:currentColor;border-radius:2px}
+.voice-btn.playing .eq i{animation:eq .5s ease-in-out infinite alternate}.voice-btn.playing .eq i:nth-child(2){animation-delay:.15s}.voice-btn.playing .eq i:nth-child(3){animation-delay:.3s}
+@keyframes eq{to{height:12px}}
+.video-btn{display:inline-flex;align-items:center;gap:10px;background:var(--wisteria);color:#fff;border-radius:99px;padding:10px 16px;font-weight:600;font-size:14px;transition:.2s}
+.video-btn span{width:24px;height:24px;border-radius:50%;background:#fff;color:var(--wisteria);display:grid;place-items:center;font-size:10px}
+.video-btn:hover{transform:translateY(-2px);background:var(--ink)}
+.nda{font-size:12px;color:var(--ink-soft)}
+.counter{font-family:var(--mono);font-size:12px;display:flex;gap:8px;align-items:center;margin-top:8px}
+.dots{display:flex;gap:6px}.dots i{width:22px;height:4px;border-radius:2px;background:var(--line);transition:.3s}.dots i.on{background:var(--ink)}
+.case .anim{animation:pop .4s both}
+dialog#vdlg{margin:auto;border:0;border-radius:22px;padding:14px;background:var(--floral);max-width:min(92vw,960px);box-shadow:0 30px 80px -20px rgba(23,59,55,.6)}
+dialog#vdlg::backdrop{background:rgba(23,59,55,.55);backdrop-filter:blur(4px)}
+#vdlg header{display:flex;align-items:center;gap:12px;padding:2px 4px 10px;font-weight:700}
+#vdlg header button{margin-left:auto;width:34px;height:34px;border-radius:50%;background:var(--ink);color:var(--floral);font-size:18px}
+#vel{display:block;max-width:100%;max-height:78vh;border-radius:14px;background:#000;margin:auto}
+
+
+/* ---------- METHOD / TERMINAL ---------- */
+.term{background:var(--ink);color:var(--floral);border-radius:var(--r);overflow:hidden;font-family:var(--mono);font-size:14px;max-width:980px;margin-top:36px;box-shadow:0 30px 60px -30px rgba(23,59,55,.7)}
+.term-bar{display:flex;gap:7px;padding:12px 16px;background:rgba(255,255,255,.06)}
+.term-bar i{width:11px;height:11px;border-radius:50%;background:var(--peri)}.term-bar i:nth-child(2){background:var(--wisteria)}.term-bar i:nth-child(3){background:var(--aqua)}
+.term-bar span{margin-left:auto;font-size:11px;opacity:.5}
+.term-body{padding:22px 24px 26px;line-height:1.75}
+.term .p{color:var(--aqua)}.term .c{color:var(--peri);opacity:.75}
+.step{display:grid;grid-template-columns:34px 1fr;gap:10px;padding:10px 0;border-top:1px dashed rgba(247,244,234,.12);opacity:0;transform:translateX(-8px);transition:.5s}
+.step.in{opacity:1;transform:none}
+.step b{color:var(--aqua);font-weight:600}
+.step strong{color:var(--floral);font-family:var(--display);font-size:17px;font-weight:600}
+.step p{opacity:.72;font-size:13px}
+.cursor{display:inline-block;width:9px;height:17px;background:var(--aqua);vertical-align:-3px;animation:caret 1s steps(1) infinite}
+@keyframes caret{50%{opacity:0}}
+
+/* ---------- EXPERIENCE ---------- */
+.xp{display:grid;gap:0;margin-top:36px;border-top:2px solid var(--ink)}
+.xp-row{display:grid;grid-template-columns:160px 1fr 1.3fr;gap:24px;padding:24px 0;border-bottom:1px solid var(--line);transition:background .25s,padding .25s}
+.xp-row:hover{background:var(--lavender);padding-left:14px;padding-right:14px}
+.xp-row .when{font-family:var(--mono);font-size:12px;color:var(--ink-soft)}
+.xp-row h4{font-size:22px;letter-spacing:-.01em}
+.xp-row h4 small{display:block;font-family:var(--mono);font-size:12px;font-weight:400;color:var(--ink-soft);margin-top:4px}
+.xp-row p{font-size:15px;line-height:1.5;color:var(--ink-soft)}
+
+/* ---------- CERTS ---------- */
+.certs{background:var(--ink);color:var(--floral)}
+.certs .eyebrow,.certs .sub{color:var(--peri)}
+.certs h2 em{color:var(--aqua)}
+.cert-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px;margin-top:40px}
+.cert{position:relative;display:flex;flex-direction:column;gap:14px;min-height:170px;padding:18px;border-radius:16px;background:rgba(247,244,234,.05);border:1px solid rgba(247,244,234,.12);text-decoration:none;transition:.25s;overflow:hidden}
+.cert::before{content:"";position:absolute;inset:auto -40% -60% auto;width:180px;height:180px;border-radius:50%;background:var(--c,var(--aqua));opacity:0;filter:blur(40px);transition:.3s}
+.cert:hover{transform:translateY(-4px);border-color:var(--c,var(--aqua))}
+.cert:hover::before{opacity:.35}
+.issuer{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--peri)}
+.issuer i{width:22px;height:22px;border-radius:6px;display:grid;place-items:center;font:600 11px var(--mono);font-style:normal;background:var(--c,var(--aqua));color:var(--ink)}
+.cert .arr{position:absolute;right:16px;top:16px;font-family:var(--mono);opacity:.5;transition:.25s}
+.cert:hover .arr{opacity:1;transform:translate(3px,-3px)}
+.cert h5{font-size:17px;font-weight:600;line-height:1.25}
+.cert time{margin-top:auto;font-family:var(--mono);font-size:11px;letter-spacing:.1em;color:var(--peri)}
+.cert.edu .issuer i{border-radius:50%}
+
+/* ---------- CONTACT DESK ---------- */
+.contact{display:block;
+  background-color:var(--floral);background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:32px 32px}
+.desk-wrap{position:relative;min-width:0}
+.desk{position:relative;width:600px;height:560px;transform-origin:top left}
+.obj{position:absolute;transition:transform .35s cubic-bezier(.2,1.4,.4,1),box-shadow .3s;text-decoration:none;box-shadow:0 14px 24px -14px rgba(23,59,55,.5)}
+.obj:hover{z-index:5;box-shadow:0 26px 40px -18px rgba(23,59,55,.55)}
+.obj .lbl{position:absolute;left:50%;bottom:-30px;transform:translateX(-50%);font-family:var(--mono);font-size:11px;background:var(--ink);color:var(--floral);padding:3px 9px;border-radius:99px;white-space:nowrap;opacity:0;transition:.2s;pointer-events:none}
+.obj:hover .lbl,.obj:focus-visible .lbl{opacity:1}
+/* folder */
+.folder{left:4%;top:16%;width:330px;height:250px;background:var(--peri);border-radius:6px 14px 14px 14px;transform:rotate(-6deg)}
+.folder::before{content:"";position:absolute;left:0;top:-22px;width:120px;height:26px;background:var(--peri);border-radius:10px 10px 0 0}
+.folder .paper{position:absolute;left:24px;right:24px;top:-38px;height:220px;background:#fff;border-radius:6px;padding:18px;transition:transform .35s;box-shadow:0 4px 10px rgba(23,59,55,.12)}
+.folder .paper b{font-size:22px}.folder .paper small{font-family:var(--mono);font-size:10px;color:var(--ink-soft);display:block}
+.folder .paper i{display:block;height:7px;border-radius:4px;background:var(--lavender);margin-top:10px}
+.folder .paper .stamp{position:absolute;right:16px;top:16px;font:600 10px var(--mono);border:2px solid var(--wisteria);color:var(--wisteria);padding:3px 6px;border-radius:4px;transform:rotate(8deg)}
+.folder .front{position:absolute;inset:60px 0 0 0;background:var(--peri);border-radius:6px 6px 14px 14px;filter:brightness(1.04);display:flex;align-items:flex-end;padding:16px;font:600 13px var(--mono)}
+.folder:hover{transform:rotate(-3deg) translateY(-6px)}
+.folder:hover .paper{transform:translateY(-40px) rotate(2deg)}
+/* envelope */
+.env{left:44%;top:62%;width:250px;height:160px;background:var(--lavender);border-radius:8px;transform:rotate(5deg);overflow:hidden}
+.env::before{content:"";position:absolute;inset:0;background:linear-gradient(160deg,transparent 49.5%,rgba(23,59,55,.12) 50%,transparent 51%),linear-gradient(200deg,transparent 49.5%,rgba(23,59,55,.12) 50%,transparent 51%)}
+.env .seal{position:absolute;left:50%;top:48%;transform:translate(-50%,-50%);width:44px;height:44px;border-radius:50%;background:var(--wisteria);display:grid;place-items:center;color:var(--floral);font-weight:800}
+.env .addr{position:absolute;left:16px;bottom:12px;font-family:var(--mono);font-size:11px}
+.env:hover{transform:rotate(0) translateY(-8px)}
+/* stamp */
+.stampx{left:80%;top:6%;width:118px;height:140px;background:var(--wisteria);color:var(--floral);transform:rotate(9deg);padding:14px;
+  outline:7px dotted #fff;outline-offset:-3px;border:4px solid #fff}
+.stampx small{font:600 9px var(--mono);letter-spacing:.1em;display:block}
+.stampx b{font-size:42px;display:block;margin:10px 0 2px}
+.stampx span{font-family:var(--mono);font-size:9px}
+.stampx:hover{transform:rotate(0) scale(1.06)}
+/* business card */
+.bcard{left:56%;top:30%;width:220px;height:126px;background:#fff;border-radius:8px;padding:16px;transform:rotate(-4deg)}
+.bcard b{font-size:19px;display:block}.bcard small{font-family:var(--mono);font-size:10px;color:var(--ink-soft)}
+.bcard .tape{position:absolute;left:50%;top:-10px;width:70px;height:20px;background:rgba(169,191,83,.55);transform:translateX(-50%) rotate(-3deg)}
+.bcard p{font-family:var(--mono);font-size:11px;margin-top:22px}
+.bcard:hover{transform:rotate(0) translateY(-6px)}
+/* nikkita sticker */
+.postit{left:8%;top:74%;width:150px;height:130px;background:#F6E27A;padding:16px 14px;font:600 22px/1.05 var(--hand);transform:rotate(-7deg);box-shadow:0 12px 18px -12px rgba(23,59,55,.5)}
+.postit:hover{transform:rotate(-2deg) translateY(-5px)}
+.desk-btn{position:absolute;right:2%;bottom:0}
+.desk.flow{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:34px 18px;height:auto;width:100%!important;transform:none!important;padding:34px 4px 10px}
+.desk.flow .obj,.desk.flow .desk-btn{position:relative;left:auto;top:auto;right:auto;bottom:auto}
+.desk.flow .folder{width:min(330px,100%);order:1}
+.desk.flow .env{width:min(260px,100%);order:2}
+.desk.flow .bcard{order:3}.desk.flow .stampx{order:4}.desk.flow .ticket{order:5}.desk.flow .postit{order:6;width:140px;height:120px;font-size:20px}
+.desk.flow .desk-btn{order:7;margin-top:0}
+.contact-head{max-width:640px;margin-bottom:28px}
+.contact-body{display:flex;flex-wrap:wrap;gap:48px clamp(24px,3vw,64px);align-items:center}
+.contact-body .ereader{flex:0 1 330px;min-width:280px}
+.contact-body .desk-wrap{flex:1 1 370px}
+/* tablet (sobre mí) */
+.ereader{position:relative;transform:rotate(-3deg)}
+.er-body{position:relative;background:#1E2422;border-radius:34px;padding:16px;box-shadow:0 30px 50px -24px rgba(23,59,55,.7),inset 0 0 0 2px rgba(255,255,255,.08)}
+.er-body::before{content:"";position:absolute;left:50%;top:6px;width:6px;height:6px;border-radius:50%;background:#3a4542;transform:translateX(-50%)}
+.er-screen{position:relative;overflow:hidden;border-radius:20px;min-height:500px;display:flex;flex-direction:column;padding:12px 14px 10px;
+  background:radial-gradient(circle at 15% 10%,#C9EEE6,transparent 55%),radial-gradient(circle at 90% 85%,#F6C9D1,transparent 55%),linear-gradient(160deg,#E7F6F1,#FFF2EE);color:var(--ink)}
+.er-status{display:flex;justify-content:space-between;align-items:center;font:600 11px var(--display);padding:0 4px}
+.er-status .icons{display:flex;gap:6px;align-items:center}
+.batt{width:22px;height:11px;border:1.5px solid var(--ink);border-radius:3px;padding:1px;position:relative}.batt::after{content:"";position:absolute;right:-4px;top:3px;width:2px;height:4px;background:var(--ink);border-radius:1px}.batt i{display:block;height:100%;width:80%;background:var(--lime,#718804);background:#718804;border-radius:1px}
+.er-tabs{display:flex;gap:6px;margin:12px 0 10px;overflow-x:auto;scrollbar-width:none}
+.er-tabs button{flex:none;padding:6px 11px;border-radius:99px;background:rgba(255,255,255,.6);font:600 12px var(--display);color:var(--ink);transition:.2s}
+.er-tabs button[aria-selected=true]{background:var(--ink);color:var(--floral)}
+.er-page{flex:1;background:rgba(255,255,255,.75);backdrop-filter:blur(6px);border-radius:18px;padding:16px;box-shadow:0 10px 24px -16px rgba(23,59,55,.4);animation:slidein .35s cubic-bezier(.2,1,.3,1)}
+@keyframes slidein{from{opacity:0;transform:translateX(18px)}}
+.er-page h4{font:800 24px/1.1 var(--display);letter-spacing:-.02em;margin:2px 0 8px}
+.er-page h4 em{font:400 26px var(--serif);font-style:italic;color:var(--wisteria)}
+.er-page .ch{display:inline-block;font:600 10px var(--mono);letter-spacing:.12em;color:var(--teal,#3B9890);color:#3B9890;margin-bottom:4px}
+.er-page p{font:400 15px/1.5 var(--display);color:var(--ink-soft);margin-bottom:8px}
+.er-page ul{list-style:none;font:500 14.5px/1.4 var(--display);display:grid;gap:7px}
+.er-page ul li::before{content:"✦ ";color:var(--wisteria)}
+.er-photo{width:100%;aspect-ratio:1.15;object-fit:cover;object-position:50% 20%;border-radius:14px;margin-bottom:12px;display:block}
+.er-likes{display:grid;gap:8px;margin-top:6px}
+.er-likes span{display:flex;gap:10px;align-items:center;background:var(--floral);border-radius:12px;padding:10px 12px;font:600 14px var(--display)}
+.er-likes b{font-size:20px}
+.er-nav{display:flex;align-items:center;justify-content:space-between;padding:10px 2px 2px}
+.er-nav button{width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.7);font-size:18px;color:var(--ink)}
+.er-nav button:hover{background:var(--ink);color:var(--floral)}
+.er-dots{display:flex;gap:5px}.er-dots i{width:7px;height:7px;border-radius:50%;background:rgba(23,59,55,.25);transition:.25s}.er-dots i.on{width:20px;border-radius:4px;background:var(--ink)}
+.er-home{width:110px;height:4px;border-radius:2px;background:var(--ink);opacity:.5;margin:8px auto 0}
+.er-stk{position:absolute;z-index:2;pointer-events:none;filter:drop-shadow(0 2px 2px rgba(0,0,0,.25))}
+.er-stk.s1{width:58px;right:-18px;top:-22px;transform:rotate(14deg)}
+.er-stk.s1 svg{width:100%;display:block}
+.er-stk.s2{left:-14px;top:84px;background:var(--aqua);color:var(--ink);font:700 15px var(--mono);padding:6px 9px;border-radius:10px;transform:rotate(-12deg)}
+.er-stk.s3{right:-22px;bottom:70px;background:var(--wisteria);color:#fff;font:600 11px var(--mono);padding:6px 10px;border-radius:99px;transform:rotate(9deg)}
+.er-stk.s5{left:-26px;bottom:150px;width:76px;height:76px;display:grid;place-items:center;background:#F2D27A;color:#D33243;font:800 16px var(--display);letter-spacing:-.02em;transform:rotate(-14deg);clip-path:polygon(50% 0,61% 22%,85% 10%,78% 35%,100% 42%,80% 58%,95% 80%,70% 75%,62% 100%,48% 80%,30% 98%,28% 74%,4% 82%,18% 60%,0 44%,22% 36%,12% 12%,38% 22%);text-shadow:1px 1px 0 #173B37}
+.er-stk.s4{left:16px;bottom:-12px;width:30px;height:30px;color:#F2D27A}
+/* ticket */
+.ticket{left:6%;top:-2%;width:200px;height:74px;background:var(--ink);color:var(--floral);border-radius:8px;display:flex;align-items:center;transform:rotate(4deg);
+  -webkit-mask:radial-gradient(circle 9px at 140px 0,transparent 98%,#000) ,radial-gradient(circle 9px at 140px 100%,transparent 98%,#000);-webkit-mask-composite:source-in;mask:radial-gradient(circle 9px at 140px 0,transparent 98%,#000) intersect,radial-gradient(circle 9px at 140px 100%,transparent 98%,#000)}
+.ticket div{padding:0 14px;width:140px;border-right:2px dashed rgba(247,244,234,.3)}
+.ticket small{font:9px var(--mono);letter-spacing:.1em;opacity:.6;display:block}
+.ticket b{font-size:15px}
+.ticket span{flex:1;text-align:center;font-family:var(--mono);font-size:22px;color:var(--aqua)}
+.ticket:hover{transform:rotate(0) translateY(-5px)}
+.contact h2 .it{font-style:italic;font-weight:400;color:var(--wisteria)}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--ink);color:var(--floral);padding:14px 22px;border-radius:99px;text-decoration:none;font-weight:600;margin-top:24px;transition:.2s}
+.btn:hover{transform:translateY(-3px);background:var(--wisteria)}
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,120px);background:var(--ink);color:var(--floral);padding:12px 18px;border-radius:99px;font:13px var(--mono);transition:.35s cubic-bezier(.2,1.4,.4,1);z-index:99}
+.toast.show{transform:translate(-50%,0)}
+footer{display:flex;justify-content:space-between;padding:26px clamp(24px,6vw,96px);font-family:var(--mono);font-size:12px;color:var(--ink-soft);border-top:1px solid var(--line);flex-wrap:wrap;gap:10px}
+
+/* ---------- MOBILE ---------- */
+.fab{display:none}
+@media (max-width:980px){
+  .app{grid-template-columns:1fr}
+  .hero .kicker{white-space:normal;line-height:1.5}
+  .fab{padding:6px!important;gap:0!important;font-size:0!important;border-radius:50%!important}
+  .fab .avatar{width:48px!important;height:48px!important}
+  .fab::after{content:"";position:absolute;right:4px;top:4px;width:12px;height:12px;border-radius:50%;background:#3fbf7f;border:2px solid var(--ink)}
+  .hero{grid-template-columns:1fr;min-height:auto;padding-top:48px}.emo-card{transform:none}
+  .stats{column-gap:24px}
+  .chat{position:relative;height:88svh;padding:10px}
+  .fab{opacity:0;pointer-events:none;transition:.3s}.fab.show{opacity:1;pointer-events:auto}
+  .cert{min-height:120px}
+  .fab{display:flex;position:fixed;right:16px;bottom:16px;z-index:30;align-items:center;gap:8px;background:var(--ink);color:var(--floral);padding:12px 16px 12px 12px;border-radius:99px;font-weight:600;box-shadow:0 12px 30px -10px rgba(23,59,55,.6)}
+  .fab .avatar{width:32px;height:32px}
+  .stats{grid-template-columns:repeat(3,minmax(0,auto));column-gap:18px}.stats div{max-width:120px}
+  .kpis{grid-template-columns:1fr 1fr 1fr}
+  .bots{height:auto}
+  .bots-stick{position:relative;height:auto;padding:72px 0 48px}
+  .bots-stick>header{padding:0 24px}
+  .track-wrap{height:auto;overflow-x:auto;scroll-snap-type:x mandatory;padding:60px 0 10px;scrollbar-width:none}
+  .ground{display:none}
+  .track{position:static;transform:none!important;padding:0 calc(50% - 130px)}
+  .bot{width:260px}.bot svg{width:210px}.bot,.bot.on{rotate:none!important;translate:none!important}
+  .bot{scroll-snap-align:center}
+  .case{position:relative;width:auto;margin:16px 24px 0;top:auto;bottom:auto;overflow:visible}
+  .counter{padding:0 24px;flex-wrap:wrap}#cnum{white-space:nowrap}
+  .xp-row{grid-template-columns:1fr;gap:8px}
+  .contact{grid-template-columns:1fr}
+  .contact-body .ereader{max-width:360px;margin:0 auto;transform:none}
+}
+.close-chat{display:none;width:36px;height:36px;border-radius:50%;background:var(--floral);place-items:center;margin-left:auto;font-size:18px}
+
+/* tipografía: acentos en serif cursiva + notas a mano */
+h2 em,.contact h2 .it{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-.01em}
+.hero h1 .hl{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-.02em}
+.peel-hint{font-family:var(--hand)!important;font-size:22px!important;color:var(--wisteria)!important}
+.case blockquote{font-family:var(--serif);font-size:19px}
+/* voz dentro del chat */
+.voicebar{display:flex;align-items:center;gap:10px;margin:8px 12px 0;padding:8px 8px 8px 14px;border-radius:99px;background:var(--ink);color:var(--floral);font:12.5px var(--mono)}
+.voicebar[hidden]{display:none}
+.voicebar .vdot{width:10px;height:10px;border-radius:50%;background:var(--aqua);box-shadow:0 0 0 0 rgba(169,191,83,.7);animation:ping 1.4s infinite}
+.voicebar[data-state=speaking] .vdot{background:var(--wisteria)}
+.voicebar button{margin-left:auto;background:var(--wisteria);color:#fff;border-radius:99px;padding:6px 12px;font:600 12px var(--display)}
+@keyframes ping{70%{box-shadow:0 0 0 10px rgba(169,191,83,0)}100%{box-shadow:0 0 0 0 rgba(169,191,83,0)}}
+.compose .mic-btn{background:var(--wisteria);position:relative}
+.compose .mic-btn:hover{background:var(--ink)}
+.mic-tip{position:absolute;bottom:calc(100% + 8px);left:50%;transform:translateX(-50%);background:var(--ink);color:var(--floral);font:600 11px var(--mono);padding:4px 8px;border-radius:8px;white-space:nowrap;opacity:0;transition:.2s;pointer-events:none}
+.mic-btn:hover .mic-tip,.mic-btn:focus-visible .mic-tip{opacity:1}
+.talk-btn{margin-left:auto;display:inline-flex;align-items:center;gap:6px;background:var(--ink);color:var(--floral);border-radius:99px;padding:8px 12px;font:600 12.5px var(--display);flex:none}
+.talk-btn:hover{background:var(--wisteria)}
+/* avatar de Nikkita en pantalla */
+.nik-pet{position:fixed;left:0;top:0;width:130px;z-index:70;will-change:transform;touch-action:none}
+.nik-pet[hidden]{display:none}
+.nik-pet .pet-body{cursor:grab;filter:drop-shadow(0 10px 14px rgba(23,59,55,.3))}
+.nik-pet .pet-body:active{cursor:grabbing}
+.nik-pet.running .pet-body{animation:run .28s ease-in-out infinite alternate}
+@keyframes run{from{transform:translateY(0) rotate(-6deg)}to{transform:translateY(-12px) rotate(-10deg)}}
+.pet-say{position:absolute;right:70%;bottom:88%;width:max-content;max-width:240px;background:var(--floral);color:var(--ink);border-radius:16px 16px 4px 16px;padding:9px 12px;font:500 13px/1.35 var(--display);box-shadow:0 10px 24px -10px rgba(23,59,55,.5);opacity:0;transform:scale(.7);transform-origin:100% 100%;transition:.3s cubic-bezier(.2,1.4,.4,1);pointer-events:none}
+.pet-say.show{opacity:1;transform:none}
+.nik-pet.flip .pet-say{right:auto;left:70%;border-radius:16px 16px 16px 4px;transform-origin:0 100%}
+.pet-x{position:absolute;left:50%;bottom:-8px;transform:translateX(-50%);background:var(--ink);color:var(--floral);border-radius:99px;padding:3px 10px;font:600 10.5px var(--mono);opacity:.85}
+@media (max-width:980px){.nik-pet{width:80px}.pet-say{max-width:190px;font-size:12px}}
+
+.nk{width:100%;height:auto;overflow:visible;display:block}
+.nk *{transform-box:fill-box}
+.nk .ring{transform-box:view-box;stroke:#5A505C;stroke-width:2.4;opacity:.85}
+.nk .all{transform-origin:50% 100%;animation:nk-breathe 3.6s ease-in-out infinite}
+.nk .head{transform-origin:50% 90%;transition:transform .5s cubic-bezier(.2,.7,.1,1)}
+.nk .bun{transform-origin:50% 100%;animation:nk-bun 4.2s ease-in-out infinite}
+.nk .pupils{transition:transform .25s ease-out}
+.nk .eyes{transform-origin:50% 50%;transition:transform .3s,opacity .2s}
+.nk .eyes.blink{animation:nk-blink .16s ease-in-out}
+.nk .brow{transform-origin:50% 50%;transition:transform .35s ease}
+.nk .mouth .m{opacity:0;transition:opacity .15s}
+.nk .m-talk{transform-origin:50% 25%;transform:scaleY(calc(.22 + var(--lvl) * 1.05)) scaleX(calc(.9 + var(--lvl) * .2))}
+.nk .armL,.nk .armR{transition:transform .55s cubic-bezier(.3,1.4,.5,1)}
+.nk .armL{transform-origin:85% 6%}
+.nk .armR{transform-origin:15% 6%}
+.nk .bubble{opacity:0;transform:scale(.6);transform-origin:0% 100%;transition:.35s cubic-bezier(.3,1.4,.5,1)}
+.nk .blush{opacity:0;transition:opacity .4s}
+.nk .happyEyes{opacity:0;transition:opacity .2s}
+@keyframes nk-breathe{50%{transform:translateY(-4px) scaleY(1.01)}}
+@keyframes nk-bun{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg)}}
+@keyframes nk-blink{50%{transform:scaleY(.08)}}
+@keyframes nk-wave{0%,100%{transform:rotate(-150deg)}50%{transform:rotate(-120deg)}}
+@keyframes nk-nod{0%,100%{transform:rotate(-6deg) translateY(0)}50%{transform:rotate(-6deg) translateY(3px)}}
+@keyframes nk-bounce{0%,100%{transform:translateY(0)}40%{transform:translateY(-12px)}}
+@keyframes nk-gest{0%,100%{transform:rotate(16deg)}50%{transform:rotate(28deg)}}
+@keyframes nk-dots{0%,100%{opacity:.3}50%{opacity:1}}
+.nk[data-emo="neutral"] .m-smile{opacity:1}
+.nk[data-emo="listen"] .head{animation:nk-nod 1.6s ease-in-out infinite}
+.nk[data-emo="listen"] .m-soft{opacity:1}
+.nk[data-emo="listen"] .brow{transform:translateY(-3px)}
+.nk[data-emo="think"] .head{transform:rotate(7deg)}
+.nk[data-emo="think"] .browR{transform:translateY(-6px) rotate(-8deg)}
+.nk[data-emo="think"] .m-flat{opacity:1}
+.nk[data-emo="think"] .armR{transform:rotate(138deg)}
+.nk[data-emo="think"] .bubble{opacity:1;transform:none}
+.nk[data-emo="think"] .bubble .d{animation:nk-dots 1.2s infinite}
+.nk[data-emo="think"] .bubble .d:nth-child(5){animation-delay:.2s}.nk[data-emo="think"] .bubble .d:nth-child(6){animation-delay:.4s}
+.nk[data-emo="talk"] .m-talk{opacity:1}
+.nk[data-emo="talk"] .armL{animation:nk-gest 1.8s ease-in-out infinite}
+.nk[data-emo="talk"] .brow{transform:translateY(calc(var(--lvl) * -3px))}
+.nk[data-emo="happy"] .all{animation:nk-bounce .9s ease-in-out infinite}
+.nk[data-emo="happy"] .eyes{opacity:0}
+.nk[data-emo="happy"] .happyEyes{opacity:1}
+.nk[data-emo="happy"] .blush{opacity:.55}
+.nk[data-emo="happy"] .m-big{opacity:1}
+.nk[data-emo="happy"] .brow{transform:translateY(-5px)}
+.nk[data-emo="happy"] .armL{transform:rotate(40deg)}.nk[data-emo="happy"] .armR{transform:rotate(-40deg)}
+.nk[data-emo="wow"] .eyes{transform:scale(1.18)}
+.nk[data-emo="wow"] .brow{transform:translateY(-9px)}
+.nk[data-emo="wow"] .m-o{opacity:1}
+.nk[data-emo="wow"] .head{transform:translateY(-4px)}
+.nk[data-emo="wow"] .armL{transform:rotate(25deg)}.nk[data-emo="wow"] .armR{transform:rotate(-25deg)}
+.nk[data-emo="empathy"] .head{transform:rotate(-8deg)}
+.nk[data-emo="empathy"] .browL{transform:rotate(14deg) translateY(-2px)}
+.nk[data-emo="empathy"] .browR{transform:rotate(-14deg) translateY(-2px)}
+.nk[data-emo="empathy"] .m-soft{opacity:1}
+.nk[data-emo="empathy"] .blush{opacity:.35}
+.nk[data-emo="empathy"] .armR{transform:rotate(58deg)}
+.nk[data-emo="empathy"] .eyes{transform:scaleY(.86)}
+.nk[data-emo="wave"] .armR{animation:nk-wave .6s ease-in-out infinite}
+.nk[data-emo="wave"] .m-big{opacity:1}
+.nk[data-emo="wave"] .blush{opacity:.45}
+.nk[data-emo="wave"] .head{transform:rotate(-5deg)}
+.nk[data-emo="point"] .armL{transform:rotate(78deg)}
+.nk[data-emo="point"] .head{transform:rotate(-9deg) translateX(-3px)}
+.nk[data-emo="point"] .m-smile{opacity:1}
+.nk[data-emo="point"] .browL{transform:translateY(-4px)}
+
+/* acciones de la tarjeta de caso */
+.case-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center;border-top:1px dashed var(--line);padding-top:14px}
+.full-btn{display:inline-flex;align-items:center;gap:8px;background:var(--ink);color:var(--floral);border-radius:99px;padding:10px 16px;font-weight:700;font-size:14px;transition:.2s}
+.full-btn span{transition:.2s}.full-btn:hover{background:var(--wisteria)}.full-btn:hover span{transform:translateX(3px)}
+.case-actions .video-btn{background:transparent;color:var(--wisteria);border:1.5px solid var(--wisteria);padding:8px 14px}
+.case-actions .video-btn span{background:var(--wisteria);color:#fff}
+.case-actions .video-btn:hover{background:var(--wisteria);color:#fff}
+/* ventana del caso completo (estilo modal de proyecto) */
+dialog#cdlg{margin:auto;border:0;padding:0;width:min(1180px,94vw);height:min(860px,92vh);border-radius:24px;background:var(--floral);color:var(--ink);overflow:hidden;box-shadow:0 40px 100px -30px rgba(23,59,55,.7)}
+dialog#cdlg[open]{display:flex;flex-direction:column;animation:cdIn .45s cubic-bezier(.2,1,.3,1)}
+@keyframes cdIn{from{opacity:0;transform:translateY(24px) scale(.98)}}
+dialog#cdlg::backdrop{background:rgba(23,59,55,.55);backdrop-filter:blur(6px)}
+.cd-bar{display:flex;align-items:center;gap:8px;padding:14px 18px;border-bottom:1px solid var(--line)}
+.cd-count{font:600 12px var(--mono);letter-spacing:.1em;color:var(--ink-soft)}
+.cd-bar .sp{flex:1}
+.cd-bar button{height:34px;min-width:34px;border-radius:99px;border:1.5px solid var(--line);font-size:15px;padding:0 12px;transition:.2s}
+.cd-bar button:hover{background:var(--ink);color:var(--floral);border-color:var(--ink)}
+.cd-scroll:focus{outline:none}
+.cd-scroll{flex:1;overflow-y:auto;display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr)}
+.cd-visual{position:sticky;top:0;align-self:start;padding:24px;display:flex;flex-direction:column;gap:12px}
+.cd-bot{position:relative;border-radius:20px;background:color-mix(in srgb,var(--bg) 45%,#fff);display:grid;place-items:center;padding:36px 20px 18px;overflow:hidden}
+.cd-bot::before{content:"";position:absolute;inset:auto -20% -40% -20%;height:70%;background:radial-gradient(closest-side,var(--bg),transparent);opacity:.6}
+.cd-bot svg{position:relative;width:min(240px,70%);height:auto;animation:bob 2s ease-in-out infinite}
+.cd-says{position:absolute;top:14px;left:50%;transform:translateX(-50%);background:var(--floral);border-radius:14px;padding:7px 12px;font:500 13px var(--mono);white-space:nowrap;box-shadow:0 6px 14px -8px rgba(23,59,55,.4)}
+.cd-video{width:100%;max-height:52vh;border-radius:16px;background:#000;display:block}
+.cd-cap,.cd-nda{font:11px var(--mono);color:var(--ink-soft)}
+.cd-body{padding:28px clamp(20px,3vw,44px) 40px 8px}
+.cd-type{font:600 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:#3B9890}
+.cd-title{font-size:clamp(30px,3.4vw,46px);line-height:1;letter-spacing:-.03em;margin:10px 0 14px}
+.cd-lead{font-size:18px;line-height:1.5;color:var(--ink-soft);margin-bottom:20px}
+.cd-meta{display:grid;gap:10px;margin-bottom:20px;border-top:1px solid var(--line);padding-top:16px}
+.cd-meta div{display:grid;grid-template-columns:110px 1fr;gap:12px}
+.cd-meta dt{font:600 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft);padding-top:3px}
+.cd-meta dd{font-size:15px;line-height:1.45}
+.cd-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin-bottom:8px}
+.cd-stats div{background:var(--lavender);border-radius:14px;padding:12px}
+.cd-stats b{display:block;font-size:26px;line-height:1.05;letter-spacing:-.02em}
+.cd-stats small{display:block;font-size:12.5px;line-height:1.3;color:var(--ink-soft);margin-top:4px}
+.cd-sec{margin-top:28px}
+.cd-sec h4{font:400 26px var(--serif);font-style:italic;color:var(--wisteria);margin-bottom:12px}
+.cd-challenge{font-size:17px;line-height:1.55}
+.cd-dec{border-top:1px solid var(--line);padding:12px 0}
+.cd-dec summary{list-style:none;display:flex;gap:12px;align-items:baseline;cursor:pointer;font-weight:700;font-size:16.5px}
+.cd-dec summary::-webkit-details-marker{display:none}
+.cd-dec .num{font:600 11px var(--mono);color:#3B9890}
+.cd-dec summary i{margin-left:auto;font-style:normal;font-size:20px;line-height:1;transition:transform .25s}
+.cd-dec[open] summary i{transform:rotate(45deg)}
+.cd-dec p{margin:8px 0 0 28px;font-size:15px;line-height:1.5;color:var(--ink-soft)}
+.cd-dec .why{background:var(--lavender);border-radius:10px;padding:8px 12px;color:var(--ink)}
+.cd-metrics,.cd-results{list-style:none;display:grid;gap:10px}
+.cd-metrics li{display:grid;gap:2px;padding-left:16px;border-left:3px solid var(--aqua)}
+.cd-metrics b{font-size:15.5px}.cd-metrics span{font-size:14px;color:var(--ink-soft)}
+.cd-results li{background:var(--ink);color:var(--floral);border-radius:14px;padding:12px 14px;font-size:15px}
+.cd-results small{display:block;font:600 10.5px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--aqua);margin-bottom:2px}
+.cd-chips{display:flex;flex-wrap:wrap;gap:6px}.cd-chips span{border:1.5px solid var(--ink);border-radius:99px;padding:6px 12px;font-size:13.5px;font-weight:600}
+.cd-learned{margin-top:28px;background:var(--wisteria);color:#fff;border-radius:20px;padding:20px 22px;font:400 22px/1.3 var(--serif);font-style:italic}
+.cd-learned small{display:block;font:600 11px var(--mono);font-style:normal;letter-spacing:.1em;text-transform:uppercase;opacity:.8;margin-bottom:6px}
+.cd-note{margin-top:20px;font:11.5px var(--mono);color:var(--ink-soft)}
+.cd-foot{display:flex;justify-content:flex-end;padding:12px 18px;border-top:1px solid var(--line)}
+.cd-next{display:flex;align-items:center;gap:10px;background:var(--ink);color:var(--floral);border-radius:99px;padding:10px 18px;font-size:14px;max-width:100%}
+.cd-next span{opacity:.7;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:40vw}
+.cd-next:hover{background:var(--wisteria)}
+@media (max-width:820px){dialog#cdlg{width:100vw;height:100dvh;max-width:none;max-height:none;border-radius:0}.cd-scroll{grid-template-columns:1fr}.cd-visual{position:relative;padding:16px 16px 0}.cd-body{padding:20px 18px 32px}.cd-meta div{grid-template-columns:90px 1fr}.cd-next span{display:none}}
+
+/* herramientas: teclado mecánico */
+.tools{background:var(--lavender)}
+.board{margin-top:34px;max-width:1040px;background:linear-gradient(160deg,#2E5A54,#173B37);border-radius:26px;padding:18px 18px 22px;box-shadow:0 30px 60px -30px rgba(23,59,55,.8),inset 0 2px 0 rgba(255,255,255,.08)}
+.oled{display:flex;align-items:center;gap:12px;background:#0E1F1C;border-radius:12px;padding:12px 16px;margin-bottom:16px;box-shadow:inset 0 2px 8px rgba(0,0,0,.5)}
+.oled .led{width:9px;height:9px;border-radius:50%;background:var(--aqua);box-shadow:0 0 10px var(--aqua);flex:none}
+.oled output{font:500 14px var(--mono);color:#CFE8A0;min-height:1.4em}
+.kb-label{font-size:10.5px;letter-spacing:.14em;color:var(--peri);margin:6px 4px 8px}
+.kb-row{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:10px}
+.key{--kc:var(--floral);position:relative;min-width:96px;height:72px;flex:1 0 auto;padding:8px 12px 12px;border-radius:12px;background:var(--kc);color:var(--ink);text-align:left;display:flex;flex-direction:column;justify-content:space-between;
+  box-shadow:inset 0 -6px 0 rgba(0,0,0,.18),0 4px 0 #0E1F1C,0 6px 10px rgba(0,0,0,.35);transition:transform .08s,box-shadow .08s}
+.key .g{font:700 11px var(--mono);opacity:.6}
+.key .n{font-weight:700;font-size:14.5px;line-height:1.1}
+.key:not(.daily){--kc:#E9E3D6;height:58px}
+.key:hover{transform:translateY(-2px)}
+.key.on{outline:3px solid #fff;outline-offset:2px}
+.key.press{animation:press .18s}
+@keyframes press{50%{transform:translateY(4px);box-shadow:inset 0 -2px 0 rgba(0,0,0,.18),0 0 0 #0E1F1C,0 1px 2px rgba(0,0,0,.3)}}
+.key.space{--kc:var(--floral);flex:1 1 100%;height:56px;align-items:center;justify-content:center;text-align:center}
+.kb-hint{margin-top:12px;font:11px var(--mono);color:var(--ink-soft)}
+@media (max-width:980px){.key{min-width:calc(50% - 5px);flex:1 1 calc(50% - 5px)}.key.space{flex-basis:100%}.board{padding:14px}}
+
+/* selector de idioma */
+.lang{position:fixed;top:14px;right:16px;z-index:50;display:flex;background:var(--ink);border-radius:99px;padding:4px;box-shadow:0 10px 24px -10px rgba(23,59,55,.6)}
+.lang button{color:var(--floral);opacity:.6;font:700 12px var(--mono);padding:6px 10px;border-radius:99px;transition:.2s}
+.lang button[aria-pressed=true]{background:var(--floral);color:var(--ink);opacity:1}
+@media (max-width:980px){.lang{top:10px;right:10px;padding:3px}.lang button{padding:5px 8px;font-size:11px}}
+.term-bar{align-items:center}
+.term-tabs{display:flex;gap:4px;margin-left:14px}
+.term-tab{font:500 12px var(--mono);color:var(--floral);opacity:.55;padding:6px 12px;border-radius:8px 8px 0 0;background:rgba(255,255,255,.04);transition:.2s}
+.term-tab[aria-selected=true]{opacity:1;background:rgba(255,255,255,.12);box-shadow:inset 0 -2px 0 var(--aqua)}
+.term-tab:hover{opacity:1}
+#steps.aporto{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:10px}
+#steps.aporto .step{display:block;border:1px dashed rgba(247,244,234,.18);border-radius:12px;padding:14px;border-top:1px dashed rgba(247,244,234,.18)}
+#steps.aporto .ap0{background:rgba(169,191,83,.12);border-style:solid;border-color:rgba(169,191,83,.45)}
+#steps.aporto strong{font-family:var(--mono);font-size:14px;color:var(--aqua)}
+#steps.aporto ul{list-style:none;margin-top:8px;display:grid;gap:6px;font-size:13px;opacity:.85}
+#steps.aporto li::before{content:"- ";color:var(--wisteria)}
+@media (max-width:980px){#steps.aporto{grid-template-columns:1fr 1fr}.term-tabs{margin-left:6px}.term-tab{padding:6px 8px;font-size:11px}}
+@media (max-width:560px){#steps.aporto{grid-template-columns:1fr}}
+
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="app">
+
+<!-- =============== CHAT (pantalla principal) =============== -->
+<aside class="chat" id="chat" aria-label="Chat con Nikkita">
+  <div class="phone">
+    <div class="chat-head">
+      <div class="avatar nk-face" aria-hidden="true"></div>
+      <div><b>Nikkita</b><small id="status">en línea · agente de Nicole</small></div>
+      
+    </div>
+    <div class="voicebar" id="voicebar" hidden><span class="vdot"></span><span id="vbLbl">En llamada</span><span data-i18n="vb"><button id="vbEnd">Colgar</button></span></div>
+    <div class="msgs" id="msgs" aria-live="polite"></div>
+    <div class="chips" id="chips"></div>
+    <form class="compose" id="compose">
+      <input id="say" placeholder="Escribe algo… se abre como email" data-ph-en="Type something… it opens as an email" aria-label="Escribe un mensaje para Nicole">
+      <button type="button" class="mic-btn" data-nikkita aria-label="Háblale por voz a Nikkita" title="Háblale por voz"><svg width="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><span data-i18n="mt"><span class="mic-tip">Háblale</span></span></button>
+      <button aria-label="Enviar"><svg width="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+    </form>
+  </div>
+</aside>
+
+<main>
+<!-- =============== HERO =============== -->
+<section class="hero" id="inicio">
+  <div class="blob"></div>
+  <span class="floaty star" style="left:8%;top:12%;font-size:28px"></span>
+  <span class="floaty star" style="left:46%;top:80%;font-size:18px;color:var(--aqua);animation-delay:-2s"></span>
+  <span class="floaty star" style="right:30%;top:10%;font-size:22px;color:var(--wisteria);animation-delay:-4s"></span>
+
+  <div class="hero-txt">
+  <div class="kicker mono"><span class="star" style="color:var(--aqua)"></span> Nicole Sebastiani · Conversational AI Designer · Lima</div>
+  <h1 data-i18n="h1">Diseño cómo<br><span class="strike">responde</span> <span class="hl">conversa</span><br>la IA.</h1>
+  <p class="lead" data-i18n="lead">Les doy voz, tono y límites a agentes de IA: qué sienten los usuarios, qué dice el agente y <b>cuándo le pasa la llamada a una persona</b>. Antes estuve del otro lado del teléfono, en soporte; por eso escucho primero.</p>
+  <div class="hero-foot">
+  <div class="stats">
+    <div><b>5</b><span data-i18n="st1">demos de agentes de voz</span></div>
+    <div><b>5</b><span data-i18n="st2">sectores</span></div>
+    <div><b class="inf">∞</b><span data-i18n="st3">pruebas antes de aprobar</span></div>
+  </div>
+  <div class="peel-slot" id="peelSlot">
+    <a class="under" id="under" href="#contacto" aria-label="Abierta a nuevos retos. Escríbeme"><svg viewBox="0 0 150 150" aria-hidden="true">
+      <defs><filter id="ink"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="2.2"/></filter>
+      <path id="ring" d="M75 75 m-56 0 a56 56 0 1 1 112 0 a56 56 0 1 1 -112 0"/></defs>
+      <g filter="url(#ink)" fill="currentColor" stroke="currentColor" opacity=".88">
+        <circle cx="75" cy="75" r="70" fill="none" stroke-width="3"/><circle cx="75" cy="75" r="44" fill="none" stroke-width="1.5"/>
+        <text font-family="Geist Mono,monospace" font-size="10.5" font-weight="600" letter-spacing="1" stroke="none"><textPath href="#ring" textLength="340" lengthAdjust="spacing" data-i18n="ring">ABIERTA A NUEVOS RETOS ✦ CONVERSATIONAL DESIGN ✦ VOICE UX ✦</textPath></text>
+        <text x="75" y="68" text-anchor="middle" font-family="Instrument Serif,serif" font-style="italic" font-size="17" stroke="none" data-i18n="me1">¡Me</text>
+        <text x="75" y="84" text-anchor="middle" font-family="Instrument Serif,serif" font-style="italic" font-size="17" stroke="none" data-i18n="me2">encontraste!</text>
+        <text x="75" y="101" text-anchor="middle" font-family="Geist Mono,monospace" font-size="8.5" font-weight="600" stroke="none" data-i18n="me3">→ ESCRÍBEME</text>
+      </g></svg></a>
+    <div class="sticker" id="sticker" role="button" tabindex="0" aria-label="Despegar el sticker de fresa"><div class="front" id="stFront"><svg viewBox="0 0 100 112" aria-hidden="true"><path d="M50 26 C20 22 6 42 13 64 C20 86 38 104 50 106 C62 104 80 86 87 64 C94 42 80 22 50 26Z" fill="#D33243"/>
+<g fill="#F2D27A"><ellipse cx="30" cy="50" rx="2" ry="3"/><ellipse cx="70" cy="50" rx="2" ry="3"/><ellipse cx="22" cy="70" rx="2" ry="3"/><ellipse cx="78" cy="70" rx="2" ry="3"/><ellipse cx="38" cy="90" rx="2" ry="3"/><ellipse cx="62" cy="90" rx="2" ry="3"/><ellipse cx="50" cy="38" rx="2" ry="3"/><ellipse cx="50" cy="98" rx="2" ry="3"/></g>
+<path d="M50 28 C40 12 26 16 20 22 C33 25 42 28 50 28 C58 28 67 25 80 22 C74 16 60 12 50 28Z" fill="#A9BF53"/><path d="M50 28 C48 18 50 9 57 4" stroke="#718804" stroke-width="5" stroke-linecap="round" fill="none"/>
+<circle cx="39" cy="62" r="5" fill="#173B37"/><circle cx="61" cy="62" r="5" fill="#173B37"/><circle cx="40.8" cy="60.2" r="1.8" fill="#fff"/><circle cx="62.8" cy="60.2" r="1.8" fill="#fff"/>
+<path d="M44 73 Q50 79 56 73" stroke="#173B37" stroke-width="3.2" fill="none" stroke-linecap="round"/><ellipse cx="30" cy="72" rx="5" ry="3.5" fill="#F0A3B0"/><ellipse cx="70" cy="72" rx="5" ry="3.5" fill="#F0A3B0"/></svg></div><div class="back-wrap" id="stBackWrap"><div class="back" id="stBack"><svg viewBox="0 0 100 112" aria-hidden="true"><path d="M50 26 C20 22 6 42 13 64 C20 86 38 104 50 106 C62 104 80 86 87 64 C94 42 80 22 50 26Z" fill="#EFE8DD"/><path d="M50 28 C40 12 26 16 20 22 C33 25 42 28 50 28 C58 28 67 25 80 22 C74 16 60 12 50 28Z" fill="#E6DED1"/><path d="M50 28 C48 18 50 9 57 4" stroke="#E6DED1" stroke-width="5" stroke-linecap="round" fill="none"/></svg></div></div></div>
+    <span class="peel-hint"><span data-i18n="peel">despégame →</span></span>
+  </div>
+  </div>
+  </div>
+  <aside class="emo-card" id="emoCard" aria-label="Simulador de emociones">
+    <div class="emo-top"><i></i><span data-i18n="emo1">simulador de emociones · audios reales</span></div>
+    <h3 data-i18n="emo2">¿Cómo llega el cliente?</h3>
+    <div class="emo-chips" id="emoChips"></div>
+    <div class="emo-screen"><div class="emo-meta"><span id="emoTag">[cheerfully]</span><span id="emoSrc">telecom</span></div><div class="emo-wave" id="emoWave"></div><p class="emo-say" id="emoSay"></p></div>
+    <button class="emo-play" id="emoPlay"><span>▶</span><b id="emoPlayLbl">Escuchar al agente</b></button>
+    <small><span data-i18n="emo3">Frases reales de mis agentes de telecom, energía y salud.</span></small>
+  </aside>
+
+</section>
+
+<!-- =============== ROBOTS / CASOS =============== -->
+<section class="bots" id="casos">
+  <div class="bots-stick">
+    <header>
+      <div class="eyebrow"><span class="star"></span> <span data-i18n="b1">02 · La familia de agentes</span></div>
+      <h2 data-i18n="b2">Cinco robots, <em>cinco rubros.</em></h2>
+    </header>
+    <div class="track-wrap" id="trackWrap">
+      <div class="ground"></div>
+      <div class="track" id="track"></div>
+      <article class="case" id="case" aria-live="polite"></article>
+    </div>
+    <div class="counter"><span id="cnum">01 / 05</span><div class="dots" id="dots"></div><span style="color:var(--ink-soft)"><span data-i18n="b3">· sigue bajando →</span></span></div>
+  </div>
+</section>
+
+<!-- =============== MÉTODO =============== -->
+<section id="metodo">
+  <div class="eyebrow"><span class="star"></span> <span data-i18n="m1">03 · Cómo trabajo</span></div>
+  <h2 data-i18n="m2">Mi método, <em>en modo terminal.</em></h2>
+  <p class="sub" data-i18n="m3">Seis pasos que repito en cada agente y, en la otra pestaña, lo que llevo a un equipo.</p>
+  <div class="term" role="region" aria-label="Método de diseño">
+    <div class="term-bar"><i></i><i></i><i></i><div class="term-tabs" role="tablist"><button class="term-tab" role="tab" aria-selected="true">metodo.sh</button><button class="term-tab" role="tab" aria-selected="false" data-i18n="tab2">lo-que-aporto.md</button></div><span>nicole@ntt: ~/<span data-i18n="agentes">agentes</span></span></div>
+    <div class="term-body">
+      <div><span class="p">$</span> <span id="termCmd">nikkita --metodo --verbose</span></div>
+      <div class="c" id="termCmt"># cargando 6 pasos…</div>
+      <div id="steps"></div>
+      <div style="margin-top:12px"><span class="p">$</span> <span class="cursor"></span></div>
+    </div>
+  </div>
+</section>
+
+<!-- =============== EXPERIENCIA =============== -->
+<section id="experiencia" style="background:var(--floral)">
+  <div class="eyebrow"><span class="star"></span> <span data-i18n="x1">04 · Recorrido</span></div>
+  <h2 data-i18n="x2">De resolver tickets <em>a diseñar a quien los resuelve.</em></h2>
+  <div class="xp">
+    <div class="xp-row"><div class="when"><span data-i18n="x3">2026 → hoy</span></div><h4>Conversational AI Designer<small>NTT DATA · Experience & Research</small></h4><p><span data-i18n="x4">Diseño y construyo demos de agentes de voz para telecom, banca, salud, energía y cobranza, en ElevenLabs y n8n. Paso los datos de cada cliente a reglas de diseño y hago UX research para e-commerce.</span></p></div>
+    <div class="xp-row"><div class="when"><span data-i18n="x5">feb 2025 → oct 2025</span></div><h4>Tech Support Senior<small>Métrica Andina</small></h4><p><span data-i18n="x6">Detecté y prioricé puntos de dolor a partir de incidencias y feedback. Probé APIs con Postman, analicé datos con SQL y NoSQL, y documenté flujos en Miro.</span></p></div>
+    <div class="xp-row"><div class="when"><span data-i18n="x7">jun 2022 → feb 2025</span></div><h4><span data-i18n="x8">Especialista de Service Desk</span><small>Canvia</small></h4><p><span data-i18n="x9">Atendí a usuarios con empatía y escucha activa. Ahí aprendí que una conversación funciona cuando la persona se siente escuchada, no cuando el sistema responde rápido.</span></p></div>
+  </div>
+</section>
+
+<!-- =============== HERRAMIENTAS =============== -->
+<section class="tools" id="herramientas">
+  <div class="eyebrow"><span class="star"></span> <span data-i18n="tl-eb">05 · Caja de herramientas</span></div>
+  <h2 data-i18n="tl-h2">Mi teclado, <em>mis herramientas.</em></h2>
+  <p class="sub" data-i18n="tl-sub">Arriba, las que uso a diario. Presiona una tecla (o tu teclado de verdad).</p>
+  <div class="board"><div class="oled"><span class="led"></span><output id="kbOut" aria-live="polite"></output></div><div id="kb"></div></div>
+</section>
+
+<!-- =============== CERTIFICADOS =============== -->
+<section class="certs" id="certificados">
+  <div class="eyebrow"><span class="star" style="color:var(--aqua)"></span> <span data-i18n="c1">06 · Credenciales</span></div>
+  <h2 data-i18n="c2">Lo que estudié <em>(y lo que sigo estudiando).</em></h2>
+  <p class="sub"><span data-i18n="c3">Certificaciones y formación. Cada tarjeta lleva a su credencial.</span></p>
+  <div class="cert-grid">
+    <a class="cert" style="--c:var(--aqua)" href="#" target="_blank" rel="noopener"><span class="arr">↗</span><div class="issuer"><i>O</i>OpenAI</div><h5>ChatGPT Expert — Core Knowledge</h5><time><span data-i18n="c4">AGO 2026</span></time></a>
+    <a class="cert" style="--c:var(--wisteria)" href="#" target="_blank" rel="noopener"><span class="arr">↗</span><div class="issuer"><i>G</i>Google · Coursera</div><h5>Google UX Design Specialization</h5><time>2024</time></a>
+    <a class="cert" style="--c:var(--peri)" href="#" target="_blank" rel="noopener"><span class="arr">↗</span><div class="issuer"><i>S</i>Scrum</div><h5>Scrum Fundamentals</h5><time>2023</time></a>
+    <a class="cert edu" style="--c:var(--aqua)" href="#" target="_blank" rel="noopener"><span class="arr">↗</span><div class="issuer"><i>TL</i>Toulouse Lautrec</div><h5>UX/UI Designer</h5><time>2026</time></a>
+    <a class="cert edu" style="--c:var(--wisteria)" href="#" target="_blank" rel="noopener"><span class="arr">↗</span><div class="issuer"><i>U</i>Universidad Privada del Norte</div><span data-i18n="c5"><h5>Ingeniería de Sistemas Computacionales</h5></span><time>2019 — 2023</time></a>
+  </div>
+</section>
+
+<!-- =============== CONTACTO =============== -->
+<section class="contact" id="contacto">
+  <div class="contact-head">
+    <div class="eyebrow"><span class="star"></span> <span data-i18n="k1">07 · Sobre mí y contacto</span></div>
+    <h2 data-i18n="k2">Hablemos, <span class="it">de verdad.</span></h2>
+    <p class="sub"><span data-i18n="k3">En la tablet te cuento un poco más de mí. En el escritorio: la carpeta es mi CV, el sobre copia mi correo y el sello te lleva a LinkedIn.</span></p>
+  </div>
+  <div class="contact-body">
+    <div class="ereader" aria-label="Sobre mí, en una tablet">
+      <div class="er-body">
+        <span class="er-stk s1"><svg viewBox="0 0 100 112" aria-hidden="true"><path d="M50 26 C20 22 6 42 13 64 C20 86 38 104 50 106 C62 104 80 86 87 64 C94 42 80 22 50 26Z" fill="#D33243"/>
+<g fill="#F2D27A"><ellipse cx="30" cy="50" rx="2" ry="3"/><ellipse cx="70" cy="50" rx="2" ry="3"/><ellipse cx="22" cy="70" rx="2" ry="3"/><ellipse cx="78" cy="70" rx="2" ry="3"/><ellipse cx="38" cy="90" rx="2" ry="3"/><ellipse cx="62" cy="90" rx="2" ry="3"/><ellipse cx="50" cy="38" rx="2" ry="3"/><ellipse cx="50" cy="98" rx="2" ry="3"/></g>
+<path d="M50 28 C40 12 26 16 20 22 C33 25 42 28 50 28 C58 28 67 25 80 22 C74 16 60 12 50 28Z" fill="#A9BF53"/><path d="M50 28 C48 18 50 9 57 4" stroke="#718804" stroke-width="5" stroke-linecap="round" fill="none"/>
+<circle cx="39" cy="62" r="5" fill="#173B37"/><circle cx="61" cy="62" r="5" fill="#173B37"/><circle cx="40.8" cy="60.2" r="1.8" fill="#fff"/><circle cx="62.8" cy="60.2" r="1.8" fill="#fff"/>
+<path d="M44 73 Q50 79 56 73" stroke="#173B37" stroke-width="3.2" fill="none" stroke-linecap="round"/><ellipse cx="30" cy="72" rx="5" ry="3.5" fill="#F0A3B0"/><ellipse cx="70" cy="72" rx="5" ry="3.5" fill="#F0A3B0"/></svg></span>
+        <span class="er-stk s2">&lt;/&gt;</span>
+        <span class="er-stk s3"><span data-i18n="k4">Ing. de Sistemas ✦</span></span>
+        <span class="er-stk s4 star"></span>
+        <span class="er-stk s5" aria-hidden="true">¡POW!</span>
+        <div class="er-screen" id="erScreen" aria-live="polite">
+          <div class="er-status"><span id="erClock"></span><span class="icons"><svg width="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M2 9a15 15 0 0 1 20 0M5.5 12.5a10 10 0 0 1 13 0M9 16a5 5 0 0 1 6 0"/><circle cx="12" cy="19.5" r="1" fill="currentColor"/></svg><span class="batt"><i></i></span></span></div>
+          <div class="er-tabs" id="erTabs" role="tablist"></div>
+          <div class="er-page" id="erPage"></div>
+          <div class="er-nav"><button id="erPrev" aria-label="Anterior">‹</button><div class="er-dots" id="erDots"></div><button id="erNext" aria-label="Siguiente">›</button></div>
+          <div class="er-home"></div>
+        </div>
+      </div>
+    </div>
+    <div class="desk-wrap" id="deskWrap"><div class="desk" id="desk" aria-label="Escritorio de contacto">
+      <a class="obj ticket" href="https://github.com/nsebastb" target="_blank" rel="noopener"><div><small>ADMIT ONE · CODE</small><b>@nsebastb</b></div><span>&lt;/&gt;</span><em class="lbl">GitHub</em></a>
+      <a class="obj folder" href="#" id="cvLink"><div class="paper"><span class="stamp">CV</span><b>Nicole</b><small>CONVERSATIONAL AI DESIGNER</small><i style="width:80%"></i><i style="width:60%"></i><i style="width:90%"></i><i style="width:45%"></i><i style="width:70%"></i></div><div class="front">curriculum.pdf ↓</div><em class="lbl"><span data-i18n="k5">Descargar CV</span></em></a>
+      <a class="obj stampx" href="https://www.linkedin.com/in/nicole-sebastiani" target="_blank" rel="noopener"><small><span data-i18n="k6">CORREO · PE</span></small><b>in</b><span>/nicole-sebastiani</span><em class="lbl">LinkedIn</em></a>
+      <div class="obj bcard"><span class="tape"></span><b>Nicole Sebastiani</b><small>Conversational AI Designer</small><p><span data-i18n="k7">Lima, Perú · remoto ✦</span></p></div>
+      <button class="obj env" id="mail"><span class="seal">N</span><span class="addr">nicolesebastiani15@gmail.com</span><em class="lbl"><span data-i18n="k8">Clic para copiar</span></em></button>
+      <div class="obj postit"><span data-i18n="k9">¡hablemos de agentes que escuchan! ✦</span></div>
+      <a class="btn desk-btn" href="mailto:nicolesebastiani15@gmail.com"><span data-i18n="k10">Escríbeme <span>→</span></span></a>
+    </div></div>
+  </div>
+</section>
+
+<footer><span>© 2026 Nicole Sebastiani</span><span><span data-i18n="f1">Hecho en Lima, mientras vuelvo a ver Modern Family</span></span></footer>
+</main>
+</div>
+
+<div class="lang" role="group" aria-label="Idioma / Language"><button data-lang="es" aria-pressed="true">ES</button><button data-lang="en" aria-pressed="false">EN</button></div>
+<button class="fab" id="fab"><span class="avatar nk-face" aria-hidden="true"></span><span data-i18n="fab">Chatea con Nikkita</span></button>
+<dialog id="cdlg" aria-label="Caso completo"><div class="cd-bar"><span class="cd-count"></span><span class="sp"></span><button class="cd-prev" aria-label="Caso anterior">←</button><button class="cd-nextbtn" aria-label="Caso siguiente">→</button><button class="cd-close" aria-label="Cerrar">✕</button></div>
+<div class="cd-scroll" tabindex="-1" autofocus><div class="cd-visual"></div><div class="cd-body"></div></div>
+<div class="cd-foot"><button class="cd-next"><b>Siguiente caso</b><span></span>→</button></div></dialog>
+<dialog id="vdlg"><header><span class="star" style="color:var(--wisteria)"></span><span id="vtitle"></span><button id="vclose" aria-label="Cerrar">×</button></header><video id="vel" controls playsinline preload="none"></video></dialog>
+<div class="nik-pet" id="pet" hidden><div class="pet-say" id="petSay"></div><div class="pet-body" id="petBody"></div><button class="pet-x" id="petX"><span data-i18n="px">adiós ✕</span></button></div>
+<div class="toast" id="toast">copiado ✦</div>
+
+<script>/* casos de estudio (tu cases.js) */
+/* Contenido de los casos de estudio · ES / EN
+   Casos agnósticos: sin nombres de clientes, dolores internos ni sistemas. NTT DATA solo aparece en Clarito y en la experiencia.
+   Cada caso va a lo esencial: cifras, reto, decisiones con su porqué, cómo se mide, resultados y otras funciones.
+   decisions: [título, qué, por qué] · metrics: [qué mido, por qué] · videos: [src, poster, aspect-ratio opcional]
+   group: voice | more · el orden de CASES es el orden del índice. */
+window.CASES = [
+{
+  id:"clarito", kind:"red", group:"voice", type:{es:"Agente de voz · Demo en evento",en:"Voice agent · Event demo"},
+  topic:{es:"Clarito · asesor de voz para ventas",en:"Clarito · voice sales advisor"},
+  sector:{es:"Telecomunicaciones",en:"Telecommunications"}, year:"2026",
+  title:{es:"Clarito, asesor de voz para ventas",en:"Clarito, a voice sales advisor"},
+  short:{es:"Clarito: un asesor de voz con personalidad, presentado en vivo en un evento.",en:"Clarito: a voice advisor with personality, presented live at an event."},
+  line:{es:"«¡Hola! Soy Clarito, ¿en qué te puedo ayudar hoy?»",en:"“Hi! I’m Clarito, how can I help you today?”"},
+  lead:{es:"Un asesor de voz con nombre y personalidad que ayuda a elegir plan hogar, equipo o accesorios y a coordinar el retiro o la entrega, sin menús ni formularios.",
+        en:"A voice advisor with its own name and personality that helps customers choose a home plan, device or accessories and arranges pickup or delivery, with no menus or forms."},
+  context:{es:"Demo presentada en vivo en un evento de experiencia de cliente, creada por NTT DATA",en:"Live demo presented at a customer experience event, created by NTT DATA"},
+  role:{es:"Diseño conversacional y UX, y construcción del agente en ElevenLabs",en:"Conversational design and UX, and agent build in ElevenLabs"},
+  recording:true,
+  stats:[["En vivo",{es:"Presentado en un evento de cliente",en:"Presented at a client event"}],["3",{es:"Versiones: de marca, agnóstica y en portugués",en:"Versions: branded, brand-agnostic and Portuguese"}],["0",{es:"Menús o formularios",en:"Menus or forms"}],["1",{es:"Próximo paso claro en cada cierre",en:"Clear next step at every close"}]],
+  challenge:{es:"En un evento con ruido y público, el agente tenía que sonar cercano y vender sin presionar, hablándole a personas que nunca habían usado un asesor de voz.",
+             en:"At a noisy event in front of an audience, the agent had to sound approachable and sell without pressure, talking to people who had never used a voice advisor."},
+  videos:[["assets/clarito-demo.mp4","assets/clarito-demo-poster.jpg","454/850"]],
+  decisions:[
+    [{es:"Un personaje, no una voz anónima",en:"A character, not an anonymous voice"},{es:"Clarito tiene nombre, cuerpo y una boca que se mueve con su voz.",en:"Clarito has a name, a body and a mouth that moves with its voice."},{es:"Una cara y un nombre hacen más natural hablarle a una máquina frente a otras personas.",en:"A face and a name make talking to a machine in front of other people feel natural."}],
+    [{es:"Preguntar antes de ofrecer",en:"Ask before offering"},{es:"Primero entiende qué busca el cliente, después recomienda.",en:"It first understands what the customer wants, then recommends."},{es:"Una recomendación sin contexto se siente como presión de venta.",en:"A recommendation without context feels like sales pressure."}],
+    [{es:"Solo lo que existe",en:"Only what exists"},{es:"El catálogo de planes, equipos y accesorios vive en una base de datos que el agente consulta.",en:"The catalogue of plans, devices and accessories lives in a database the agent queries."},{es:"Así nunca inventa precios ni características.",en:"So it never makes up prices or features."}],
+    [{es:"Una misma lógica, varias versiones",en:"One logic, several versions"},{es:"Diseñé una versión agnóstica de marca y otra en portugués.",en:"I designed a brand-agnostic version and a Portuguese one."},{es:"Para adaptar el mismo diseño a otros operadores e idiomas sin empezar de cero.",en:"To adapt the same design to other operators and languages without starting over."}]
+  ],
+  metrics:[
+    [{es:"Conversaciones que terminan en retiro o entrega programada",en:"Conversations that end in a scheduled pickup or delivery"},{es:"Es la señal de que el agente no solo conversa: lleva a una acción.",en:"It shows the agent doesn’t just talk: it leads to an action."}],
+    [{es:"NPS de la experiencia al cierre",en:"Experience NPS at the close"},{es:"Vender sin presionar tiene que notarse en cómo se sintió el cliente.",en:"Selling without pressure has to show in how the customer felt."}]
+  ],
+  others:[
+    {es:"Recomendación de planes hogar, equipos y accesorios",en:"Recommends home plans, devices and accessories"},
+    {es:"Coordinación de retiro en tienda o entrega",en:"Arranges in-store pickup or delivery"},
+    {es:"Transcripción de la conversación en pantalla",en:"On-screen transcript of the conversation"},
+    {es:"Registro del pedido en una base de datos",en:"Logs the order in a database"}
+  ],
+  learned:{es:"Un agente de voz no termina en la conversación: termina cuando el cliente sabe cuál es su siguiente paso.",
+           en:"A voice agent doesn’t end with the conversation: it ends when the customer knows their next step."}
+},
+{
+  id:"banca", kind:"voice", group:"voice", type:{es:"Agente de voz · Demo",en:"Voice agent · Demo"},
+  topic:{es:"Acceso a la app y seguridad",en:"App access and security"},
+  sector:{es:"Banca",en:"Banking"}, year:"2026",
+  title:{es:"Agente de voz para acceso a la app",en:"Voice agent for app access"},
+  short:{es:"Cómo se diseña la seguridad en una llamada.",en:"How security is designed into a call."},
+  line:{es:"«Por tu seguridad, nunca te voy a pedir tu clave ni los códigos que te lleguen.»",en:"“For your security, I will never ask for your password or the codes you receive.”"},
+  lead:{es:"Un agente que atiende a clientes que no pueden entrar a su app bancaria: entiende qué falla, los guía y deriva cuando la seguridad lo exige.",
+        en:"A voice agent for customers locked out of their banking app: it works out what is failing, guides them and hands over when security requires it."},
+  role:{es:"Diseño conversacional y UX completo y construcción del demo",en:"End-to-end conversational design and UX, and demo build"},
+  stats:[["3",{es:"Tipos de falla de acceso priorizados",en:"Access failure types prioritised"}],["1",{es:"Pregunta para ubicar la falla",en:"Question to locate the failure"}],["9",{es:"Gestiones adicionales en el mismo agente",en:"Additional requests in the same agent"}],["0",{es:"Claves o códigos solicitados",en:"Passwords or codes requested"}]],
+  challenge:{es:"Quien llama porque no puede entrar a su app suele estar apurado y preocupado por un posible fraude. Cada tipo de falla pide una conversación distinta.",
+             en:"People who call because they can’t get into their app are usually in a hurry and worried about possible fraud. Each type of failure needs a different conversation."},
+  decisions:[
+    [{es:"Diagnosticar antes de guiar",en:"Diagnose before guiding"},{es:"Una sola pregunta ubica la falla: rostro, código o contraseña.",en:"A single question locates the failure: face, code or password."},{es:"Cada falla tiene su propio camino; guiar sin saber cuál alarga la llamada.",en:"Each failure has its own path; guiding without knowing which one makes the call longer."}],
+    [{es:"La seguridad no se negocia",en:"Security is non-negotiable"},{es:"El agente nunca pide claves, PIN ni códigos, y lo dice en voz alta.",en:"The agent never asks for passwords, PINs or codes, and says so out loud."},{es:"Decirlo en voz alta genera confianza y enseña al cliente a no compartir esos datos.",en:"Saying it out loud builds trust and teaches customers not to share that data."}],
+    [{es:"El fraude cambia el orden",en:"Fraud changes the order"},{es:"Primero se protege la cuenta y después se recoge el detalle.",en:"The account is protected first and the details gathered after."},{es:"En un posible fraude, el detalle puede esperar; la protección no.",en:"In a possible fraud, the details can wait; protection can’t."}],
+    [{es:"Derivar con contexto",en:"Hand over with context"},{es:"El asesor recibe un resumen de lo que pasó.",en:"The advisor receives a summary of what happened."},{es:"Para que el cliente no tenga que repetir su historia.",en:"So the customer doesn’t have to repeat their story."}]
+  ],
+  metrics:[
+    [{es:"Fallas de acceso resueltas sin derivar",en:"Access failures resolved without handover"},{es:"Mide si el diagnóstico y la guía funcionan.",en:"Shows whether the diagnosis and guidance work."}],
+    [{es:"Derivaciones con resumen para el asesor",en:"Handovers with a summary for the advisor"},{es:"Una derivación sin contexto es una llamada que empieza de cero.",en:"A handover without context is a call that starts from zero."}],
+    [{es:"Desenlace y NPS por llamada",en:"Outcome and NPS per call"},{es:"Para saber qué mejorar primero.",en:"To know what to improve first."}]
+  ],
+  others:[
+    {es:"Movimientos no reconocidos",en:"Unrecognised transactions"},
+    {es:"Pérdida o robo de tarjeta",en:"Lost or stolen cards"},
+    {es:"Actualización de datos",en:"Personal data updates"},
+    {es:"Estado de cuenta y pago de servicios",en:"Account statements and bill payments"},
+    {es:"Reclamos, seguros y deudas",en:"Complaints, insurance and debts"}
+  ],
+  learned:{es:"En un banco, la confianza se construye con lo que el agente se niega a pedir.",
+           en:"In a bank, trust is built on what the agent refuses to ask for."}
+},
+{
+  id:"salud", kind:"voice", group:"voice", type:{es:"Agente de voz · Demo",en:"Voice agent · Demo"},
+  topic:{es:"Citas y triaje de urgencias",en:"Appointments and emergency triage"},
+  sector:{es:"Salud",en:"Healthcare"}, year:"2026",
+  title:{es:"Agente de voz para servicios de salud",en:"Voice agent for healthcare services"},
+  short:{es:"El momento en que el agente deja de agendar y empieza a cuidar.",en:"The moment the agent stops scheduling and starts caring."},
+  line:{es:"«Sabe cuándo dejar de agendar para empezar a cuidar.»",en:"“It knows when to stop scheduling and start caring.”"},
+  lead:{es:"Un agente que atiende desde una cita de laboratorio hasta una posible urgencia, y que sabe cuándo dejar de agendar para empezar a cuidar.",
+        en:"A voice agent that handles everything from lab appointments to possible emergencies, and knows when to stop scheduling and start caring."},
+  role:{es:"Diseño conversacional y UX completo y construcción del demo",en:"End-to-end conversational design and UX, and demo build"},
+  stats:[["8",{es:"Gestiones en una sola línea",en:"Requests on a single line"}],["2–3",{es:"Horarios ofrecidos por voz, en vez de un calendario",en:"Time slots offered by voice, instead of a calendar"}],["4",{es:"Datos confirmados antes de cerrar",en:"Details confirmed before closing"}],["0",{es:"Diagnósticos o consejos médicos",en:"Diagnoses or medical advice"}]],
+  challenge:{es:"En una misma línea llaman personas que quieren un estacionamiento y otras que se sienten mal. El agente tiene que distinguirlas sin hacer esperar a nadie.",
+             en:"The same line gets calls from people who want a parking spot and from people who feel unwell. The agent has to tell them apart without making anyone wait."},
+  videos:[["assets/salud.mp4","assets/salud-poster.jpg"]],
+  decisions:[
+    [{es:"Escuchar la urgencia en todo momento",en:"Listen for urgency at all times"},{es:"Si aparece una señal de riesgo, el agente suspende el trámite y pasa al triaje.",en:"If a risk signal appears, the agent pauses the request and moves to triage."},{es:"Una urgencia no puede esperar a que termine un trámite.",en:"An emergency can’t wait for a request to finish."}],
+    [{es:"No diagnostica ni aconseja",en:"It doesn’t diagnose or advise"},{es:"Orienta y deriva a quien corresponda.",en:"It guides and refers to the right person."},{es:"El criterio médico no se delega a un agente.",en:"Medical judgement isn’t delegated to an agent."}],
+    [{es:"De pantalla a voz",en:"From screen to voice"},{es:"En lugar de un calendario, ofrece dos o tres horarios.",en:"Instead of a calendar, it offers two or three time slots."},{es:"Por voz, una lista larga satura la memoria y alarga la llamada.",en:"By voice, a long list overloads memory and stretches the call."}],
+    [{es:"Confirmar antes de cerrar",en:"Confirm before closing"},{es:"Repite especialidad, día, hora y sede.",en:"It repeats specialty, day, time and location."},{es:"Un error en la cita obliga a volver a llamar.",en:"A booking mistake means calling back."}]
+  ],
+  metrics:[
+    [{es:"Señales de urgencia detectadas",en:"Urgency signals detected"},{es:"La métrica más importante: ninguna urgencia debe quedar atrapada en un trámite.",en:"The most important metric: no emergency should get stuck in a request."}],
+    [{es:"Citas confirmadas sin errores de datos",en:"Appointments confirmed without data errors"},{es:"Mide si la confirmación por voz cumple su función.",en:"Shows whether voice confirmation does its job."}],
+    [{es:"Desenlace y NPS por llamada",en:"Outcome and NPS per call"},{es:"Para ver qué gestiones resuelve bien y cuáles no.",en:"To see which requests it handles well and which it doesn’t."}]
+  ],
+  results:[
+    [{es:"Después de la demo",en:"After the demo"},{es:"Se pidió ampliar el caso de laboratorio e imágenes",en:"A request to extend the lab and imaging use case"}]
+  ],
+  others:[
+    {es:"Citas por especialidad",en:"Appointments by specialty"},
+    {es:"Imágenes y laboratorio",en:"Imaging and lab tests"},
+    {es:"Terapias",en:"Therapy"},
+    {es:"Costos y pagos",en:"Costs and payments"},
+    {es:"Recojo de medicinas",en:"Medicine pickup"},
+    {es:"Estacionamiento",en:"Parking"}
+  ],
+  learned:{es:"En salud, el diseño más importante es el de la transición: el momento en que el agente deja de ser administrativo y pasa a cuidar.",
+           en:"In healthcare, the most important design is the transition: the moment the agent stops being administrative and starts caring."}
+},
+{
+  id:"energy", kind:"voice", group:"voice", type:{es:"Agente de voz · Piloto",en:"Voice agent · Pilot"},
+  topic:{es:"Interrupciones de servicio",en:"Service outages"},
+  sector:{es:"Energía",en:"Energy"}, year:"2026",
+  title:{es:"Agente de voz para interrupciones de servicio",en:"Voice agent for service outages"},
+  short:{es:"De una demo a un piloto, recortando alcance con criterio.",en:"From a demo to a pilot, cutting scope with judgement."},
+  line:{es:"«Diseñar bien también es decidir qué no integrar todavía.»",en:"“Good design is also deciding what not to integrate yet.”"},
+  lead:{es:"Un agente que atiende en lenguaje natural llamadas por cortes de energía: identifica al cliente, consulta si ya existe un reporte, registra el caso y deriva a una persona cuando hay riesgo.",
+        en:"A voice agent that handles power-outage calls in natural language: it identifies the customer, checks for an existing report, logs the case and hands over to a person when there is risk."},
+  role:{es:"Diseño completo (flujo, matriz de emociones, tono, prompt, métricas y dashboard) y construcción",en:"Full design (flow, emotion matrix, tone, prompt, metrics and dashboard) and build"},
+  stats:[["16 → 4",{es:"Flujos identificados → flujos en el piloto",en:"Flows identified → flows in the pilot"}],["1",{es:"Flujo para todas las gestiones",en:"Flow for every request"}],["1",{es:"Instrucción de seguridad antes de pedir datos",en:"Safety instruction before asking for details"}],["Piloto",{es:"Siguiente paso acordado tras la demo",en:"Next step agreed after the demo"}]],
+  challenge:{es:"Quien llama por un corte suele estar molesto o preocupado, y necesita que lo atiendan rápido y sin repetir sus datos.",
+             en:"People calling about an outage are usually upset or worried, and need quick help without repeating their details."},
+  videos:[["assets/energy.mp4","assets/energy-poster.jpg"]],
+  decisions:[
+    [{es:"El riesgo cambia el orden",en:"Risk changes the order"},{es:"Si detecta peligro, primero da la instrucción de seguridad y después pide dirección y contacto.",en:"If it detects danger, it gives the safety instruction first and asks for address and contact details after."},{es:"La seguridad de la persona va antes que cualquier registro.",en:"The person’s safety comes before any record."}],
+    [{es:"Sin duplicar",en:"No duplicates"},{es:"Antes de registrar, consulta si ya existe un reporte por el mismo motivo.",en:"Before logging, it checks whether a report already exists for the same issue."},{es:"En un corte masivo, los reportes repetidos saturan a quien tiene que resolverlos.",en:"In a mass outage, repeated reports overload the people who have to fix them."}],
+    [{es:"La emoción se diseña por situación",en:"Emotion is designed per situation"},{es:"Cada momento tiene intención, frase y tag de voz.",en:"Each moment has an intent, a line and a voice tag."},{es:"El tono se ajusta a lo que vive el cliente, y el tag nunca se cuela en lo que escucha.",en:"The tone fits what the customer is going through, and the tag never leaks into what they hear."}],
+    [{es:"Priorizar para el piloto",en:"Prioritise for the pilot"},{es:"De dieciséis flujos, cuatro entran al piloto.",en:"Of sixteen flows, four go into the pilot."},{es:"Los que más llamadas absorben en un corte y los que protegen a un cliente en riesgo; el resto queda en la hoja de ruta.",en:"Those that absorb the most calls in an outage and those that protect a customer at risk; the rest stays on the roadmap."}]
+  ],
+  metrics:[
+    [{es:"Resolución sin asesor",en:"Resolution without an advisor"},{es:"Mide cuánto volumen absorbe el agente por sí solo.",en:"Shows how much volume the agent absorbs on its own."}],
+    [{es:"Derivaciones con contexto",en:"Handovers with context"},{es:"Que la persona que recibe la llamada sepa quién llama, qué reportó y en qué paso quedó.",en:"So whoever takes the call knows who’s calling, what they reported and where they stopped."}],
+    [{es:"Reportes duplicados evitados",en:"Duplicate reports avoided"},{es:"El valor del agente para operaciones durante un corte masivo.",en:"The agent’s value to operations during a mass outage."}],
+    [{es:"Duración de la llamada",en:"Call duration"},{es:"Para comprobar que la conversación natural no alarga la atención.",en:"To check that natural conversation doesn’t make calls longer."}]
+  ],
+  results:[
+    [{es:"Reacción a la demo",en:"Reaction to the demo"},{es:"Se validó el enfoque",en:"The approach was validated"}],
+    [{es:"Siguiente paso acordado",en:"Agreed next step"},{es:"Piloto acotado, centrado en interrupciones de servicio",en:"A scoped pilot focused on service outages"}],
+    [{es:"Registro por llamada",en:"Record per call"},{es:"Datos del cliente, motivo y número de orden, listos para operaciones",en:"Customer details, reason and order number, ready for operations"}]
+  ],
+  others:[
+    {es:"Información de facturación y consumos",en:"Billing and usage information"},
+    {es:"Pagos",en:"Payments"},
+    {es:"Copia de recibo",en:"Bill copies"},
+    {es:"Cambio de titular",en:"Change of account holder"},
+    {es:"Dashboard de seguimiento",en:"Tracking dashboard"}
+  ],
+  learned:{es:"Diseñar bien también es decidir qué no integrar todavía. Un piloto acotado demuestra el valor del agente sin depender de sistemas que aún no están listos.",
+           en:"Good design is also deciding what not to integrate yet. A scoped pilot proves the agent’s value without depending on systems that aren’t ready."}
+},
+{
+  id:"pago", kind:"voice", group:"voice", type:{es:"Agente de voz · Demo",en:"Voice agent · Demo"},
+  topic:{es:"Negociación de pagos",en:"Payment negotiation"},
+  sector:{es:"Cobranza",en:"Collections"}, year:"2026",
+  title:{es:"Agente de voz para cobranza",en:"Voice agent for collections"},
+  short:{es:"Negociar una deuda sin presionar.",en:"Negotiating a debt without pressure."},
+  line:{es:"«El reto no es cobrar, sino lograr un acuerdo que la persona pueda cumplir.»",en:"“The challenge isn’t collecting, it’s reaching an agreement the person can keep.”"},
+  lead:{es:"Un agente que negocia el pago de una deuda de forma escalonada y registra el acuerdo, sin presionar al cliente.",
+        en:"A voice agent that negotiates debt repayment in installments and records the agreement, firm but never pressuring."},
+  role:{es:"Diseño conversacional y UX, y construcción del demo",en:"Conversational design and UX, and demo build"},
+  stats:[["4 → 1",{es:"Etapas de cobranza en un solo flujo",en:"Collection stages in a single flow"}],["3",{es:"Ofertas escalonadas: hoy, cuotas o descuento",en:"Stepped offers: today, instalments or discount"}],["0",{es:"Ofertas inventadas por el agente",en:"Offers made up by the agent"}],["En vivo",{es:"Registro del acuerdo durante la llamada",en:"Agreement recorded during the call"}]],
+  challenge:{es:"En una llamada de cobranza, el cliente suele llegar a la defensiva. El reto no es cobrar, sino lograr un acuerdo que la persona pueda cumplir.",
+             en:"In a collections call, the customer is usually on the defensive. The challenge isn’t collecting, it’s reaching an agreement the person can keep."},
+  videos:[["assets/pago-1.mp4","assets/pago-1-poster.jpg"]],
+  decisions:[
+    [{es:"Un solo flujo para todas las etapas",en:"One flow for every stage"},{es:"Solo cambian la deuda que presenta y las ofertas que puede hacer.",en:"Only the debt presented and the available offers change."},{es:"Un mismo comportamiento es más fácil de mantener, probar y mejorar.",en:"One behaviour is easier to maintain, test and improve."}],
+    [{es:"Escalera de ofertas definidas",en:"A ladder of predefined offers"},{es:"Empieza por el pago de hoy y, si no es posible, pasa a cuotas o descuento.",en:"It starts with paying today and, if that’s not possible, moves to instalments or a discount."},{es:"Para llegar a un acuerdo que la persona pueda cumplir, sin prometer lo que no se puede.",en:"To reach an agreement the person can keep, without promising what can’t be given."}],
+    [{es:"Firme y respetuoso, sin amenazas",en:"Firm and respectful, no threats"},{es:"El tono acompaña la negociación; nunca la empuja.",en:"The tone supports the negotiation; it never pushes it."},{es:"Un cliente presionado cuelga; uno escuchado negocia.",en:"A pressured customer hangs up; a heard one negotiates."}],
+    [{es:"Validar antes de hablar de la deuda",en:"Verify before discussing the debt"},{es:"Confirma que habla con el titular.",en:"It confirms it’s speaking with the account holder."},{es:"Una deuda es información privada.",en:"A debt is private information."}]
+  ],
+  metrics:[
+    [{es:"Acuerdos de pago logrados",en:"Payment agreements reached"},{es:"El resultado principal de la llamada.",en:"The main outcome of the call."}],
+    [{es:"Motivo de no pago",en:"Reason for non-payment"},{es:"Entender por qué no se paga ayuda a ajustar las ofertas.",en:"Understanding why people don’t pay helps adjust the offers."}],
+    [{es:"NPS al cierre",en:"NPS at the close"},{es:"Cobrar sin dañar la relación con el cliente.",en:"Collecting without damaging the customer relationship."}]
+  ],
+  others:[
+    {es:"Validación del titular",en:"Account holder verification"},
+    {es:"Registro del compromiso de pago",en:"Records the payment commitment"},
+    {es:"Derivación a un asesor",en:"Handover to an advisor"},
+    {es:"Motivo de no pago y NPS al cierre",en:"Reason for non-payment and NPS at the close"}
+  ]
+},
+{
+  id:"veridik", kind:"research", group:"more", type:{es:"UX/UI · Mobile",en:"UX/UI · Mobile"},
+  sector:{es:"Empleo · producto",en:"Jobs · product"}, year:"",
+  title:{es:"Veridik, la verdad sobre tu próximo empleo",en:"Veridik, the truth about your next job"},
+  short:{es:"Reseñas reales de empresas y sueldos para decidir con datos.",en:"Real company reviews and salaries to decide with data."},
+  line:{es:"«Una plataforma bien diseñada mejora la transparencia del mercado laboral.»",en:"“A well-designed platform improves job-market transparency.”"},
+  lead:{es:"En un mercado donde las vacantes se idealizan y las experiencias reales quedan ocultas, los profesionales deciden su carrera a ciegas. Veridik los pone del lado del que decide.",en:"In a market where job ads are idealised and real experiences stay hidden, professionals choose their careers blind. Veridik puts them on the deciding side."},
+  role:{es:"Diseñadora UX/UI",en:"UX/UI designer"},
+  tools:"Figma",
+  challenge:{es:"Las descripciones de vacantes idealizan el puesto; la experiencia real de quienes ya trabajaron ahí es el dato que falta para decidir bien.",en:"Job descriptions idealise the role; the real experience of past employees is the missing data for a good decision."},
+  quote:{es:"Una plataforma bien diseñada no solo ayuda a decidir: mejora la transparencia del mercado laboral.",en:"A well-designed platform doesn’t just help people decide: it improves job-market transparency."},
+  answer:{es:"Veridik muestra reseñas reales, sueldos y un ranking, con publicación anónima y moderación para cuidar la honestidad.",en:"Veridik shows real reviews, salaries and a ranking, with anonymous posting and moderation to protect honesty."},
+  shots:["assets/veridik-1.png","assets/veridik-2.png","assets/veridik-3.png"],
+  tilesTitle:{es:"Diseño final",en:"Final design"},
+  tiles:[
+    [{es:"Ranking de empresas",en:"Company ranking"},{es:"Onboarding y home que ponen la reputación al frente.",en:"Onboarding and home that put reputation first."}],
+    [{es:"Reseñas anónimas",en:"Anonymous reviews"},{es:"Calificación y publicación protegida, con moderación.",en:"Protected rating and posting, with moderation."}],
+    [{es:"Comparador",en:"Comparator"},{es:"Sueldos, empleos y postulación, para decidir con datos.",en:"Salaries, jobs and applying, to decide with data."}]
+  ]
+}
+];
+
+/* Situaciones del simulador de emociones (líneas reales de los casos) */
+window.EMO_PLAY = [
+  {k:"greet",   tag:"[cheerfully]", e:{es:"Saluda",en:"Greets"},          tone:{es:"Amable, energía moderada",en:"Friendly, moderate energy"}, say:{es:"¡Hola! Soy tu asesor por hoy…",en:"Hi! I’m your advisor today…"}, src:"telco", energy:.55, speed:1, warmth:.7},
+  {k:"confused", tag:"[calmly]",e:{es:"Está confundido",en:"Is confused"}, tone:{es:"Paciente, paso a paso",en:"Patient, step by step"}, say:{es:"Tranqui, lo vemos paso a paso.",en:"No worries, let’s go step by step."}, src:"telco", energy:.3, speed:.6, warmth:.85},
+  {k:"angry",   tag:"[empathetic]", e:{es:"Está molesto",en:"Is upset"},       tone:{es:"Calma, contención",en:"Calm, containment"}, say:{es:"Te entiendo. Lo revisamos juntos.",en:"I understand. Let’s check it together."}, src:"telco", energy:.22, speed:.45, warmth:.95},
+  {k:"urgent",  tag:"[serious]", e:{es:"Tiene una emergencia",en:"Has an emergency"}, tone:{es:"Empática, deriva ya",en:"Empathetic, hand off now"}, say:{es:"Un momento, te comunico con un ejecutivo.",en:"One moment, I’m connecting you with an agent."}, src:"energy", energy:.7, speed:1.5, warmth:.6},
+  {k:"buy",     tag:"[confident]", e:{es:"Quiere comprar",en:"Wants to buy"}, tone:{es:"Seguridad, cierre",en:"Confidence, closing"}, say:{es:"Perfecto, voy a registrar tus datos.",en:"Perfect, I’ll register your details."}, src:"telco", energy:.8, speed:1.15, warmth:.65},
+  {k:"bye",     tag:"[warmly]", e:{es:"Se despide",en:"Says goodbye"},    tone:{es:"Cálido, breve",en:"Warm, brief"}, say:{es:"Gracias por confiar en nosotros.",en:"Thank you for trusting us."}, src:"salud", energy:.4, speed:.8, warmth:.9}
+];
+
+</script>
+<script>
+/* ===================== IDIOMA ===================== */
+let LANG='es'; try{ const sv=localStorage.getItem('ns-lang'); LANG = sv || 'es'; }catch(e){}
+const FIX={'En vivo':{es:'En vivo',en:'Live'},'Piloto':{es:'Piloto',en:'Pilot'}};
+const T=o=> o==null?'' : typeof o==='string' ? (FIX[o]?FIX[o][LANG]:o) : (o[LANG]??o.es);
+const L=(es,en)=> LANG==='en'?en:es;
+
+/* ===================== DATOS (edita aquí) ===================== */
+const EMAIL = 'nicolesebastiani15@gmail.com';
+const CV_URL = '#'; // ← pega aquí el link a tu CV en PDF
+const AGENT_ID = 'agent_2401m4by69x4e54v5h02b7tqsa6v'; // Nikkita (ElevenLabs)
+const V = 'assets/voz/';
+
+// Los textos de cada caso vienen de CASES (tu cases.js, ES/EN). Aquí solo va lo propio de cada robot.
+const BOTMETA = [
+  {id:'clarito', head:'#A0D8CD', name:{es:'Clarito',en:'Clarito'},     says:{es:'¿Aló? ¡Soy Clarito! 📱',en:'Hello? I’m Clarito! 📱'}},
+  {id:'banca',   head:'#3B9890', name:{es:'Banca',en:'Banking'},        says:{es:'Nunca te pediré tu clave 🔒',en:'I’ll never ask for your password 🔒'}},
+  {id:'salud',   head:'#F0A3B0', name:{es:'Dra. Salud',en:'Dr. Health'},says:{es:'Respira, aquí estoy 🩺',en:'Breathe, I’m here 🩺'}},
+  {id:'energy',  head:'#A9BF53', name:{es:'Energía',en:'Energy'},       says:{es:'¿Corte de luz? Ya voy ⚡',en:'Power outage? On my way ⚡'}},
+  {id:'pago',    head:'#E07C8E', name:{es:'Cobranza',en:'Collections'}, says:{es:'Busquemos un acuerdo 🤝',en:'Let’s reach an agreement 🤝'}},
+];
+const BOTS = BOTMETA.map(m=>{ const c=CASES.find(x=>x.id===m.id)||{}; const v=(c.videos||[])[0]||[]; return {...m, c, video:v[0]||null, poster:v[1]||null} });
+
+const STEPS = [
+  [{es:'Escuchar los datos del cliente',en:'Listen to the client’s data'},{es:'Categorías de llamadas, catálogos, flujos y mensajes actuales.',en:'Call categories, catalogues, current flows and messages.'}],
+  [{es:'Definir rol y personalidad',en:'Define role & persona'},{es:'Quién es el agente y qué no puede hacer. Los límites, primero.',en:'Who the agent is and what it can’t do. Limits first.'}],
+  [{es:'Diseñar la matriz de emociones',en:'Design the emotion matrix'},{es:'Por situación: qué siente el cliente, qué tono y qué frase usa el agente.',en:'For each situation: what the customer feels, which tone and line the agent uses.'}],
+  [{es:'Flujo con salida a un humano',en:'Design the flow with a way out to a human'},{es:'Reparación cuando algo falla; escalamiento cuando hay riesgo.',en:'Repair when something fails; handoff when there’s risk.'}],
+  [{es:'Separar lo seguro de lo generativo',en:'Separate safe from generative'},{es:'Identidad y consentimiento en reglas. La conversación en prompts.',en:'Identity and consent in strict rules. The conversation in prompts.'}],
+  [{es:'Construir, conectar y medir',en:'Build, connect, measure'},{es:'ElevenLabs + n8n, y cada llamada cerrada con desenlace y NPS.',en:'ElevenLabs + n8n, and every call closing with outcome and NPS.'}],
+];
+
+const TOOLS = [
+  {k:'ElevenLabs', g:'E',  row:1, c:'#D33243', d:{es:'Construyo, configuro y pruebo los agentes de voz.',en:'I build, configure and test the voice agents.'}},
+  {k:'n8n',        g:'n',  row:1, c:'#E07C8E', d:{es:'Orquesto las herramientas y flujos que el agente usa en la llamada.',en:'I orchestrate the tools and flows the agent uses during the call.'}},
+  {k:'Figma',      g:'F',  row:1, c:'#A9BF53', d:{es:'Diseño flujos, pantallas y piezas de las demos.',en:'I design flows, screens and demo assets.'}},
+  {k:'Postman',    g:'P',  row:1, c:'#A0D8CD', d:{es:'Pruebo las APIs antes de conectarlas al agente.',en:'I test APIs before connecting them to the agent.'}},
+  {k:'Make',       g:'M',  row:1, c:'#F2D27A', d:{es:'Automatizo procesos entre herramientas.',en:'I automate processes between tools.'}},
+  {k:'Miro',       g:'Mi', row:1, c:'#F0A3B0', d:{es:'Mapeo journeys, puntos de dolor y flujos.',en:'I map journeys, pain points and flows.'}},
+  {k:{es:'Bases de datos',en:'Databases'}, g:'DB', row:1, c:'#3B9890', d:{es:'Conecto datos y catálogos al agente.',en:'I connect data and catalogues to the agent.'}},
+  {k:'SQL',     g:'S', row:2, d:{es:'Consulto y analizo datos.',en:'I query and analyse data.'}},
+  {k:'MongoDB', g:'Mo',row:2, d:{es:'Datos NoSQL para análisis y pruebas.',en:'NoSQL data for analysis and testing.'}},
+  {k:'AWS',     g:'A', row:2, d:{es:'Servicios en la nube.',en:'Cloud services.'}},
+  {k:'Trello',  g:'T', row:2, d:{es:'Organizo tareas y avances.',en:'I organise tasks and progress.'}},
+  {k:'Slack',   g:'Sl',row:2, d:{es:'Coordino con el equipo.',en:'I coordinate with the team.'}},
+  {k:'Canva',   g:'C', row:2, d:{es:'Piezas visuales rápidas.',en:'Quick visual assets.'}},
+  {k:'CapCut',  g:'Cc',row:2, d:{es:'Edito los videos de las demos.',en:'I edit the demo videos.'}},
+  {k:'Conversational Design ✦', g:'', row:3, space:true, d:{es:'Lo que une todo lo demás.',en:'What ties everything else together.'}},
+];
+
+/* ===================== ROBOTS SVG ===================== */
+const INK='#173B37', CR='#FFF8F1', RED='#D33243', PINK='#E07C8E', LIME='#A9BF53', OLIVE='#718804', TEAL='#3B9890', MINT='#A0D8CD', YEL='#F2D27A';
+const s=`stroke="${INK}" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"`;
+function face(b){return `
+  <rect x="58" y="58" width="104" height="60" rx="24" fill="${INK}"/>
+  <g class="eyes"><rect x="80" y="72" width="15" height="20" rx="7.5" fill="${LIME}"/><rect x="125" y="72" width="15" height="20" rx="7.5" fill="${LIME}"/>
+  <circle cx="91" cy="76" r="3" fill="${CR}"/><circle cx="136" cy="76" r="3" fill="${CR}"/></g>
+  <path class="smile" d="M100 103 Q110 110 120 103" stroke="${LIME}" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+  <ellipse class="mouth" cx="110" cy="105" rx="9" ry="6" fill="${LIME}"/>
+  <circle cx="54" cy="104" r="7" fill="${PINK}" opacity=".75"/><circle cx="166" cy="104" r="7" fill="${PINK}" opacity=".75"/>`}
+function head(b){return `<rect x="40" y="36" width="140" height="104" rx="44" fill="${b.head}" ${s}/>`}
+function legs(){return `<rect x="84" y="242" width="18" height="30" rx="7" fill="${INK}"/><rect x="118" y="242" width="18" height="30" rx="7" fill="${INK}"/>
+  <ellipse cx="91" cy="273" rx="15" ry="7" fill="${INK}"/><ellipse cx="129" cy="273" rx="15" ry="7" fill="${INK}"/>`}
+function neck(){return `<rect x="96" y="138" width="28" height="12" fill="${INK}"/>`}
+function torso(fill){return `<rect x="66" y="146" width="88" height="100" rx="26" fill="${fill}" ${s}/>`}
+const PARTS={
+ clarito:b=>`
+  <line x1="110" y1="36" x2="110" y2="14" ${s}/><circle cx="110" cy="12" r="8" fill="${YEL}" ${s}/>
+  ${head(b)}${face(b)}
+  ${neck()}${torso(CR)}
+  <rect x="88" y="168" width="44" height="34" rx="12" fill="${RED}" ${s}/><path d="M98 202 l-4 10 12-10" fill="${RED}" ${s}/>
+  <text x="110" y="192" text-anchor="middle" font-family="Geist,sans-serif" font-weight="800" font-size="20" fill="${CR}">C</text>
+  <path d="M66 172 Q40 186 44 214" fill="none" stroke="${INK}" stroke-width="8" stroke-linecap="round"/>
+  <g class="sig" fill="none" stroke="${RED}" stroke-width="3.5" stroke-linecap="round"><path d="M204 70 q8 8 0 16"/><path d="M212 62 q14 16 0 32"/></g>
+  <g class="phone"><rect x="170" y="66" width="28" height="50" rx="7" fill="${INK}"/><rect x="174" y="72" width="20" height="34" rx="3" fill="${MINT}"/><circle cx="184" cy="111" r="2" fill="${CR}"/></g>
+  <path d="M154 172 Q196 166 190 116" fill="none" stroke="${INK}" stroke-width="8" stroke-linecap="round"/><circle cx="190" cy="110" r="10" fill="${b.head}" ${s}/>
+  ${legs()}`,
+ banca:b=>`
+  <rect x="78" y="22" width="64" height="18" rx="6" fill="${TEAL}" ${s}/><rect x="70" y="36" width="80" height="6" rx="3" fill="${INK}"/>
+  ${head(b)}${face(b)}
+  ${neck()}${torso(CR)}
+  <path d="M86 150 L110 172 L134 150" fill="none" ${s}/>
+  <g class="coins"><circle cx="128" cy="150" r="10" fill="${YEL}" ${s}/><text x="128" y="155" text-anchor="middle" font-family="monospace" font-weight="700" font-size="11" fill="${INK}">$</text>
+  <circle cx="150" cy="132" r="8" fill="${YEL}" ${s}/></g>
+  <g class="piggy">
+   <ellipse cx="110" cy="214" rx="50" ry="36" fill="${PINK}" ${s}/>
+   <ellipse cx="158" cy="214" rx="10" ry="13" fill="#F0A3B0" ${s}/><circle cx="156" cy="210" r="2.2" fill="${INK}"/><circle cx="156" cy="218" r="2.2" fill="${INK}"/>
+   <path d="M88 182 l-6 -16 18 8z" fill="${PINK}" ${s}/><path d="M118 178 l4 -16 10 14z" fill="${PINK}" ${s}/>
+   <circle cx="140" cy="202" r="3.5" fill="${INK}"/>
+   <rect x="96" y="181" width="26" height="5" rx="2.5" fill="${INK}"/>
+   <path d="M60 210 q-14 -6 -10 -16 q6 -6 10 4" fill="none" ${s}/>
+   <rect x="80" y="244" width="12" height="12" rx="3" fill="${PINK}" ${s}/><rect x="126" y="244" width="12" height="12" rx="3" fill="${PINK}" ${s}/>
+  </g>
+  <path d="M66 176 Q50 196 64 212" fill="none" stroke="${INK}" stroke-width="8" stroke-linecap="round"/>
+  <path d="M154 176 Q170 196 156 212" fill="none" stroke="${INK}" stroke-width="8" stroke-linecap="round"/>
+  ${legs()}`,
+ salud:b=>`
+  ${head(b)}
+  <rect x="44" y="40" width="132" height="12" rx="6" fill="${CR}" ${s}/>
+  <circle cx="110" cy="42" r="17" fill="#DDEFF0" ${s}/><circle cx="110" cy="42" r="7" fill="${CR}" ${s}/>
+  ${face(b)}
+  ${neck()}
+  <rect x="62" y="146" width="96" height="106" rx="22" fill="#FFFFFF" ${s}/>
+  <path d="M94 146 L110 182 L126 146" fill="${MINT}" ${s}/>
+  <path d="M86 146 L100 196 L110 182 M134 146 L120 196 L110 182" fill="none" ${s}/>
+  <line x1="110" y1="196" x2="110" y2="250" stroke="${INK}" stroke-width="2.5"/>
+  <circle cx="110" cy="212" r="3" fill="${INK}"/><circle cx="110" cy="232" r="3" fill="${INK}"/>
+  <rect x="124" y="208" width="24" height="22" rx="4" fill="#FFFFFF" ${s}/><rect x="130" y="200" width="4" height="16" rx="2" fill="${TEAL}"/>
+  <path d="M136 214v12M130 220h12" stroke="${RED}" stroke-width="4"/>
+  <path d="M80 152 Q70 200 92 214" fill="none" stroke="${INK}" stroke-width="5" stroke-linecap="round"/>
+  <path d="M140 152 Q150 186 112 200" fill="none" stroke="${INK}" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="94" cy="216" r="9" fill="#C7CED0" ${s}/><circle cx="94" cy="216" r="4" fill="${CR}"/>
+  <path d="M62 172 Q38 190 46 220" fill="none" stroke="${INK}" stroke-width="8" stroke-linecap="round"/>
+  <path class="wave" d="M158 172 Q184 160 188 132" fill="none" stroke="${INK}" stroke-width="8" stroke-linecap="round"/><circle class="wave" cx="189" cy="128" r="9" fill="${b.head}" ${s}/>
+  ${legs()}`,
+ energy:b=>`
+  ${head(b)}
+  <path d="M46 62 Q50 14 110 12 Q170 14 174 62 Z" fill="${YEL}" ${s}/>
+  <rect x="34" y="56" width="152" height="12" rx="6" fill="${YEL}" ${s}/>
+  <path d="M110 14 v44" stroke="${INK}" stroke-width="3"/>
+  <circle cx="110" cy="36" r="9" fill="${CR}" ${s}/><circle cx="110" cy="36" r="4" fill="${YEL}"/>
+  ${face(b)}
+  <path d="M168 76 q6 10 0 16 q-6 -6 0 -16z" fill="#BFE6F0" stroke="${INK}" stroke-width="2"/>
+  ${neck()}${torso('#F6E3B0')}
+  <rect x="66" y="212" width="88" height="14" fill="${OLIVE}" ${s}/>
+  <rect x="78" y="222" width="14" height="20" rx="3" fill="${OLIVE}" ${s}/><rect x="128" y="222" width="14" height="20" rx="3" fill="${OLIVE}" ${s}/>
+  <path d="M82 222 v-10 M136 222 l4 -14" stroke="${INK}" stroke-width="4"/>
+  <path d="M66 172 Q40 190 46 218" fill="none" stroke="${INK}" stroke-width="8" stroke-linecap="round"/>
+  <path d="M154 172 Q180 190 174 218" fill="none" stroke="${INK}" stroke-width="8" stroke-linecap="round"/>
+  <g class="cables" fill="none" stroke-linecap="round" stroke-width="6">
+   <path d="M22 232 C40 150, 190 210, 160 160 S 60 140, 70 196 S 190 190, 196 230" stroke="${RED}"/>
+   <path d="M30 120 C80 230, 150 120, 176 200 S 120 250, 60 228" stroke="${TEAL}"/>
+   <path d="M196 140 C150 150, 70 160, 90 210 S 160 240, 120 260" stroke="${INK}" stroke-width="5"/>
+  </g>
+  <rect x="190" y="222" width="18" height="16" rx="3" fill="${INK}"/><path d="M194 238 v8 M204 238 v8" stroke="${INK}" stroke-width="3"/>
+  <path class="spark" d="M206 200 l4 10 10 4 -10 4 -4 10 -4 -10 -10 -4 10 -4z" fill="${YEL}" stroke="${INK}" stroke-width="2"/>
+  ${legs()}`,
+ pago:b=>`
+  <path d="M64 44 Q110 4 156 44 Z" fill="${INK}"/><rect x="50" y="40" width="120" height="8" rx="4" fill="${INK}"/>
+  ${head(b)}${face(b)}
+  <g fill="none" stroke="${CR}" stroke-width="3"><circle cx="87" cy="82" r="13"/><circle cx="133" cy="82" r="13"/><path d="M100 82 h20"/></g>
+  ${neck()}
+  <rect x="66" y="146" width="88" height="100" rx="24" fill="#2E5A54" ${s}/>
+  <path d="M92 146 L110 190 L128 146 Z" fill="#FFFFFF" ${s}/>
+  <path d="M104 156 h12 l-3 8 6 30 -9 10 -9 -10 6 -30z" fill="${RED}" stroke="${INK}" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M92 146 L84 172 L100 176 M128 146 L136 172 L120 176" fill="none" stroke="${CR}" stroke-width="3"/>
+  <circle cx="110" cy="214" r="3" fill="${CR}"/><circle cx="110" cy="230" r="3" fill="${CR}"/>
+  <rect x="138" y="184" width="10" height="4" fill="${CR}"/>
+  <path d="M66 172 Q46 188 56 216" fill="none" stroke="${INK}" stroke-width="8" stroke-linecap="round"/>
+  <path d="M154 172 Q176 186 178 206" fill="none" stroke="${INK}" stroke-width="8" stroke-linecap="round"/>
+  <g class="case-bag"><path d="M168 204 v-8 a6 6 0 0 1 6 -6 h12 a6 6 0 0 1 6 6 v8" fill="none" ${s}/>
+   <rect x="150" y="204" width="60" height="44" rx="7" fill="#8A5A3C" ${s}/><rect x="150" y="220" width="60" height="5" fill="${INK}"/>
+   <rect x="174" y="217" width="12" height="11" rx="2" fill="${YEL}" stroke="${INK}" stroke-width="2"/></g>
+  ${legs()}`,
+};
+function robotSVG(b){return `<svg viewBox="0 0 220 290" aria-hidden="true"><g class="body">${PARTS[b.id](b)}</g></svg>`}
+
+const track=document.getElementById('track'), caseEl=document.getElementById('case'), dots=document.getElementById('dots');
+BOTS.forEach((b,i)=>{
+  track.insertAdjacentHTML('beforeend',`<div class="bot" data-i="${i}" data-id="${b.id}"><div class="bubble"></div>${robotSVG(b)}<div class="shadow"></div><span class="bot-name"></span></div>`);
+  dots.insertAdjacentHTML('beforeend','<i></i>');
+});
+const botEls=[...track.children];
+let active=-1;
+function setActive(i,force){
+  if(i===active && !force) return; active=i; stopVoice();
+  botEls.forEach((el,k)=>{ el.classList.toggle('on',k===i); el.querySelector('.bubble').textContent=T(BOTS[k].says); el.querySelector('.bot-name').textContent=`${String(k+1).padStart(2,'0')} · ${T(BOTS[k].name)}`; });
+  [...dots.children].forEach((d,k)=>d.classList.toggle('on',k===i));
+  document.getElementById('cnum').textContent=`${String(i+1).padStart(2,'0')} / ${String(BOTS.length).padStart(2,'0')}`;
+  const b=BOTS[i], c=b.c;
+  const vid = b.video ? `<button class="video-btn" id="openVideo"><span>▶</span> ${L('Ver la demo','Watch the demo')}</button>` : '';
+  caseEl.innerHTML=`<div class="anim"><span class="tag"><span class="star"></span>${T(c.sector)} · demo</span><h3>${T(c.title)}</h3><blockquote>${T(c.line)}</blockquote>
+    <div class="kpis">${(c.stats||[]).slice(0,3).map(s=>`<div><b>${T(s[0])}</b><small>${T(s[1])}</small></div>`).join('')}</div>
+    <ul class="dec">${(c.decisions||[]).map(d=>`<li>${T(d[0])}</li>`).join('')}</ul>
+    <div class="case-actions"><button class="full-btn" id="openCase">${L('Ver el caso completo','Read the full case')} <span>→</span></button>${vid}</div></div>`;
+  document.getElementById('openCase').onclick=()=>openCase(i);
+  const ov=document.getElementById('openVideo'); if(ov) ov.onclick=()=>openVideo(b);
+}
+
+const isMobile=()=>matchMedia('(max-width:980px)').matches;
+const botsSec=document.getElementById('casos');
+const W=()=>isMobile()?260:330;
+function onScroll(){
+  if(isMobile()) return;
+  const r=botsSec.getBoundingClientRect(), total=botsSec.offsetHeight-innerHeight;
+  const p=Math.min(1,Math.max(0,-r.top/total));
+  const f=p*(BOTS.length-1);
+  const w=W(), wrapW=document.getElementById('trackWrap').offsetWidth;
+  track.style.transform=`translateX(${wrapW*0.27-(f*w)-w/2}px)`;
+  botEls.forEach((el,k)=>{const d=k-f; el.style.translate=`0 ${Math.abs(d)*d*8}px`; el.style.rotate=`${d*-7}deg`;});
+  setActive(Math.round(f));
+}
+const tw=document.getElementById('trackWrap');
+const mqM=matchMedia('(max-width:980px)');
+function placeCase(){ if(mqM.matches){ if(caseEl.parentElement===tw) tw.after(caseEl) } else if(caseEl.parentElement!==tw) tw.appendChild(caseEl) }
+placeCase(); mqM.addEventListener('change',placeCase);
+tw.addEventListener('scroll',()=>{ if(!isMobile())return; const c=tw.scrollLeft+tw.clientWidth/2; let best=0,bd=1e9; botEls.forEach((el,k)=>{const m=el.offsetLeft+el.offsetWidth/2;const d=Math.abs(m-c);if(d<bd){bd=d;best=k}}); setActive(best);},{passive:true});
+function goBot(k){
+  if(isMobile()){botsSec.scrollIntoView({behavior:'smooth'});setTimeout(()=>botEls[k].scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'}),500);return;}
+  const total=botsSec.offsetHeight-innerHeight; scrollTo({top:botsSec.offsetTop+total*(k/(BOTS.length-1))+2,behavior:'smooth'});
+}
+botEls.forEach((el,k)=>el.addEventListener('click',()=>goBot(k)));
+
+/* ===================== VOCES (audios originales) ===================== */
+const voice=new Audio(); voice.preload='none';
+let playingBtn=null, typer;
+function stopVoice(){ voice.pause(); botEls.forEach(e=>e.classList.remove('talking')); if(playingBtn){playingBtn.classList.remove('playing');playingBtn=null} clearInterval(typer);
+  botEls.forEach((el,k)=>el.querySelector('.bubble').textContent=BOTS[k].says); }
+function playVoice(i,k,btn){
+  const wasSame = playingBtn===btn; stopVoice(); emoStop(); if(wasSame) return;
+  const [key,,line]=(BOTS[i].audio||[])[k]||[], el=botEls[i], bub=el.querySelector('.bubble');
+  voice.src=V+key+'-es.mp3'; voice.currentTime=0;
+  voice.play().then(()=>{ playingBtn=btn; btn.classList.add('playing'); el.classList.add('talking');
+    bub.textContent=''; let n=0; typer=setInterval(()=>{bub.textContent=line.slice(0,++n); if(n>=line.length)clearInterval(typer)}, Math.max(25,(voice.duration||2)*800/line.length));
+  }).catch(()=>showToast(L('no pude reproducir el audio','couldn’t play the audio')));
+}
+voice.addEventListener('ended',stopVoice);
+setActive(0);
+addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);onScroll();
+
+/* ===================== VIDEO ===================== */
+const vdlg=document.getElementById('vdlg'), vel=document.getElementById('vel');
+function openVideo(b){ stopVoice(); vel.src=b.video; if(b.poster) vel.poster=b.poster; document.getElementById('vtitle').textContent=T(b.c.title); vdlg.showModal(); vel.play().catch(()=>{}); }
+vdlg.addEventListener('close',()=>{vel.pause();vel.removeAttribute('src');vel.load()});
+document.getElementById('vclose').onclick=()=>vdlg.close();
+vdlg.addEventListener('click',e=>{if(e.target===vdlg)vdlg.close()});
+
+/* ===================== NIKKITA: voz en el chat + avatar que corre y se puede lanzar ===================== */
+/* Nikkita · avatar vectorial animado (versión B · juguete 3D, con moño)
+   Uso: const nk = NikkitaAvatar.mount(el); nk.emo('think'); nk.level(0.6); nk.look(dx, dy);
+   Emociones: neutral · listen · think · talk · happy · wow · empathy · wave · point */
+(function(){
+  let n = 0;
+  function rings(seed, cx, cy, rx, ry, count, rMin, rVar){
+    let s = seed, rnd = () => (s = (s * 9301 + 49297) % 233280) / 233280, out = '';
+    for (let i = 0; i < count; i++){
+      const t = rnd() * Math.PI * 2, d = Math.sqrt(rnd());
+      const x = cx + Math.cos(t) * rx * d, y = cy + Math.sin(t) * ry * d, r = rMin + rnd() * rVar, a = rnd() * 360;
+      out += `<path class="ring" d="M${(x - r).toFixed(1)} ${y.toFixed(1)} a${r.toFixed(1)} ${r.toFixed(1)} 0 1 1 ${(r * 1.6).toFixed(1)} ${(r * .9).toFixed(1)}" transform="rotate(${a.toFixed(0)} ${x.toFixed(1)} ${y.toFixed(1)})"/>`;
+    }
+    return out;
+  }
+  function bumps(seed, cx, cy, rx, ry, count){
+    let s = seed, rnd = () => (s = (s * 9301 + 49297) % 233280) / 233280, out = '';
+    for (let i = 0; i < count; i++){
+      const t = (i / count) * Math.PI * 2 + rnd() * .3;
+      out += `<circle cx="${(cx + Math.cos(t) * rx).toFixed(1)}" cy="${(cy + Math.sin(t) * ry).toFixed(1)}" r="${(8 + rnd() * 5).toFixed(1)}"/>`;
+    }
+    return out;
+  }
+  function svg(){
+    const id = 'nkb' + (n++), g = k => `url(#${id}-${k})`;
+    return `<svg class="nk" viewBox="0 0 300 400" data-emo="neutral" aria-hidden="true">
+  <defs>
+    <radialGradient id="${id}-skin" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#F3BE97"/><stop offset=".7" stop-color="#DE9E74"/><stop offset="1" stop-color="#C98560"/></radialGradient>
+    <radialGradient id="${id}-hair" cx="45%" cy="25%" r="80%"><stop offset="0" stop-color="#3E353D"/><stop offset=".55" stop-color="#18131B"/><stop offset="1" stop-color="#0A070C"/></radialGradient>
+    <radialGradient id="${id}-bun" cx="40%" cy="30%" r="75%"><stop offset="0" stop-color="#4A404A"/><stop offset=".7" stop-color="#18131B"/><stop offset="1" stop-color="#0A070C"/></radialGradient>
+    <linearGradient id="${id}-jacket" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9A3044"/><stop offset="1" stop-color="#5E1626"/></linearGradient>
+    <linearGradient id="${id}-jeans" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6E9BDA"/><stop offset="1" stop-color="#3E68AA"/></linearGradient>
+  </defs>
+  <ellipse cx="150" cy="378" rx="70" ry="9" fill="#16163A" opacity=".2"/>
+  <g class="all">
+    <path d="M112 296 L188 296 L196 362 L156 362 L150 318 L144 362 L104 362 Z" fill="${g('jeans')}"/>
+    <ellipse cx="124" cy="366" rx="24" ry="10" fill="#F7F5F2"/><ellipse cx="176" cy="366" rx="24" ry="10" fill="#F7F5F2"/>
+    <rect x="140" y="196" width="20" height="30" rx="6" fill="${g('skin')}"/>
+    <path d="M108 226 Q150 210 192 226 L200 300 L100 300 Z" fill="${g('jacket')}"/>
+    <path d="M134 222 Q150 230 166 222 L170 300 L130 300 Z" fill="#F6F1EC"/>
+    <line x1="132" y1="226" x2="130" y2="300" stroke="#cfcfcf" stroke-width="2"/><line x1="168" y1="226" x2="170" y2="300" stroke="#cfcfcf" stroke-width="2"/>
+    <g class="head">
+      <!-- moño rizado -->
+      <g class="bun">
+        <g fill="${g('bun')}">${bumps(7, 150, 30, 26, 20, 14)}<ellipse cx="150" cy="30" rx="30" ry="24"/></g>
+        <g fill="none" stroke-linecap="round">${rings(11, 150, 30, 26, 20, 18, 4, 3)}</g>
+        <rect x="132" y="50" width="36" height="9" rx="4.5" fill="#8A2A3D"/>
+      </g>
+      <circle cx="76" cy="140" r="11" fill="${g('skin')}"/><circle cx="224" cy="140" r="11" fill="${g('skin')}"/>
+      <circle cx="150" cy="128" r="76" fill="${g('skin')}"/>
+      <ellipse class="blush" cx="108" cy="160" rx="13" ry="7" fill="#FF7A8A"/><ellipse class="blush" cx="192" cy="160" rx="13" ry="7" fill="#FF7A8A"/>
+      <!-- cabello recogido con raya al medio -->
+      <path d="M72 142 C68 72 108 50 150 50 C192 50 232 72 228 142 C220 116 204 98 176 90 C164 86 156 80 150 70 C144 80 136 86 124 90 C96 98 80 116 72 142 Z" fill="${g('hair')}"/>
+      <path d="M118 62 Q132 55 146 58" stroke="#6B5F6A" stroke-width="4" fill="none" stroke-linecap="round" opacity=".9"/><path d="M156 58 Q176 57 190 66" stroke="#6B5F6A" stroke-width="4" fill="none" stroke-linecap="round" opacity=".9"/>
+      <!-- rizos sueltos en las sienes -->
+      <g fill="none" stroke="#18131B" stroke-width="4" stroke-linecap="round" class="strands">
+        <path d="M78 136 q-6 10 0 18 q6 8 -1 16"/><path d="M222 136 q6 10 0 18 q-6 8 1 16"/>
+      </g>
+      <path class="brow browL" d="M104 100 Q121 92 138 99" stroke="#1A1418" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <path class="brow browR" d="M162 99 Q179 92 196 100" stroke="#1A1418" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <g class="eyes"><g class="pupils">
+        <ellipse cx="121" cy="131" rx="14" ry="16" fill="#0B0B10"/><ellipse cx="179" cy="131" rx="14" ry="16" fill="#0B0B10"/>
+        <circle cx="126" cy="124" r="4.6" fill="#fff"/><circle cx="184" cy="124" r="4.6" fill="#fff"/>
+        <circle cx="116" cy="138" r="1.8" fill="#fff" opacity=".7"/><circle cx="174" cy="138" r="1.8" fill="#fff" opacity=".7"/>
+      </g></g>
+      <g class="happyEyes" stroke="#0B0B10" stroke-width="5" fill="none" stroke-linecap="round"><path d="M108 134 Q121 120 134 134"/><path d="M166 134 Q179 120 192 134"/></g>
+      <g fill="rgba(255,255,255,.08)" stroke="#0B0B10" stroke-width="5">
+        <rect x="97" y="110" width="48" height="42" rx="14"/><rect x="155" y="110" width="48" height="42" rx="14"/>
+        <path d="M145 124 Q150 120 155 124" fill="none"/><path d="M97 122 L80 128" fill="none"/><path d="M203 122 L220 128" fill="none"/>
+      </g>
+      <circle cx="147" cy="168" r="2.3" fill="#3A2A26"/>
+      <g class="mouth" fill="none" stroke="#5A2A2A" stroke-width="3.2" stroke-linecap="round">
+        <path class="m m-smile" d="M141 180 Q150 186 159 180"/>
+        <path class="m m-soft" d="M143 181 Q150 184 157 181"/>
+        <path class="m m-flat" d="M143 182 L156 180"/>
+        <path class="m m-big" d="M137 177 Q150 194 163 177 Z" fill="#7A2E33"/>
+        <ellipse class="m m-o" cx="150" cy="183" rx="6" ry="8" fill="#7A2E33"/>
+        <ellipse class="m m-talk" cx="150" cy="182" rx="8" ry="5" fill="#7A2E33"/>
+      </g>
+    </g>
+    <g class="armL"><path d="M110 228 Q96 236 94 262 L92 284 L108 286 L112 262 Z" fill="${g('jacket')}"/><circle cx="100" cy="292" r="11" fill="${g('skin')}"/></g>
+    <g class="armR"><path d="M190 228 Q204 236 206 262 L208 284 L192 286 L188 262 Z" fill="${g('jacket')}"/><circle cx="200" cy="292" r="11" fill="${g('skin')}"/></g>
+    <g class="bubble">
+      <circle cx="228" cy="70" r="5" fill="#fff"/><circle cx="240" cy="54" r="8" fill="#fff"/>
+      <rect x="236" y="14" width="56" height="34" rx="17" fill="#fff"/>
+      <circle class="d" cx="252" cy="31" r="4" fill="#2B2FE0"/><circle class="d" cx="264" cy="31" r="4" fill="#2B2FE0"/><circle class="d" cx="276" cy="31" r="4" fill="#2B2FE0"/>
+    </g>
+  </g>
+</svg>`;
+  }
+  function mount(el){
+    el.innerHTML = svg();
+    const s = el.querySelector('.nk'), eyes = s.querySelector('.eyes'), pupils = s.querySelector('.pupils');
+    let alive = true, target = 0, cur = 0;
+    (function blink(){ if (!alive) return; eyes.classList.remove('blink'); void eyes.getBBox(); eyes.classList.add('blink'); setTimeout(blink, 2600 + Math.random() * 2600) })();
+    // boca suavizada: sube rápido, baja más lento (como sílabas), sin saltos bruscos
+    (function smooth(){ if (!alive) return; const t = s.dataset.emo === 'talk' ? target : 0;
+      cur += (t - cur) * (t > cur ? .35 : .18); s.style.setProperty('--lvl', cur.toFixed(3)); requestAnimationFrame(smooth) })();
+    return {
+      el: s,
+      emo(e){ s.dataset.emo = e },
+      get current(){ return s.dataset.emo },
+      level(v){ target = Math.max(0, Math.min(1, v)) },
+      look(dx, dy){ pupils.style.transform = `translate(${(Math.max(-1, Math.min(1, dx)) * 5).toFixed(1)}px,${(Math.max(-1, Math.min(1, dy)) * 4).toFixed(1)}px)` },
+      destroy(){ alive = false }
+    };
+  }
+  window.NikkitaAvatar = {mount, svg};
+})();
+
+document.querySelectorAll('.nk-face').forEach(el=>{el.innerHTML='<span class="clip">'+NikkitaAvatar.svg()+'</span>'; const sv=el.querySelector('svg'); sv.setAttribute('viewBox','58 8 184 184'); sv.querySelector('.bubble')?.remove(); sv.querySelectorAll('.armL,.armR').forEach(a=>a.remove());});
+const pet=document.getElementById('pet'), petBody=document.getElementById('petBody'), petSay=document.getElementById('petSay');
+const vbar=document.getElementById('voicebar'), vbLbl=document.getElementById('vbLbl');
+const nk=NikkitaAvatar.mount(petBody);
+let conv=null, raf, callState='off', hold=null, sayT;
+const P={x:0,y:0,vx:0,vy:0,mode:'hidden',rot:0};
+const pw=()=>pet.offsetWidth, ph=()=>pet.offsetHeight, floorY=()=>innerHeight-ph()-6;
+function baseEmo(){ return hold || ({connecting:'think',speaking:'talk',listening:'listen'}[callState]||'neutral') }
+function refresh(){ nk.emo(P.mode==='drag'||P.mode==='fly' ? 'wow' : baseEmo()) }
+function mood(e,ms){ hold=e; refresh(); clearTimeout(mood.t); mood.t=setTimeout(()=>{hold=null;refresh()},ms) }
+function bubble(t,ms=6000){ petSay.textContent=t; petSay.classList.add('show'); clearTimeout(sayT); sayT=setTimeout(()=>petSay.classList.remove('show'),ms) }
+function place(){ pet.style.transform=`translate(${P.x}px,${P.y}px) rotate(${P.rot}deg)` }
+function loop(){
+  if(P.mode==='run'){ P.x-=10; P.y=floorY(); pet.classList.add('running'); const tx=innerWidth-pw()-(isMobile()?14:48);
+    if(P.x<=tx){P.x=tx;P.mode='idle';pet.classList.remove('running');mood('wave',1800)} }
+  else if(P.mode==='leave'){ P.x+=12; pet.classList.add('running'); if(P.x>innerWidth+20){P.mode='hidden';pet.hidden=true;pet.classList.remove('running');return} }
+  else if(P.mode==='fly'){ P.vy+=0.9; P.x+=P.vx; P.y+=P.vy; P.rot+=P.vx*0.8;
+    const maxX=innerWidth-pw();
+    if(P.x<0){P.x=0;P.vx=-P.vx*.6} if(P.x>maxX){P.x=maxX;P.vx=-P.vx*.6}
+    if(P.y<0){P.y=0;P.vy=-P.vy*.5}
+    if(P.y>=floorY()){P.y=floorY();P.vy=-P.vy*.45;P.vx*=.8;
+      if(Math.abs(P.vy)<3){P.vy=0;P.mode='idle';P.rot=0;mood('happy',1200);bubble((LANG==='en'?['Wheee! again 🤸','Phew, landed ✦','That was fun 😄']:['¡Wiii! otra vez 🤸','¡Uf! aterricé ✦','Eso fue divertido 😄'])[Math.random()*3|0],2500)}}
+    refresh(); }
+  else if(P.mode==='idle'){ P.y=Math.min(P.y,floorY()); }
+  try{ nk.level(callState==='speaking' ? Math.min(1,(conv?.getOutputVolume?.()||0)*2.2) : 0) }catch(e){}
+  pet.classList.toggle('flip', P.x+pw()/2 < innerWidth/2);
+  place(); raf=requestAnimationFrame(loop);
+}
+function showPet(){ if(P.mode!=='hidden'&&P.mode!=='leave'){ return } pet.hidden=false; P.x=innerWidth+10; P.y=floorY(); P.rot=0; P.mode='run'; cancelAnimationFrame(raf); loop(); }
+function hidePet(){ P.mode='leave'; }
+// arrastrar y lanzar
+let pdrag=null;
+petBody.addEventListener('pointerdown',e=>{ e.preventDefault(); petBody.setPointerCapture(e.pointerId); pet.classList.remove('running');
+  pdrag={ox:e.clientX-P.x, oy:e.clientY-P.y, hist:[[e.clientX,e.clientY,performance.now()]]}; P.mode='drag'; P.rot=0; refresh(); });
+petBody.addEventListener('pointermove',e=>{ if(!pdrag) return; P.x=e.clientX-pdrag.ox; P.y=e.clientY-pdrag.oy; P.rot=Math.max(-25,Math.min(25,(e.clientX-pdrag.hist.at(-1)[0])*1.5));
+  pdrag.hist.push([e.clientX,e.clientY,performance.now()]); if(pdrag.hist.length>6) pdrag.hist.shift(); });
+petBody.addEventListener('pointerup',()=>{ if(!pdrag) return; const h=pdrag.hist, a=h[0], b=h.at(-1), dt=Math.max(16,b[2]-a[2]);
+  P.vx=(b[0]-a[0])/dt*16; P.vy=(b[1]-a[1])/dt*16; pdrag=null; P.mode='fly';
+  if(Math.hypot(P.vx,P.vy)<2 && P.y>=floorY()-2){P.mode='idle';P.rot=0;mood('happy',900)} });
+addEventListener('resize',()=>{ if(P.mode!=='hidden'){P.x=Math.min(P.x,innerWidth-pw()); P.y=Math.min(P.y,floorY())} });
+document.getElementById('petX').onclick=()=>{ if(conv) endNikkita(); else { bubble(L('¡Chau! ✦','Bye! ✦'),1500); mood('wave',1500); setTimeout(hidePet,900) } };
+
+// herramientas que el agente puede usar (las mismas de tu sitio actual)
+const SECTIONS={inicio:'inicio',sobre_mi:'contacto',competencias:'metodo',herramientas:'herramientas',clarito:'casos',metodo:'metodo',emociones:'casos',casos:'casos',research:'experiencia',experiencia:'experiencia',certificados:'certificados',contacto:'contacto'};
+const EMOS={feliz:'happy',sorprendida:'wow',pensando:'think',empatica:'empathy',empática:'empathy',saludo:'wave',saludar:'wave',escuchando:'listen',señalar:'point'};
+const tools={
+  ir_a_seccion:({seccion})=>{const s=SECTIONS[seccion]; if(!s) return 'Sección no encontrada'; mood('point',1500); if(seccion==='clarito') goBot(0); else go(s); return 'Mostrando la sección '+seccion},
+  abrir_caso:({caso})=>{caso={telco:'clarito',telecom:'clarito',energia:'energy',cobranza:'pago',salud:'salud',banca:'banca'}[caso]||caso; const k=BOTS.findIndex(b=>b.id===caso); if(k<0) return 'Caso no encontrado'; mood('point',1500); goBot(k); setTimeout(()=>openCase(k),700); return 'Caso abierto: '+T(BOTS[k].c.title)},
+  cerrar_caso:()=>{ if(vdlg.open) vdlg.close(); if(cdlg.open) cdlg.close(); return 'Caso cerrado'},
+  filtrar_casos:()=>{go('casos'); return 'Mostrando los casos'},
+  probar_emocion:({emocion})=>{const k=EMO.findIndex(a=>a.k===emocion); if(k<0) return 'Emoción no encontrada'; go('inicio'); emoI=k; emoRender(); setTimeout(emoPlay,700); return 'Mostrando: '+T(EMO[k].e)},
+  mostrar_emocion:({emocion})=>{const e=EMOS[(emocion||'').toLowerCase()]||emocion; mood(e,2500); return 'Mostrando emoción '+emocion},
+  cambiar_idioma:({idioma})=>{ if(idioma!=='es'&&idioma!=='en') return 'Idioma no válido'; setLang(idioma); return 'Idioma cambiado a '+idioma },
+};
+function setCall(s,lbl){ callState=s; vbar.dataset.state=s; if(lbl) vbLbl.textContent=lbl; refresh();
+  document.getElementById('status').textContent = s==='off' ? L('en línea · agente de Nicole','online · Nicole’s agent') : (s==='speaking'?L('hablando…','speaking…'):s==='listening'?L('escuchándote…','listening…'):L('conectando…','connecting…')); }
+async function startNikkita(){
+  if(conv || callState==='connecting') { showPet(); return }
+  showPet(); vbar.hidden=false; setCall('connecting',L('Conectando con Nikkita…','Connecting to Nikkita…'));
+  add(L('◉ Llamando a Nikkita…','◉ Calling Nikkita…'),'me');
+  bubble(L('¡Voy corriendo! 🏃‍♀️','On my way! 🏃‍♀️'),2500);
+  try{
+    const {Conversation}=await import('https://cdn.jsdelivr.net/npm/@elevenlabs/client/+esm');
+    conv=await Conversation.startSession({agentId:AGENT_ID, connectionType:'websocket',
+      dynamicVariables:{idioma:LANG, saludo:L('¡Hola! Soy Nikkita, la guía de este portfolio. ¿Qué te gustaría conocer de Nicole?','Hi! I’m Nikkita, this portfolio’s guide. What would you like to know about Nicole?')},
+      clientTools:tools,
+      onMessage:({message,source})=>{ if(!message) return; if(source==='user') add(message,'me'); else { add(message); bubble(message.length>110?message.slice(0,108)+'…':message, 8000) } },
+      onModeChange:({mode})=>setCall(mode==='speaking'?'speaking':'listening', mode==='speaking'?L('Nikkita está hablando','Nikkita is speaking'):L('Te escucho… háblale','I’m listening… talk to me')),
+      onDisconnect:()=>endNikkita(true),
+      onError:()=>{} });
+    setCall('listening',L('Te escucho… háblale','I’m listening… talk to me'));
+  }catch(e){
+    conv=null; vbar.hidden=true; setCall('off');
+    mood('empathy',3000);
+    bubble(L('Mi voz está descansando ahora 😴 pero te ayudo por el chat ✦','My voice is resting right now 😴 but I can help you in the chat ✦'),7000);
+    say(LANG==='en'?['Oops, my voice isn’t available right now 😴','But I’m still here: pick an option below and I’ll take you there ✦']:['Uy, mi voz no está disponible en este momento 😴','Pero sigo aquí: elige una opción de abajo y te llevo ✦']);
+  }
+}
+async function endNikkita(silent){ const c=conv; conv=null; try{ if(c&&!silent) await c.endSession() }catch(e){}
+  vbar.hidden=true; setCall('off'); bubble(L('¡Chau! Gracias por pasar ✦','Bye! Thanks for stopping by ✦'),2200); mood('wave',2000); setTimeout(hidePet,1600);
+  add(L('Llamada terminada. Si quieres, seguimos por aquí ✦','Call ended. We can keep chatting here ✦')); }
+document.getElementById('vbEnd').onclick=()=>endNikkita();
+document.querySelectorAll('[data-nikkita]').forEach(b=>b.addEventListener('click',startNikkita));
+
+
+/* ===================== SIMULADOR DE EMOCIONES (hero) ===================== */
+const EMO=window.EMO_PLAY; const SRC={telco:{es:'telecom',en:'telecom'},energy:{es:'energía',en:'energy'},salud:{es:'salud',en:'healthcare'}};
+const emoCard=document.getElementById('emoCard'), emoWave=document.getElementById('emoWave'), emoAudio=new Audio(); emoAudio.preload='none';
+for(let i=0;i<34;i++) emoWave.insertAdjacentHTML('beforeend','<i></i>');
+const bars=[...emoWave.children]; let emoI=0, emoRaf, emoTyper;
+function emoRender(){ document.getElementById('emoChips').innerHTML=EMO.map((e,i)=>`<button aria-pressed="${i===emoI}" data-i="${i}">${T(e.e)}</button>`).join('');
+  document.querySelectorAll('#emoChips button').forEach(b=>b.onclick=()=>{emoI=+b.dataset.i;emoRender();emoPlay()});
+  const e=EMO[emoI]; document.getElementById('emoTag').textContent=T(e.tag); document.getElementById('emoSrc').textContent=T(SRC[e.src]||e.src); document.getElementById('emoSay').textContent=T(e.say); }
+function emoStop(){ emoAudio.pause(); emoCard.classList.remove('playing'); cancelAnimationFrame(emoRaf); clearInterval(emoTyper); bars.forEach(b=>b.style.height='18%'); document.getElementById('emoPlayLbl').textContent=L('Escuchar al agente','Hear the agent'); }
+function emoPlay(){ stopVoice(); emoStop(); const e=EMO[emoI], say=document.getElementById('emoSay');
+  emoAudio.src=V+e.k+'-es.mp3'; emoAudio.currentTime=0;
+  emoAudio.play().then(()=>{ emoCard.classList.add('playing'); document.getElementById('emoPlayLbl').textContent=L('Detener','Stop');
+    const t=T(e.say); let n=0; say.textContent=''; emoTyper=setInterval(()=>{say.textContent=t.slice(0,++n); if(n>=t.length)clearInterval(emoTyper)},Math.max(25,(emoAudio.duration||2)*800/t.length));
+    (function anim(){ bars.forEach((b,k)=>b.style.height=(18+Math.random()*82*Math.abs(Math.sin(Date.now()/180+k*.5)))+'%'); emoRaf=requestAnimationFrame(anim) })();
+  }).catch(()=>showToast(L('no pude reproducir el audio','couldn’t play the audio'))); }
+emoAudio.addEventListener('ended',emoStop);
+document.getElementById('emoPlay').onclick=()=> emoCard.classList.contains('playing') ? emoStop() : emoPlay();
+emoRender();
+
+/* ===================== MÉTODO + LO QUE APORTO (terminal con pestañas) ===================== */
+const APORTO=[
+  [{es:'UX conversacional',en:'Conversational UX'},[{es:'Research y entrevistas',en:'Research and interviews'},{es:'Journeys y puntos de dolor',en:'Journeys and pain points'},{es:'Matrices de emoción por situación',en:'Emotion matrices by situation'},{es:'Reparación ante confusión o molestia',en:'Repair for confusion or frustration'},{es:'Escalamiento seguro a humano',en:'Safe handoff to humans'}]],
+  [{es:'Datos de entrada',en:'Input data'},[{es:'Convierto lo que el cliente ya tiene en decisiones de diseño',en:'I turn what the client already has into design decisions'},{es:'Categorías de llamadas',en:'Call categories'},{es:'Catálogos',en:'Catalogues'},{es:'Flujos y mensajes actuales',en:'Current flows and messages'}]],
+  [{es:'IA generativa',en:'Generative AI'},[{es:'Prompts de sistema',en:'System prompts'},{es:'Reglas estrictas para identidad y consentimiento',en:'Strict rules for identity and consent'},{es:'Bases de datos y herramientas conectadas al agente',en:'Databases and tools connected to the agent'}]],
+  [{es:'Build y medición',en:'Build & measurement'},[{es:'ElevenLabs Agents',en:'ElevenLabs Agents'},{es:'n8n y Make',en:'n8n and Make'},{es:'APIs (Postman)',en:'APIs (Postman)'},{es:'Métricas por llamada: desenlace y NPS',en:'Per-call metrics: outcome and NPS'}]],
+];
+const stepsEl=document.getElementById('steps'); let termTab=0;
+function renderTerm(animate){
+  document.querySelectorAll('.term-tab').forEach((b,k)=>b.setAttribute('aria-selected',k===termTab));
+  const cmd=document.getElementById('termCmd'), cmt=document.getElementById('termCmt');
+  if(termTab===0){
+    cmd.textContent=L('nikkita --metodo --verbose','nikkita --method --verbose'); cmt.textContent=L('# cargando 6 pasos…','# loading 6 steps…');
+    stepsEl.className=''; stepsEl.innerHTML=STEPS.map((s,i)=>`<div class="step"><b>[${i+1}]</b><div><strong>${T(s[0])}</strong><p>${T(s[1])}</p></div></div>`).join('');
+  } else {
+    cmd.textContent=L('cat lo-que-aporto.md','cat what-i-bring.md'); cmt.textContent=L('# del research a la llamada en producción: diseño todo y también lo construyo','# from research to the live call: I design it all and build it too');
+    stepsEl.className='aporto'; stepsEl.innerHTML=APORTO.map((g,i)=>`<div class="step ap ap${i}"><div><strong>## ${T(g[0])}</strong><ul>${g[1].map(x=>`<li>${T(x)}</li>`).join('')}</ul></div></div>`).join('');
+  }
+  const items=[...stepsEl.children]; if(animate===false){ items.forEach(s=>s.classList.add('in')); return }
+  items.forEach((s,i)=>setTimeout(()=>s.classList.add('in'),i*(termTab?160:260)));
+}
+document.querySelectorAll('.term-tab').forEach((b,k)=>b.onclick=()=>{ termTab=k; renderTerm(true) });
+let termSeen=false;
+new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){termSeen=true;renderTerm(true);o.disconnect();}}),{threshold:.3}).observe(stepsEl);
+
+/* ===================== STICKER QUE SE DESPEGA ===================== */
+const st=document.getElementById('sticker'), peelSlot=document.getElementById('peelSlot'), under=document.getElementById('under');
+const stF=document.getElementById('stFront'), stB=document.getElementById('stBack'), stBW=document.getElementById('stBackWrap');
+const SW=130, SH=146, MAXP=SW+SH;
+function halfPlane(c,keepLess){ // recorta el rectángulo con la recta x+y=c (Sutherland–Hodgman)
+  const pts=[[0,0],[SW,0],[SW,SH],[0,SH]], ins=q=>keepLess ? q[0]+q[1]<=c : q[0]+q[1]>=c, out=[];
+  for(let k=0;k<4;k++){ const a=pts[k], b=pts[(k+1)%4], ia=ins(a), ib=ins(b);
+    if(ia) out.push(a);
+    if(ia!==ib){ const t=(c-a[0]-a[1])/((b[0]-a[0])+(b[1]-a[1])); out.push([a[0]+(b[0]-a[0])*t, a[1]+(b[1]-a[1])*t]); } }
+  return out.length ? 'polygon('+out.map(q=>q[0].toFixed(1)+'px '+q[1].toFixed(1)+'px').join(',')+')' : 'polygon(0 0,0 0,0 0)'; }
+let peelP=0, peelT=0, peelRaf;
+function renderPeel(){ const c=MAXP-peelP; stF.style.clipPath=halfPlane(c,true); stB.style.clipPath=halfPlane(c,false);
+  stBW.style.transform=`matrix(0,-1,-1,0,${c},${c})`; under.style.opacity=Math.min(1,Math.max(0,(peelP-100)/70)); }
+function tweenPeel(){ peelP+=(peelT-peelP)*.22; renderPeel(); if(Math.abs(peelT-peelP)>.4) peelRaf=requestAnimationFrame(tweenPeel); else {peelP=peelT;renderPeel()} }
+function peelTo(v){ peelT=v; cancelAnimationFrame(peelRaf); tweenPeel(); }
+renderPeel();
+let sx,sy,drag=false;
+st.addEventListener('pointerenter',()=>{ if(!drag && !st.classList.contains('gone')) peelTo(92) });
+st.addEventListener('pointerleave',()=>{ if(!drag && !st.classList.contains('gone')) peelTo(0) });
+st.addEventListener('pointerdown',e=>{drag=true;sx=e.clientX;sy=e.clientY;st.classList.add('dragging');st.setPointerCapture(e.pointerId);cancelAnimationFrame(peelRaf)});
+st.addEventListener('pointermove',e=>{ if(!drag) return; const d=Math.hypot(e.clientX-sx,e.clientY-sy); peelP=peelT=Math.min(MAXP*.8,92+d*1.2); renderPeel(); if(d>110) peel(); });
+st.addEventListener('pointerup',()=>{ drag=false; st.classList.remove('dragging'); if(!st.classList.contains('gone')) peelTo(peelP>150?MAXP:0), peelP>150&&peel() });
+st.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();peel()}});
+let clicks=0; st.addEventListener('click',()=>{ if(++clicks>=2) peel() });
+function peel(){ if(st.classList.contains('gone')) return; drag=false; st.classList.remove('dragging'); peelT=MAXP*.7; cancelAnimationFrame(peelRaf);
+  (function out(){ peelP+=(peelT-peelP)*.3; renderPeel(); if(peelT-peelP>2) requestAnimationFrame(out); else { st.classList.add('gone'); under.style.opacity=1; peelSlot.classList.add('peeled'); } })(); }
+
+/* ===================== TABLET (sobre mí) ===================== */
+const PHOTO='assets/photo.jpg';
+const ER=[
+ [{es:'Hola',en:'Hi'},{es:`<img class="er-photo" src="${PHOTO}" alt="Nicole Sebastiani"><h4>Hola, soy <em>Nicole.</em></h4><p>Conversational AI Designer en NTT DATA, desde Lima.</p>`,en:`<img class="er-photo" src="${PHOTO}" alt="Nicole Sebastiani"><h4>Hi, I’m <em>Nicole.</em></h4><p>Conversational AI Designer at NTT DATA, based in Lima.</p>`}],
+ [{es:'Origen',en:'Origin'},{es:`<span class="ch">EL ORIGEN</span><h4>Empecé del otro lado <em>del teléfono.</em></h4><p>Años en soporte, atendiendo a personas frustradas. Ahí aprendí que una conversación funciona cuando el usuario se siente escuchado, no cuando el sistema responde rápido.</p>`,en:`<span class="ch">ORIGIN</span><h4>I started on the other end <em>of the line.</em></h4><p>Years in support, helping frustrated people. That taught me a conversation works when users feel heard, not when the system answers fast.</p>`}],
+ [{es:'Ingeniera',en:'Engineer'},{es:`<span class="ch">LA INGENIERA</span><h4>Ingeniera de Sistemas <em>que diseña.</em></h4><p>Estudié Ingeniería de Sistemas Computacionales y después UX/UI. Por eso no solo diseño el agente: lo construyo, lo conecto y lo pruebo en llamadas hasta aprobarlo.</p>`,en:`<span class="ch">THE ENGINEER</span><h4>A Systems Engineer <em>who designs.</em></h4><p>I studied Computer Systems Engineering and then UX/UI. That’s why I don’t just design the agent: I build it, connect it and test it in calls until it’s ready.</p>`}],
+ [{es:'Me encanta',en:'I love'},{es:`<span class="ch">FUERA DEL TRABAJO</span><h4>Lo que <em>me encanta.</em></h4><div class="er-likes"><span><b>📚</b>Novelas de romance</span><span><b>🐉</b>Novelas de fantasía</span><span><b>📺</b>Series tailandesas</span><span><b>🦸‍♀️</b>Marvel</span></div>`,en:`<span class="ch">OUTSIDE WORK</span><h4>What <em>I love.</em></h4><div class="er-likes"><span><b>📚</b>Romance novels</span><span><b>🐉</b>Fantasy novels</span><span><b>📺</b>Thai series</span><span><b>🦸‍♀️</b>Marvel</span></div>`}],
+];
+let erI=0;
+const erTabs=document.getElementById('erTabs'), erDots=document.getElementById('erDots');
+function erTabsRender(){ erTabs.innerHTML=ER.map((e,k)=>`<button role="tab" data-k="${k}">${T(e[0])}</button>`).join(''); erDots.innerHTML=ER.map(()=>'<i></i>').join('');
+erTabs.querySelectorAll('button').forEach(b=>b.onclick=()=>erShow(+b.dataset.k)); }
+erTabsRender();
+function erShow(k){ erI=(k+ER.length)%ER.length; const pg=document.getElementById('erPage'); pg.innerHTML=T(ER[erI][1]); pg.style.animation='none'; void pg.offsetWidth; pg.style.animation='';
+  erTabs.querySelectorAll('button').forEach((b,j)=>{b.setAttribute('aria-selected',j===erI); if(j===erI) b.scrollIntoView({block:'nearest',inline:'nearest'})});
+  [...erDots.children].forEach((d,j)=>d.classList.toggle('on',j===erI)); }
+document.getElementById('erPrev').onclick=()=>erShow(erI-1); document.getElementById('erNext').onclick=()=>erShow(erI+1);
+document.getElementById('erClock').textContent=new Date().toLocaleTimeString('es-PE',{hour:'2-digit',minute:'2-digit',hour12:false,timeZone:'America/Lima'});
+erShow(0);
+
+/* escritorio escalado al ancho disponible */
+const deskWrap=document.getElementById('deskWrap'), desk=document.getElementById('desk');
+function fitDesk(){ const cw=deskWrap.clientWidth; if(cw<520){ desk.classList.add('flow'); desk.style.width=''; desk.style.transform=''; deskWrap.style.height='auto'; return } desk.classList.remove('flow'); if(cw>=600){ desk.style.width=Math.min(cw,1000)+'px'; desk.style.transform='none'; deskWrap.style.height='560px'; } else { const k=cw/600; desk.style.width='600px'; desk.style.transform=`scale(${k})`; deskWrap.style.height=(560*k)+'px'; } }
+new ResizeObserver(fitDesk).observe(deskWrap); fitDesk();
+
+/* ===================== CASO COMPLETO (ventana) ===================== */
+const cdlg=document.getElementById('cdlg'); let caseI=0;
+function openCase(i){ stopVoice(); emoStop(); caseI=(i+BOTS.length)%BOTS.length; renderCase(); if(!cdlg.open) cdlg.showModal(); cdlg.querySelector('.cd-scroll').scrollTop=0; }
+function renderCase(){
+  const b=BOTS[caseI], c=b.c, n=x=>String(x).padStart(2,'0');
+  const sec=(t,h)=> h ? `<section class="cd-sec"><h4>${t}</h4>${h}</section>` : '';
+  cdlg.querySelector('.cd-count').textContent=`${L('CASO','CASE')} ${n(caseI+1)} / ${n(BOTS.length)}`;
+  cdlg.querySelector('.cd-next span').textContent=T(BOTS[(caseI+1)%BOTS.length].c.title);
+  cdlg.querySelector('.cd-next b').textContent=L('Siguiente caso','Next case');
+  const video = b.video ? `<video class="cd-video" src="${b.video}" ${b.poster?`poster="${b.poster}"`:''} controls playsinline preload="none"></video><small class="cd-cap">${L('Grabación de la demo · activa el sonido','Demo recording · turn the sound on')}</small>` : `<p class="cd-nda">🔒 ${L('Sin grabación pública: demo bajo confidencialidad.','No public recording: confidential demo.')}</p>`;
+  cdlg.querySelector('.cd-visual').innerHTML=`<div class="cd-bot" style="--bg:${b.head}">${robotSVG(b)}<span class="cd-says">${T(b.says)}</span></div>${video}`;
+  cdlg.querySelector('.cd-body').innerHTML=`
+    <span class="cd-type">${T(c.type)} · ${c.year||''}</span>
+    <h2 class="cd-title">${T(c.title)}</h2>
+    <p class="cd-lead">${T(c.lead)}</p>
+    <dl class="cd-meta">${c.context?`<div><dt>${L('Contexto','Context')}</dt><dd>${T(c.context)}</dd></div>`:''}<div><dt>${L('Mi rol','My role')}</dt><dd>${T(c.role)}</dd></div><div><dt>${L('Sector','Sector')}</dt><dd>${T(c.sector)}</dd></div></dl>
+    <div class="cd-stats">${(c.stats||[]).map(s=>`<div><b>${T(s[0])}</b><small>${T(s[1])}</small></div>`).join('')}</div>
+    ${sec(L('El reto','The challenge'), c.challenge?`<p class="cd-challenge">${T(c.challenge)}</p>`:'')}
+    ${sec(L('Decisiones clave','Key decisions'), (c.decisions||[]).map((d,k)=>`<details class="cd-dec" ${k===0?'open':''}><summary><span class="num">${n(k+1)}</span>${T(d[0])}<i>+</i></summary><p>${T(d[1])}</p>${d[2]?`<p class="why"><b>${L('Por qué','Why')}:</b> ${T(d[2])}</p>`:''}</details>`).join(''))}
+    ${sec(L('Cómo lo mido','How I measure it'), (c.metrics||[]).length?`<ul class="cd-metrics">${c.metrics.map(m=>`<li><b>${T(m[0])}</b><span>${T(m[1])}</span></li>`).join('')}</ul>`:'')}
+    ${sec(L('Resultados','Results'), (c.results||[]).length?`<ul class="cd-results">${c.results.map(r=>`<li><small>${T(r[0])}</small>${T(r[1])}</li>`).join('')}</ul>`:'')}
+    ${sec(L('Qué más resuelve el agente','What else the agent handles'), (c.others||[]).length?`<div class="cd-chips">${c.others.map(o=>`<span>${T(o)}</span>`).join('')}</div>`:'')}
+    ${c.learned?`<blockquote class="cd-learned"><small>${L('Lo que aprendí','What I learned')}</small>${T(c.learned)}</blockquote>`:''}
+    <p class="cd-note">${L('Es una demo, no un agente en producción. El caso no nombra al cliente.','This is a demo, not a production agent. The case doesn’t name the client.')}</p>`;
+}
+cdlg.querySelector('.cd-prev').onclick=()=>openCase(caseI-1);
+cdlg.querySelectorAll('.cd-nextbtn,.cd-next').forEach(b=>b.onclick=()=>openCase(caseI+1));
+cdlg.querySelector('.cd-close').onclick=()=>cdlg.close();
+cdlg.addEventListener('click',e=>{ if(e.target===cdlg) cdlg.close() });
+cdlg.addEventListener('close',()=>cdlg.querySelectorAll('video').forEach(v=>v.pause()));
+cdlg.addEventListener('keydown',e=>{ if(e.key==='ArrowRight') openCase(caseI+1); if(e.key==='ArrowLeft') openCase(caseI-1); });
+
+/* ===================== HERRAMIENTAS (teclado) ===================== */
+const kb=document.getElementById('kb'), kbOut=document.getElementById('kbOut'); let kbSel=0, kbTyper;
+function renderTools(){
+  const row=r=>TOOLS.map((t,i)=>[t,i]).filter(([t])=>t.row===r).map(([t,i])=>`<button class="key ${t.space?'space':''} ${t.row===1?'daily':''}" data-i="${i}" style="${t.c?`--kc:${t.c}`:''}"><span class="g">${t.g}</span><span class="n">${T(t.k)}</span></button>`).join('');
+  kb.innerHTML=`<div class="kb-label mono">${L('USO DIARIO','DAILY')}</div><div class="kb-row">${row(1)}</div><div class="kb-label mono">${L('TAMBIÉN USO','ALSO')}</div><div class="kb-row">${row(2)}</div><div class="kb-row">${row(3)}</div>`;
+  kb.querySelectorAll('.key').forEach(k=>k.onclick=()=>pressKey(+k.dataset.i));
+  pressKey(kbSel,true);
+}
+function pressKey(i,silent){ kbSel=i; const t=TOOLS[i];
+  kb.querySelectorAll('.key').forEach(k=>k.classList.toggle('on',+k.dataset.i===i));
+  const el=kb.querySelector(`.key[data-i="${i}"]`); if(el && !silent){ el.classList.remove('press'); void el.offsetWidth; el.classList.add('press'); }
+  const txt=`> ${T(t.k)} — ${T(t.d)}`; clearInterval(kbTyper); let n=silent?txt.length:0; kbOut.textContent=txt.slice(0,n);
+  if(!silent) kbTyper=setInterval(()=>{ kbOut.textContent=txt.slice(0,++n); if(n>=txt.length) clearInterval(kbTyper) },18);
+}
+let kbVisible=false; new IntersectionObserver(([e])=>kbVisible=e.isIntersecting,{threshold:.4}).observe(kb);
+addEventListener('keydown',e=>{ if(!kbVisible||e.metaKey||e.ctrlKey||e.altKey||/INPUT|TEXTAREA/.test(document.activeElement.tagName)) return;
+  if(e.key===' '){ e.preventDefault(); pressKey(TOOLS.length-1); return }
+  const ch=e.key.toLowerCase(); if(ch.length!==1) return;
+  const order=TOOLS.map((t,i)=>i).filter(i=>T(TOOLS[i].k).toLowerCase().startsWith(ch)); if(!order.length) return;
+  const nx=order.find(i=>i>kbSel); pressKey(nx??order[0]); });
+renderTools();
+
+/* ===================== CONTACTO ===================== */
+const toast=document.getElementById('toast');
+function showToast(t){toast.textContent=t;toast.classList.add('show');setTimeout(()=>toast.classList.remove('show'),1800)}
+document.getElementById('mail').addEventListener('click',()=>{navigator.clipboard?.writeText(EMAIL);showToast(L('correo copiado ✦','email copied ✦'))});
+document.getElementById('cvLink').href=CV_URL;
+
+/* ===================== CHAT ===================== */
+const msgs=document.getElementById('msgs'), chips=document.getElementById('chips');
+const now=()=>new Date().toLocaleTimeString('es-PE',{hour:'2-digit',minute:'2-digit',timeZone:'America/Lima'});
+function add(html,who='bot',cls=''){const d=document.createElement('div');d.className=`msg ${who==='bot'?'fb':'fm'} ${cls}`;d.innerHTML=`${html}<time>${now()}</time>`;msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;}
+function typing(ms){return new Promise(r=>{const t=document.createElement('div');t.className='msg fb typing';t.innerHTML='<i></i><i></i><i></i>';msgs.appendChild(t);msgs.scrollTop=msgs.scrollHeight;document.getElementById('status').textContent=L('escribiendo…','typing…');setTimeout(()=>{t.remove();document.getElementById('status').textContent=L('en línea · agente de Nicole','online · Nicole’s agent');r()},ms)})}
+async function say(list){for(const m of list){await typing(Math.min(1300,350+m.length*9));add(m)}}
+const go=id=>{document.getElementById(id).scrollIntoView({behavior:'smooth'}); };
+const REPLIES={
+  quien:{q:{es:'¿Quién es Nicole?',en:'Who is Nicole?'},a:{es:['Diseñadora conversacional en NTT DATA ✦','Les da tono, emociones y límites a agentes de voz, y los construye en ElevenLabs + n8n.','Dato curioso: le encantan las novelas de romance y fantasía, las series tailandesas y Marvel 📚'],en:['A conversational designer at NTT DATA ✦','She gives voice agents a tone, emotions and limits, and builds them in ElevenLabs + n8n.','Fun fact: she loves romance and fantasy novels, Thai series and Marvel 📚']},to:'inicio'},
+  robots:{q:{es:'Muéstrame sus agentes',en:'Show me her agents'},a:{es:['Tengo 5 primos robots, uno por rubro 🤖','Elige uno y abre su caso completo ✦'],en:['I have 5 robot cousins, one per industry 🤖','Pick one and open its full case ✦']},to:'casos'},
+  voz:{q:{es:'🎙 Quiero hablarte por voz',en:'🎙 I want to talk by voice'},a:{es:['¡Sí! Activa tu micrófono y salgo a la pantalla 🏃‍♀️'],en:['Yes! Turn on your mic and I’ll pop onto the screen 🏃‍♀️']},call:true},
+  metodo:{q:{es:'¿Cómo trabaja?',en:'How does she work?'},a:{es:['Seis pasos, y los límites van primero.','Lo puse en modo terminal porque somos un poco nerds.'],en:['Six steps, and limits come first.','I put it in terminal mode because we’re a bit nerdy.']},to:'metodo'},
+  tools:{q:{es:'¿Qué herramientas usa?',en:'Which tools does she use?'},a:{es:['ElevenLabs, n8n, Figma, Postman… 🛠️','Están en un teclado: presiona las teclas.'],en:['ElevenLabs, n8n, Figma, Postman… 🛠️','They’re on a keyboard: press the keys.']},to:'herramientas'},
+  certs:{q:{es:'¿Certificaciones?',en:'Certifications?'},a:{es:['Google UX Design, ChatGPT Expert de OpenAI, Scrum…','Y una carrera en Ingeniería de Sistemas. Te las muestro.'],en:['Google UX Design, OpenAI’s ChatGPT Expert, Scrum…','And a degree in Systems Engineering. Let me show you.']},to:'certificados'},
+  cv:{q:{es:'Quiero su CV',en:'I want her CV'},a:{es:['¡Claro! Aquí tienes:'],en:['Sure! Here you go:']},file:true},
+  contacto:{q:{es:'¿Cómo la contacto?',en:'How do I reach her?'},a:{es:['Tiene un escritorio entero para eso 📬','O escríbele aquí abajo y se abre tu correo.'],en:['She has a whole desk for that 📬','Or type below and your email opens.']},to:'contacto'},
+};
+const used=new Set();
+function renderChips(){chips.innerHTML='';Object.entries(REPLIES).forEach(([k,r])=>{const b=document.createElement('button');b.className='chip';b.textContent=T(r.q);b.disabled=used.has(k);b.onclick=()=>pick(k);chips.appendChild(b)})}
+let busy=false;
+async function pick(k){
+  if(busy)return;busy=true;used.add(k);renderChips();chips.style.opacity=.4;
+  const r=REPLIES[k];add(T(r.q),'me');await say(T(r.a));
+  if(r.file){await typing(600);add(`<a class="file-card" href="${CV_URL}" target="_blank" rel="noopener"><span class="file-ico">PDF</span><span><b style="font-size:13px">Nicole_Sebastiani_CV.pdf</b><small>${L('1 página','1 page')} · PDF</small></span></a>`,'bot','file')}
+  if(r.to)go(r.to);
+  if(r.call){busy=false;chips.style.opacity=1;renderChips();startNikkita();return}
+  if(used.size===Object.keys(REPLIES).length){await say([L('Ya sabes todo de ella. ¿Le escribes? ✦','Now you know all about her. Want to write to her? ✦')]);used.clear();}
+  busy=false;chips.style.opacity=1;renderChips();
+}
+document.getElementById('compose').addEventListener('submit',e=>{e.preventDefault();const v=document.getElementById('say').value.trim();if(!v)return;add(v,'me');document.getElementById('say').value='';
+  say([L('¡Se lo paso a Nicole! Abriendo tu correo…','I’ll pass it to Nicole! Opening your email…')]).then(()=>location.href=`mailto:${EMAIL}?subject=${encodeURIComponent(L('Hola Nicole (desde tu portafolio)','Hi Nicole (from your portfolio)'))}&body=${encodeURIComponent(v)}`)});
+(async()=>{renderChips();chips.style.opacity=0;await say(LANG==='en'?['hi, I’m Nikkita ✦','Nicole Sebastiani’s agent. She designs how AI talks… and she designed me to show you her work.','pick an option below… or tap the mic 🎙 next to the bar and we’ll talk by voice']:['hola, soy Nikkita ✦','el agente de Nicole Sebastiani. Ella diseña cómo conversa la IA… y a mí me diseñó para mostrarte su trabajo.','elige una opción de abajo… o toca el micrófono 🎙 junto a la barra y conversamos por voz']);chips.style.transition='.4s';chips.style.opacity=1;})();
+
+
+/* ===================== CAMBIO DE IDIOMA (ES / EN) ===================== */
+const EN_STATIC={"h1": "I design how<br>AI <span class=\"strike\">answers</span><br><span class=\"hl\">talks.</span>", "lead": "I give AI agents a voice, a tone and limits: what users feel, what the agent says and <b>when it hands the call to a person</b>. I used to be on the other end of the phone, in support; that’s why I listen first.", "st1": "voice-agent demos", "st2": "sectors", "st3": "test calls before sign-off", "ring": "OPEN TO NEW CHALLENGES ✦ CONVERSATIONAL DESIGN ✦ VOICE UX ✦", "me1": "You", "me2": "found me!", "me3": "→ WRITE ME", "peel": "peel me →", "emo1": "emotion simulator · real audio", "emo2": "How does the customer arrive?", "emo3": "Real lines from my telco, energy and healthcare agents.", "b1": "02 · The agent family", "b2": "Five robots, <em>five industries.</em>", "b3": "· keep scrolling →", "m1": "03 · How I work", "m2": "My method, <em>in terminal mode.</em>", "m3": "Six steps I repeat for every agent, and in the other tab, what I bring to a team.", "tab2": "what-i-bring.md", "agentes": "agents", "x1": "04 · Journey", "x2": "From solving tickets <em>to designing who solves them.</em>", "x3": "2026 → now", "x4": "I design and build voice-agent demos for telecom, banking, healthcare, energy and collections, in ElevenLabs and n8n. I turn each client’s data into design rules and do UX research for e-commerce.", "x5": "Feb 2025 → Oct 2025", "x6": "Identified and prioritised pain points through incident analysis and feedback. API testing with Postman, analysis with SQL/NoSQL, and flows documented in Miro.", "x7": "Jun 2022 → Feb 2025", "x8": "Service Desk Specialist", "x9": "Direct support with empathy and active listening. That’s where I learned a conversation works when people feel heard, not when the system answers fast.", "tl-eb": "05 · Toolbox", "tl-h2": "My keyboard, <em>my tools.</em>", "tl-sub": "Top row: the ones I use daily. Press a key (or your real keyboard).", "c1": "06 · Credentials", "c2": "What I studied <em>(and keep studying).</em>", "c3": "Certifications and education. Each card links to its credential.", "c4": "AUG 2026", "c5": "<h5>Computer Systems Engineering</h5>", "k1": "07 · About & contact", "k2": "Let’s talk, <span class=\"it\">for real.</span>", "k3": "The tablet tells you a bit more about me. On the desk: the folder is my CV, the envelope copies my email and the stamp takes you to LinkedIn.", "k4": "Systems Eng. ✦", "k5": "Download CV", "k6": "MAIL · PE", "k7": "Lima, Peru · remote ✦", "k8": "Click to copy", "k9": "let’s talk about agents that listen! ✦", "k10": "Write me <span>→</span>", "f1": "Made in Lima, while rewatching Modern Family", "fab": "Chat with Nikkita", "mt": "<span class=\"mic-tip\">Talk to her</span>", "vb": "<button id=\"vbEnd\">Hang up</button>", "px": "bye ✕"};
+function setLang(l){
+  LANG=l; try{localStorage.setItem('ns-lang',l)}catch(e){}
+  document.documentElement.lang=l;
+  document.querySelectorAll('[data-i18n]').forEach(el=>{ if(el.dataset.es===undefined) el.dataset.es=el.innerHTML; el.innerHTML = l==='en' ? (EN_STATIC[el.dataset.i18n]??el.dataset.es) : el.dataset.es; });
+  document.querySelectorAll('[data-ph-en]').forEach(el=>{ if(el.dataset.phEs===undefined) el.dataset.phEs=el.placeholder; el.placeholder = l==='en'?el.dataset.phEn:el.dataset.phEs; });
+  document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===l));
+  setActive(active,true); emoRender(); if(!emoCard.classList.contains('playing')) emoStop(); if(termSeen) renderTerm(false); renderTools(); erTabsRender(); erShow(erI); renderChips();
+  if(cdlg.open) renderCase(); setCall(callState);
+  document.title = l==='en' ? 'Nicole Sebastiani — Conversational AI Designer' : 'Nicole Sebastiani — Conversational AI Designer';
+}
+document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>setLang(b.dataset.lang));
+if(LANG!=='es') setLang(LANG);
+
+/* móvil */
+const chatEl=document.getElementById('chat');
+const fab=document.getElementById('fab');
+fab.onclick=()=>scrollTo({top:0,behavior:'smooth'});
+new IntersectionObserver(([e])=>fab.classList.toggle('show',!e.isIntersecting),{threshold:.15}).observe(chatEl);
+</script>
+</body>
+</html>
