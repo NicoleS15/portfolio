@@ -380,7 +380,8 @@ h2 em,.contact h2 .it{font-family:var(--serif);font-style:italic;font-weight:400
 .voicebar[data-state=speaking] .vdot{background:var(--wisteria)}
 .voicebar button{margin-left:auto;background:var(--wisteria);color:#fff;border-radius:99px;padding:6px 12px;font:600 12px var(--display)}
 @keyframes ping{70%{box-shadow:0 0 0 10px rgba(169,191,83,0)}100%{box-shadow:0 0 0 0 rgba(169,191,83,0)}}
-.compose .mic-btn{background:var(--wisteria);position:relative}
+.compose .mic-btn{background:var(--wisteria);position:relative;display:flex;align-items:center;justify-content:center;padding:0}
+.compose .mic-btn svg,.compose button svg{display:block;flex:none}
 .compose .mic-btn:hover{background:var(--ink)}
 .mic-tip{position:absolute;bottom:calc(100% + 8px);left:50%;transform:translateX(-50%);background:var(--ink);color:var(--floral);font:600 11px var(--mono);padding:4px 8px;border-radius:8px;white-space:nowrap;opacity:0;transition:.2s;pointer-events:none}
 .mic-btn:hover .mic-tip,.mic-btn:focus-visible .mic-tip{opacity:1}
@@ -1572,12 +1573,13 @@ function typing(ms){return new Promise(r=>{const t=document.createElement('div')
 async function say(list){for(const m of list){await typing(Math.min(1300,350+m.length*9));add(m)}}
 const go=id=>{document.getElementById(id).scrollIntoView({behavior:'smooth'}); };
 const REPLIES={
-  quien:{q:{es:'¿Quién es Nicole?',en:'Who is Nicole?'},a:{es:['Diseñadora conversacional en NTT DATA ✦','Les da tono, emociones y límites a agentes de voz, y los construye en ElevenLabs + n8n.','Dato curioso: le encantan las novelas de romance y fantasía, las series tailandesas y Marvel 📚'],en:['A conversational designer at NTT DATA ✦','She gives voice agents a tone, emotions and limits, and builds them in ElevenLabs + n8n.','Fun fact: she loves romance and fantasy novels, Thai series and Marvel 📚']},to:'inicio'},
+  quien:{q:{es:'¿Quién es Nicole?',en:'Who is Nicole?'},a:{es:['Diseñadora conversacional en NTT DATA ✦','Les da tono, emociones y límites a agentes de voz, y los construye en ElevenLabs + n8n.'],en:['A conversational designer at NTT DATA ✦','She gives voice agents a tone, emotions and limits, and builds them in ElevenLabs + n8n.']},to:'inicio'},
   robots:{q:{es:'Muéstrame sus agentes',en:'Show me her agents'},a:{es:['Tengo 5 primos robots, uno por rubro 🤖','Elige uno y abre su caso completo ✦'],en:['I have 5 robot cousins, one per industry 🤖','Pick one and open its full case ✦']},to:'casos'},
   voz:{q:{es:'🎙 Quiero hablarte por voz',en:'🎙 I want to talk by voice'},a:{es:['¡Sí! Activa tu micrófono y salgo a la pantalla 🏃‍♀️'],en:['Yes! Turn on your mic and I’ll pop onto the screen 🏃‍♀️']},call:true},
   metodo:{q:{es:'¿Cómo trabaja?',en:'How does she work?'},a:{es:['Seis pasos, y los límites van primero.','Lo puse en modo terminal porque somos un poco nerds.'],en:['Six steps, and limits come first.','I put it in terminal mode because we’re a bit nerdy.']},to:'metodo'},
   tools:{q:{es:'¿Qué herramientas usa?',en:'Which tools does she use?'},a:{es:['ElevenLabs, n8n, Figma, Postman… 🛠️','Están en un teclado: presiona las teclas.'],en:['ElevenLabs, n8n, Figma, Postman… 🛠️','They’re on a keyboard: press the keys.']},to:'herramientas'},
   certs:{q:{es:'¿Certificaciones?',en:'Certifications?'},a:{es:['Google UX Design, ChatGPT Expert de OpenAI, Scrum…','Y una carrera en Ingeniería de Sistemas. Te las muestro.'],en:['Google UX Design, OpenAI’s ChatGPT Expert, Scrum…','And a degree in Systems Engineering. Let me show you.']},to:'certificados'},
+  dato:{q:{es:'Cuéntame un dato curioso',en:'Tell me a fun fact'},a:{es:['Le encantan las novelas de romance y fantasía, las series tailandesas y Marvel 📚','Y siempre está volviendo a ver Modern Family 📺'],en:['She loves romance and fantasy novels, Thai series and Marvel 📚','And she’s always rewatching Modern Family 📺']}},
   cv:{q:{es:'Quiero su CV',en:'I want her CV'},a:{es:['¡Claro! Aquí tienes:'],en:['Sure! Here you go:']},file:true},
   contacto:{q:{es:'¿Cómo la contacto?',en:'How do I reach her?'},a:{es:['Tiene un escritorio entero para eso 📬','O escríbele aquí abajo y se abre tu correo.'],en:['She has a whole desk for that 📬','Or type below and your email opens.']},to:'contacto'},
 };
