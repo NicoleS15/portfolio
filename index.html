@@ -486,6 +486,10 @@ dialog#cdlg::backdrop{background:rgba(23,59,55,.55);backdrop-filter:blur(6px)}
 .cd-bar button{height:34px;min-width:34px;border-radius:99px;border:1.5px solid var(--line);font-size:15px;padding:0 12px;transition:.2s}
 .cd-bar button:hover{background:var(--ink);color:var(--floral);border-color:var(--ink)}
 .cd-scroll:focus{outline:none}
+.cd-sec{padding:0}
+#cdlg.no-media .cd-scroll{grid-template-columns:minmax(0,760px);justify-content:center}
+#cdlg.no-media .cd-visual{display:none}
+#cdlg.no-media .cd-body{padding-left:clamp(20px,3vw,44px)}
 .cd-scroll{flex:1;overflow-y:auto;display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr)}
 .cd-visual{position:sticky;top:0;align-self:start;padding:24px;display:flex;flex-direction:column;gap:12px}
 .cd-bot{position:relative;border-radius:20px;background:color-mix(in srgb,var(--bg) 45%,#fff);display:grid;place-items:center;padding:36px 20px 18px;overflow:hidden}
@@ -1514,8 +1518,8 @@ function renderCase(){
   cdlg.querySelector('.cd-count').textContent=`${L('CASO','CASE')} ${n(caseI+1)} / ${n(BOTS.length)}`;
   cdlg.querySelector('.cd-next span').textContent=T(BOTS[(caseI+1)%BOTS.length].c.title);
   cdlg.querySelector('.cd-next b').textContent=L('Siguiente caso','Next case');
-  const video = b.video ? `<video class="cd-video" src="${b.video}" ${b.poster?`poster="${b.poster}"`:''} controls playsinline preload="none"></video><small class="cd-cap">${L('Grabación de la demo · activa el sonido','Demo recording · turn the sound on')}</small>` : `<p class="cd-nda">🔒 ${L('Sin grabación pública: demo bajo confidencialidad.','No public recording: confidential demo.')}</p>`;
-  cdlg.querySelector('.cd-visual').innerHTML=`<div class="cd-bot" style="--bg:${b.head}">${robotSVG(b)}<span class="cd-says">${T(b.says)}</span></div>${video}`;
+  const video = b.video ? `<video class="cd-video" src="${b.video}" ${b.poster?`poster="${b.poster}"`:''} controls playsinline preload="none"></video><small class="cd-cap">${L('Grabación de la demo · activa el sonido','Demo recording · turn the sound on')}</small>` : '';
+  cdlg.querySelector('.cd-visual').innerHTML= b.video ? video : ''; cdlg.classList.toggle('no-media', !b.video);
   cdlg.querySelector('.cd-body').innerHTML=`
     <span class="cd-type">${T(c.type)} · ${c.year||''}</span>
     <h2 class="cd-title">${T(c.title)}</h2>
@@ -1528,7 +1532,7 @@ function renderCase(){
     ${sec(L('Resultados','Results'), (c.results||[]).length?`<ul class="cd-results">${c.results.map(r=>`<li><small>${T(r[0])}</small>${T(r[1])}</li>`).join('')}</ul>`:'')}
     ${sec(L('Qué más resuelve el agente','What else the agent handles'), (c.others||[]).length?`<div class="cd-chips">${c.others.map(o=>`<span>${T(o)}</span>`).join('')}</div>`:'')}
     ${c.learned?`<blockquote class="cd-learned"><small>${L('Lo que aprendí','What I learned')}</small>${T(c.learned)}</blockquote>`:''}
-    <p class="cd-note">${L('Es una demo, no un agente en producción. El caso no nombra al cliente.','This is a demo, not a production agent. The case doesn’t name the client.')}</p>`;
+    <p class="cd-note">${L('Es una demo, no un agente en producción.','This is a demo, not a production agent.')}</p>`;
 }
 cdlg.querySelector('.cd-prev').onclick=()=>openCase(caseI-1);
 cdlg.querySelectorAll('.cd-nextbtn,.cd-next').forEach(b=>b.onclick=()=>openCase(caseI+1));
