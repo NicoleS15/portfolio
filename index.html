@@ -995,7 +995,7 @@ const L=(es,en)=> LANG==='en'?en:es;
 
 /* ===================== DATOS (edita aquí) ===================== */
 const EMAIL = 'nicolesebastiani15@gmail.com';
-const CV_URL = '#'; // ← pega aquí el link a tu CV en PDF
+const CV_URL = 'Nicole_Sebastiani_CV.pdf';
 const AGENT_ID = 'agent_2401m4by69x4e54v5h02b7tqsa6v'; // Nikkita (ElevenLabs)
 const V = '';
 
@@ -1562,7 +1562,7 @@ renderTools();
 const toast=document.getElementById('toast');
 function showToast(t){toast.textContent=t;toast.classList.add('show');setTimeout(()=>toast.classList.remove('show'),1800)}
 document.getElementById('mail').addEventListener('click',()=>{navigator.clipboard?.writeText(EMAIL);showToast(L('correo copiado ✦','email copied ✦'))});
-document.getElementById('cvLink').href=CV_URL;
+document.getElementById('cvLink').href=CV_URL; document.getElementById('cvLink').setAttribute('download','Nicole_Sebastiani_CV.pdf');
 
 /* ===================== CHAT ===================== */
 const msgs=document.getElementById('msgs'), chips=document.getElementById('chips');
@@ -1587,7 +1587,7 @@ let busy=false;
 async function pick(k){
   if(busy)return;busy=true;used.add(k);renderChips();chips.style.opacity=.4;
   const r=REPLIES[k];add(T(r.q),'me');await say(T(r.a));
-  if(r.file){await typing(600);add(`<a class="file-card" href="${CV_URL}" target="_blank" rel="noopener"><span class="file-ico">PDF</span><span><b style="font-size:13px">Nicole_Sebastiani_CV.pdf</b><small>${L('1 página','1 page')} · PDF</small></span></a>`,'bot','file')}
+  if(r.file){await typing(600);add(`<a class="file-card" href="${CV_URL}" download="Nicole_Sebastiani_CV.pdf"><span class="file-ico">PDF</span><span><b style="font-size:13px">Nicole_Sebastiani_CV.pdf</b><small>${L('1 página','1 page')} · PDF</small></span></a>`,'bot','file')}
   if(r.to)go(r.to);
   if(r.call){busy=false;chips.style.opacity=1;renderChips();startNikkita();return}
   if(used.size===Object.keys(REPLIES).length){await say([L('Ya sabes todo de ella. ¿Le escribes? ✦','Now you know all about her. Want to write to her? ✦')]);used.clear();}
