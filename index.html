@@ -731,7 +731,7 @@ dialog#cdlg::backdrop{background:rgba(23,59,55,.55);backdrop-filter:blur(6px)}
 <circle cx="39" cy="62" r="5" fill="#173B37"/><circle cx="61" cy="62" r="5" fill="#173B37"/><circle cx="40.8" cy="60.2" r="1.8" fill="#fff"/><circle cx="62.8" cy="60.2" r="1.8" fill="#fff"/>
 <path d="M44 73 Q50 79 56 73" stroke="#173B37" stroke-width="3.2" fill="none" stroke-linecap="round"/><ellipse cx="30" cy="72" rx="5" ry="3.5" fill="#F0A3B0"/><ellipse cx="70" cy="72" rx="5" ry="3.5" fill="#F0A3B0"/></svg></span>
         <span class="er-stk s2">&lt;/&gt;</span>
-        <span class="er-stk s3"><span data-i18n="k4">Ing. de Sistemas ✦</span></span>
+        <span class="er-stk s3"><span data-i18n="k4">Ing. de Sistemas</span></span>
         <span class="er-stk s4 star"></span>
         <span class="er-stk s5" aria-hidden="true">¡POW!</span>
         <div class="er-screen" id="erScreen" aria-live="polite">
@@ -747,9 +747,9 @@ dialog#cdlg::backdrop{background:rgba(23,59,55,.55);backdrop-filter:blur(6px)}
       <a class="obj ticket" href="https://github.com/nsebastb" target="_blank" rel="noopener"><div><small>ADMIT ONE · CODE</small><b>@nsebastb</b></div><span>&lt;/&gt;</span><em class="lbl">GitHub</em></a>
       <a class="obj folder" href="#" id="cvLink"><div class="paper"><span class="stamp">CV</span><b>Nicole</b><small>CONVERSATIONAL AI DESIGNER</small><i style="width:80%"></i><i style="width:60%"></i><i style="width:90%"></i><i style="width:45%"></i><i style="width:70%"></i></div><div class="front">curriculum.pdf ↓</div><em class="lbl"><span data-i18n="k5">Descargar CV</span></em></a>
       <a class="obj stampx" href="https://www.linkedin.com/in/nicole-sebastiani" target="_blank" rel="noopener"><small><span data-i18n="k6">CORREO · PE</span></small><b>in</b><span>/nicole-sebastiani</span><em class="lbl">LinkedIn</em></a>
-      <div class="obj bcard"><span class="tape"></span><b>Nicole Sebastiani</b><small>Conversational AI Designer</small><p><span data-i18n="k7">Lima, Perú · remoto ✦</span></p></div>
+      <div class="obj bcard"><span class="tape"></span><b>Nicole Sebastiani</b><small>Conversational AI Designer</small><p><span data-i18n="k7">Lima, Perú · remoto</span></p></div>
       <button class="obj env" id="mail"><span class="seal">N</span><span class="addr">nicolesebastiani15@gmail.com</span><em class="lbl"><span data-i18n="k8">Clic para copiar</span></em></button>
-      <div class="obj postit"><span data-i18n="k9">¡hablemos de agentes que escuchan! ✦</span></div>
+      <div class="obj postit"><span data-i18n="k9">¡hablemos de agentes que escuchan!</span></div>
       <a class="btn desk-btn" href="mailto:nicolesebastiani15@gmail.com"><span data-i18n="k10">Escríbeme <span>→</span></span></a>
     </div></div>
   </div>
@@ -766,7 +766,7 @@ dialog#cdlg::backdrop{background:rgba(23,59,55,.55);backdrop-filter:blur(6px)}
 <div class="cd-foot"><button class="cd-next"><b>Siguiente caso</b><span></span>→</button></div></dialog>
 <dialog id="vdlg"><header><span class="star" style="color:var(--wisteria)"></span><span id="vtitle"></span><button id="vclose" aria-label="Cerrar">×</button></header><video id="vel" controls playsinline preload="none"></video></dialog>
 <div class="nik-pet" id="pet" hidden><div class="pet-say" id="petSay"></div><div class="pet-body" id="petBody"></div><button class="pet-x" id="petX"><span data-i18n="px">adiós ✕</span></button></div>
-<div class="toast" id="toast">copiado ✦</div>
+<div class="toast" id="toast">copiado</div>
 
 <script>/* casos de estudio (tu cases.js) */
 /* Contenido de los casos de estudio · ES / EN
@@ -1038,7 +1038,7 @@ const TOOLS = [
   {k:'Slack',   g:'Sl',row:2, d:{es:'Coordino con el equipo.',en:'I coordinate with the team.'}},
   {k:'Canva',   g:'C', row:2, d:{es:'Piezas visuales rápidas.',en:'Quick visual assets.'}},
   {k:'CapCut',  g:'Cc',row:2, d:{es:'Edito los videos de las demos.',en:'I edit the demo videos.'}},
-  {k:'Conversational Design ✦', g:'', row:3, space:true, d:{es:'Lo que une todo lo demás.',en:'What ties everything else together.'}},
+  {k:'Conversational Design', g:'', row:3, space:true, d:{es:'Lo que une todo lo demás.',en:'What ties everything else together.'}},
 ];
 
 /* ===================== ROBOTS SVG ===================== */
@@ -1162,7 +1162,7 @@ function setActive(i,force){
   document.getElementById('cnum').textContent=`${String(i+1).padStart(2,'0')} / ${String(BOTS.length).padStart(2,'0')}`;
   const b=BOTS[i], c=b.c;
   const vid = b.video ? `<button class="video-btn" id="openVideo"><span>▶</span> ${L('Ver la demo','Watch the demo')}</button>` : '';
-  caseEl.innerHTML=`<div class="anim"><span class="tag"><span class="star"></span>${T(c.sector)} · demo</span><h3>${T(c.title)}</h3><blockquote>${T(c.line)}</blockquote>
+  caseEl.innerHTML=`<div class="anim"><span class="tag">${T(c.sector)} · demo</span><h3>${T(c.title)}</h3><blockquote>${T(c.line)}</blockquote>
     <div class="kpis">${(c.stats||[]).slice(0,3).map(s=>`<div><b>${T(s[0])}</b><small>${T(s[1])}</small></div>`).join('')}</div>
     <ul class="dec">${(c.decisions||[]).map(d=>`<li>${T(d[0])}</li>`).join('')}</ul>
     <div class="case-actions"><button class="full-btn" id="openCase">${L('Ver el caso completo','Read the full case')} <span>→</span></button>${vid}</div></div>`;
@@ -1349,7 +1349,7 @@ function loop(){
     if(P.x<0){P.x=0;P.vx=-P.vx*.6} if(P.x>maxX){P.x=maxX;P.vx=-P.vx*.6}
     if(P.y<0){P.y=0;P.vy=-P.vy*.5}
     if(P.y>=floorY()){P.y=floorY();P.vy=-P.vy*.45;P.vx*=.8;
-      if(Math.abs(P.vy)<3){P.vy=0;P.mode='idle';P.rot=0;mood('happy',1200);bubble((LANG==='en'?['Wheee! again 🤸','Phew, landed ✦','That was fun 😄']:['¡Wiii! otra vez 🤸','¡Uf! aterricé ✦','Eso fue divertido 😄'])[Math.random()*3|0],2500)}}
+      if(Math.abs(P.vy)<3){P.vy=0;P.mode='idle';P.rot=0;mood('happy',1200);bubble((LANG==='en'?['Wheee! again 🤸','Phew, landed','That was fun 😄']:['¡Wiii! otra vez 🤸','¡Uf! aterricé','Eso fue divertido 😄'])[Math.random()*3|0],2500)}}
     refresh(); }
   else if(P.mode==='idle'){ P.y=Math.min(P.y,floorY()); }
   try{ nk.level(callState==='speaking' ? Math.min(1,(conv?.getOutputVolume?.()||0)*2.2) : 0) }catch(e){}
@@ -1368,7 +1368,7 @@ petBody.addEventListener('pointerup',()=>{ if(!pdrag) return; const h=pdrag.hist
   P.vx=(b[0]-a[0])/dt*16; P.vy=(b[1]-a[1])/dt*16; pdrag=null; P.mode='fly';
   if(Math.hypot(P.vx,P.vy)<2 && P.y>=floorY()-2){P.mode='idle';P.rot=0;mood('happy',900)} });
 addEventListener('resize',()=>{ if(P.mode!=='hidden'){P.x=Math.min(P.x,innerWidth-pw()); P.y=Math.min(P.y,floorY())} });
-document.getElementById('petX').onclick=()=>{ if(conv) endNikkita(); else { bubble(L('¡Chau! ✦','Bye! ✦'),1500); mood('wave',1500); setTimeout(hidePet,900) } };
+document.getElementById('petX').onclick=()=>{ if(conv) endNikkita(); else { bubble(L('¡Chau!','Bye!'),1500); mood('wave',1500); setTimeout(hidePet,900) } };
 
 // herramientas que el agente puede usar (las mismas de tu sitio actual)
 const SECTIONS={inicio:'inicio',sobre_mi:'contacto',competencias:'metodo',herramientas:'herramientas',clarito:'casos',metodo:'metodo',emociones:'casos',casos:'casos',research:'experiencia',experiencia:'experiencia',certificados:'certificados',contacto:'contacto'};
@@ -1402,13 +1402,13 @@ async function startNikkita(){
   }catch(e){
     conv=null; vbar.hidden=true; setCall('off');
     mood('empathy',3000);
-    bubble(L('Mi voz está descansando ahora 😴 pero te ayudo por el chat ✦','My voice is resting right now 😴 but I can help you in the chat ✦'),7000);
-    say(LANG==='en'?['Oops, my voice isn’t available right now 😴','But I’m still here: pick an option below and I’ll take you there ✦']:['Uy, mi voz no está disponible en este momento 😴','Pero sigo aquí: elige una opción de abajo y te llevo ✦']);
+    bubble(L('Mi voz está descansando ahora 😴 pero te ayudo por el chat','My voice is resting right now 😴 but I can help you in the chat'),7000);
+    say(LANG==='en'?['Oops, my voice isn’t available right now 😴','But I’m still here: pick an option below and I’ll take you there']:['Uy, mi voz no está disponible en este momento 😴','Pero sigo aquí: elige una opción de abajo y te llevo']);
   }
 }
 async function endNikkita(silent){ const c=conv; conv=null; try{ if(c&&!silent) await c.endSession() }catch(e){}
-  vbar.hidden=true; setCall('off'); bubble(L('¡Chau! Gracias por pasar ✦','Bye! Thanks for stopping by ✦'),2200); mood('wave',2000); setTimeout(hidePet,1600);
-  add(L('Llamada terminada. Si quieres, seguimos por aquí ✦','Call ended. We can keep chatting here ✦')); }
+  vbar.hidden=true; setCall('off'); bubble(L('¡Chau! Gracias por pasar','Bye! Thanks for stopping by'),2200); mood('wave',2000); setTimeout(hidePet,1600);
+  add(L('Llamada terminada. Si quieres, seguimos por aquí','Call ended. We can keep chatting here')); }
 document.getElementById('vbEnd').onclick=()=>endNikkita();
 document.querySelectorAll('[data-nikkita]').forEach(b=>b.addEventListener('click',startNikkita));
 
@@ -1566,7 +1566,7 @@ renderTools();
 /* ===================== CONTACTO ===================== */
 const toast=document.getElementById('toast');
 function showToast(t){toast.textContent=t;toast.classList.add('show');setTimeout(()=>toast.classList.remove('show'),1800)}
-document.getElementById('mail').addEventListener('click',()=>{navigator.clipboard?.writeText(EMAIL);showToast(L('correo copiado ✦','email copied ✦'))});
+document.getElementById('mail').addEventListener('click',()=>{navigator.clipboard?.writeText(EMAIL);showToast(L('correo copiado','email copied'))});
 document.getElementById('cvLink').href=CV_URL; document.getElementById('cvLink').setAttribute('download','Nicole_Sebastiani_CV.pdf');
 
 /* ===================== CHAT ===================== */
@@ -1577,8 +1577,8 @@ function typing(ms){return new Promise(r=>{const t=document.createElement('div')
 async function say(list){for(const m of list){await typing(Math.min(1300,350+m.length*9));add(m)}}
 const go=id=>{document.getElementById(id).scrollIntoView({behavior:'smooth'}); };
 const REPLIES={
-  quien:{q:{es:'¿Quién es Nicole?',en:'Who is Nicole?'},a:{es:['Diseñadora conversacional en NTT DATA ✦','Les da tono, emociones y límites a agentes de voz, y los construye en ElevenLabs + n8n.'],en:['A conversational designer at NTT DATA ✦','She gives voice agents a tone, emotions and limits, and builds them in ElevenLabs + n8n.']},to:'inicio'},
-  robots:{q:{es:'Muéstrame sus agentes',en:'Show me her agents'},a:{es:['Tengo 5 primos robots, uno por rubro 🤖','Elige uno y abre su caso completo ✦'],en:['I have 5 robot cousins, one per industry 🤖','Pick one and open its full case ✦']},to:'casos'},
+  quien:{q:{es:'¿Quién es Nicole?',en:'Who is Nicole?'},a:{es:['Diseñadora conversacional en NTT DATA','Les da tono, emociones y límites a agentes de voz, y los construye en ElevenLabs + n8n.'],en:['A conversational designer at NTT DATA','She gives voice agents a tone, emotions and limits, and builds them in ElevenLabs + n8n.']},to:'inicio'},
+  robots:{q:{es:'Muéstrame sus agentes',en:'Show me her agents'},a:{es:['Tengo 5 primos robots, uno por rubro 🤖','Elige uno y abre su caso completo'],en:['I have 5 robot cousins, one per industry 🤖','Pick one and open its full case']},to:'casos'},
   voz:{q:{es:'🎙 Quiero hablarte por voz',en:'🎙 I want to talk by voice'},a:{es:['¡Sí! Activa tu micrófono y salgo a la pantalla 🏃‍♀️'],en:['Yes! Turn on your mic and I’ll pop onto the screen 🏃‍♀️']},call:true},
   metodo:{q:{es:'¿Cómo trabaja?',en:'How does she work?'},a:{es:['Seis pasos, y los límites van primero.','Lo puse en modo terminal porque somos un poco nerds.'],en:['Six steps, and limits come first.','I put it in terminal mode because we’re a bit nerdy.']},to:'metodo'},
   tools:{q:{es:'¿Qué herramientas usa?',en:'Which tools does she use?'},a:{es:['ElevenLabs, n8n, Figma, Postman… 🛠️','Están en un teclado: presiona las teclas.'],en:['ElevenLabs, n8n, Figma, Postman… 🛠️','They’re on a keyboard: press the keys.']},to:'herramientas'},
@@ -1596,16 +1596,16 @@ async function pick(k){
   if(r.file){await typing(600);add(`<a class="file-card" href="${CV_URL}" download="Nicole_Sebastiani_CV.pdf"><span class="file-ico">PDF</span><span><b style="font-size:13px">Nicole_Sebastiani_CV.pdf</b><small>${L('1 página','1 page')} · PDF</small></span></a>`,'bot','file')}
   if(r.to)go(r.to);
   if(r.call){busy=false;chips.style.opacity=1;renderChips();startNikkita();return}
-  if(used.size===Object.keys(REPLIES).length){await say([L('Ya sabes todo de ella. ¿Le escribes? ✦','Now you know all about her. Want to write to her? ✦')]);used.clear();}
+  if(used.size===Object.keys(REPLIES).length){await say([L('Ya sabes todo de ella. ¿Le escribes?','Now you know all about her. Want to write to her?')]);used.clear();}
   busy=false;chips.style.opacity=1;renderChips();
 }
 document.getElementById('compose').addEventListener('submit',e=>{e.preventDefault();const v=document.getElementById('say').value.trim();if(!v)return;add(v,'me');document.getElementById('say').value='';
   say([L('¡Se lo paso a Nicole! Abriendo tu correo…','I’ll pass it to Nicole! Opening your email…')]).then(()=>location.href=`mailto:${EMAIL}?subject=${encodeURIComponent(L('Hola Nicole (desde tu portafolio)','Hi Nicole (from your portfolio)'))}&body=${encodeURIComponent(v)}`)});
-(async()=>{renderChips();chips.style.opacity=0;await say(LANG==='en'?['hi, I’m Nikkita ✦','Nicole Sebastiani’s agent. She designs how AI talks… and she designed me to show you her work.','pick an option below… or tap the mic 🎙 next to the bar and we’ll talk by voice']:['hola, soy Nikkita ✦','el agente de Nicole Sebastiani. Ella diseña cómo conversa la IA… y a mí me diseñó para mostrarte su trabajo.','elige una opción de abajo… o toca el micrófono 🎙 junto a la barra y conversamos por voz']);chips.style.transition='.4s';chips.style.opacity=1;})();
+(async()=>{renderChips();chips.style.opacity=0;await say(LANG==='en'?['hi, I’m Nikkita','Nicole Sebastiani’s agent. She designs how AI talks… and she designed me to show you her work.','pick an option below… or tap the mic 🎙 next to the bar and we’ll talk by voice']:['hola, soy Nikkita','el agente de Nicole Sebastiani. Ella diseña cómo conversa la IA… y a mí me diseñó para mostrarte su trabajo.','elige una opción de abajo… o toca el micrófono 🎙 junto a la barra y conversamos por voz']);chips.style.transition='.4s';chips.style.opacity=1;})();
 
 
 /* ===================== CAMBIO DE IDIOMA (ES / EN) ===================== */
-const EN_STATIC={"h1": "I design how<br>AI <span class=\"strike\">answers</span><br><span class=\"hl\">talks.</span>", "lead": "I give AI agents a voice, a tone and limits: what users feel, what the agent says and <b>when it hands the call to a person</b>. I used to be on the other end of the phone, in support; that’s why I listen first.", "st1": "voice-agent demos", "st2": "sectors", "st3": "test calls before sign-off", "ring": "OPEN TO NEW CHALLENGES ✦ CONVERSATIONAL DESIGN ✦ VOICE UX ✦", "me1": "You", "me2": "found me!", "me3": "→ WRITE ME", "peel": "peel me →", "emo1": "emotion simulator · real audio", "emo2": "How does the customer arrive?", "emo3": "Real lines from my telco, energy and healthcare agents.", "b1": "02 · The agent family", "b2": "Five robots, <em>five industries.</em>", "b3": "· keep scrolling →", "m1": "03 · How I work", "m2": "My method, <em>in terminal mode.</em>", "m3": "Six steps I repeat for every agent, and in the other tab, what I bring to a team.", "tab2": "what-i-bring.md", "agentes": "agents", "x1": "04 · Journey", "x2": "From solving tickets <em>to designing who solves them.</em>", "x3": "2026 → now", "x4": "I design and build voice-agent demos for telecom, banking, healthcare, energy and collections, in ElevenLabs and n8n. I turn each client’s data into design rules and do UX research for e-commerce.", "x5": "Feb 2025 → Oct 2025", "x6": "Identified and prioritised pain points through incident analysis and feedback. API testing with Postman, analysis with SQL/NoSQL, and flows documented in Miro.", "x7": "Jun 2022 → Feb 2025", "x8": "Service Desk Specialist", "x9": "Direct support with empathy and active listening. That’s where I learned a conversation works when people feel heard, not when the system answers fast.", "tl-eb": "05 · Toolbox", "tl-h2": "My keyboard, <em>my tools.</em>", "tl-sub": "Top row: the ones I use daily. Press a key (or your real keyboard).", "c1": "06 · Credentials", "c2": "What I studied <em>(and keep studying).</em>", "c3": "Certifications and education. Each card links to its credential.", "c4": "AUG 2026", "c5": "<h5>Computer Systems Engineering</h5>", "k1": "07 · About & contact", "k2": "Let’s talk, <span class=\"it\">for real.</span>", "k3": "The tablet tells you a bit more about me. On the desk: the folder is my CV, the envelope copies my email and the stamp takes you to LinkedIn.", "k4": "Systems Eng. ✦", "k5": "Download CV", "k6": "MAIL · PE", "k7": "Lima, Peru · remote ✦", "k8": "Click to copy", "k9": "let’s talk about agents that listen! ✦", "k10": "Write me <span>→</span>", "f1": "Made in Lima, while rewatching Modern Family", "fab": "Chat with Nikkita", "mt": "<span class=\"mic-tip\">Talk to her</span>", "vb": "<button id=\"vbEnd\">Hang up</button>", "px": "bye ✕"};
+const EN_STATIC={"h1": "I design how<br>AI <span class=\"strike\">answers</span><br><span class=\"hl\">talks.</span>", "lead": "I give AI agents a voice, a tone and limits: what users feel, what the agent says and <b>when it hands the call to a person</b>. I used to be on the other end of the phone, in support; that’s why I listen first.", "st1": "voice-agent demos", "st2": "sectors", "st3": "test calls before sign-off", "ring": "OPEN TO NEW CHALLENGES ✦ CONVERSATIONAL DESIGN ✦ VOICE UX ✦", "me1": "You", "me2": "found me!", "me3": "→ WRITE ME", "peel": "peel me →", "emo1": "emotion simulator · real audio", "emo2": "How does the customer arrive?", "emo3": "Real lines from my telco, energy and healthcare agents.", "b1": "02 · The agent family", "b2": "Five robots, <em>five industries.</em>", "b3": "· keep scrolling →", "m1": "03 · How I work", "m2": "My method, <em>in terminal mode.</em>", "m3": "Six steps I repeat for every agent, and in the other tab, what I bring to a team.", "tab2": "what-i-bring.md", "agentes": "agents", "x1": "04 · Journey", "x2": "From solving tickets <em>to designing who solves them.</em>", "x3": "2026 → now", "x4": "I design and build voice-agent demos for telecom, banking, healthcare, energy and collections, in ElevenLabs and n8n. I turn each client’s data into design rules and do UX research for e-commerce.", "x5": "Feb 2025 → Oct 2025", "x6": "Identified and prioritised pain points through incident analysis and feedback. API testing with Postman, analysis with SQL/NoSQL, and flows documented in Miro.", "x7": "Jun 2022 → Feb 2025", "x8": "Service Desk Specialist", "x9": "Direct support with empathy and active listening. That’s where I learned a conversation works when people feel heard, not when the system answers fast.", "tl-eb": "05 · Toolbox", "tl-h2": "My keyboard, <em>my tools.</em>", "tl-sub": "Top row: the ones I use daily. Press a key (or your real keyboard).", "c1": "06 · Credentials", "c2": "What I studied <em>(and keep studying).</em>", "c3": "Certifications and education. Each card links to its credential.", "c4": "AUG 2026", "c5": "<h5>Computer Systems Engineering</h5>", "k1": "07 · About & contact", "k2": "Let’s talk, <span class=\"it\">for real.</span>", "k3": "The tablet tells you a bit more about me. On the desk: the folder is my CV, the envelope copies my email and the stamp takes you to LinkedIn.", "k4": "Systems Eng.", "k5": "Download CV", "k6": "MAIL · PE", "k7": "Lima, Peru · remote", "k8": "Click to copy", "k9": "let’s talk about agents that listen!", "k10": "Write me <span>→</span>", "f1": "Made in Lima, while rewatching Modern Family", "fab": "Chat with Nikkita", "mt": "<span class=\"mic-tip\">Talk to her</span>", "vb": "<button id=\"vbEnd\">Hang up</button>", "px": "bye ✕"};
 function setLang(l){
   LANG=l; try{localStorage.setItem('ns-lang',l)}catch(e){}
   document.documentElement.lang=l;
