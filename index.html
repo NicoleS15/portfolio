@@ -757,7 +757,7 @@ dialog#cdlg::backdrop{background:rgba(23,59,55,.55);backdrop-filter:blur(6px)}
 <div class="lang" role="group" aria-label="Idioma / Language"><button data-lang="es" aria-pressed="true">ES</button><button data-lang="en" aria-pressed="false">EN</button></div>
 <button class="fab" id="fab"><span class="avatar nk-face" aria-hidden="true"></span><span data-i18n="fab">Chatea con Nikkita</span></button>
 <dialog id="cdlg" aria-label="Caso completo"><div class="cd-bar"><span class="cd-count"></span><span class="sp"></span><button class="cd-prev" aria-label="Caso anterior">←</button><button class="cd-nextbtn" aria-label="Caso siguiente">→</button><button class="cd-close" aria-label="Cerrar">✕</button></div>
-<div class="cd-scroll" tabindex="-1" autofocus><div class="cd-visual"></div><div class="cd-body"></div></div>
+<div class="cd-scroll" tabindex="-1"><div class="cd-visual"></div><div class="cd-body"></div></div>
 <div class="cd-foot"><button class="cd-next"><b>Siguiente caso</b><span></span>→</button></div></dialog>
 <dialog id="vdlg"><header><span class="star" style="color:var(--wisteria)"></span><span id="vtitle"></span><button id="vclose" aria-label="Cerrar">×</button></header><video id="vel" controls playsinline preload="none"></video></dialog>
 <div class="nik-pet" id="pet" hidden><div class="pet-say" id="petSay"></div><div class="pet-body" id="petBody"></div><button class="pet-x" id="petX"><span data-i18n="px">adiós ✕</span></button></div>
@@ -986,6 +986,8 @@ window.EMO_PLAY = [
 </script>
 <script>
 /* ===================== IDIOMA ===================== */
+if('scrollRestoration' in history) history.scrollRestoration='manual';
+addEventListener('load',()=>{ if(!location.hash) scrollTo(0,0) });
 let LANG='es'; try{ const sv=localStorage.getItem('ns-lang'); LANG = sv || 'es'; }catch(e){}
 const FIX={'En vivo':{es:'En vivo',en:'Live'},'Piloto':{es:'Piloto',en:'Pilot'}};
 const T=o=> o==null?'' : typeof o==='string' ? (FIX[o]?FIX[o][LANG]:o) : (o[LANG]??o.es);
@@ -1491,7 +1493,7 @@ function erTabsRender(){ erTabs.innerHTML=ER.map((e,k)=>`<button role="tab" data
 erTabs.querySelectorAll('button').forEach(b=>b.onclick=()=>erShow(+b.dataset.k)); }
 erTabsRender();
 function erShow(k){ erI=(k+ER.length)%ER.length; const pg=document.getElementById('erPage'); pg.innerHTML=T(ER[erI][1]); pg.style.animation='none'; void pg.offsetWidth; pg.style.animation='';
-  erTabs.querySelectorAll('button').forEach((b,j)=>{b.setAttribute('aria-selected',j===erI); if(j===erI) b.scrollIntoView({block:'nearest',inline:'nearest'})});
+  erTabs.querySelectorAll('button').forEach((b,j)=>{b.setAttribute('aria-selected',j===erI); if(j===erI) erTabs.scrollLeft += b.getBoundingClientRect().left - erTabs.getBoundingClientRect().left - 8});
   [...erDots.children].forEach((d,j)=>d.classList.toggle('on',j===erI)); }
 document.getElementById('erPrev').onclick=()=>erShow(erI-1); document.getElementById('erNext').onclick=()=>erShow(erI+1);
 document.getElementById('erClock').textContent=new Date().toLocaleTimeString('es-PE',{hour:'2-digit',minute:'2-digit',hour12:false,timeZone:'America/Lima'});
@@ -1504,7 +1506,7 @@ new ResizeObserver(fitDesk).observe(deskWrap); fitDesk();
 
 /* ===================== CASO COMPLETO (ventana) ===================== */
 const cdlg=document.getElementById('cdlg'); let caseI=0;
-function openCase(i){ stopVoice(); emoStop(); caseI=(i+BOTS.length)%BOTS.length; renderCase(); if(!cdlg.open) cdlg.showModal(); cdlg.querySelector('.cd-scroll').scrollTop=0; }
+function openCase(i){ stopVoice(); emoStop(); caseI=(i+BOTS.length)%BOTS.length; renderCase(); if(!cdlg.open) cdlg.showModal(); const sc=cdlg.querySelector('.cd-scroll'); sc.scrollTop=0; sc.focus({preventScroll:true}); }
 function renderCase(){
   const b=BOTS[caseI], c=b.c, n=x=>String(x).padStart(2,'0');
   const sec=(t,h)=> h ? `<section class="cd-sec"><h4>${t}</h4>${h}</section>` : '';
