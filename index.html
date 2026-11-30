@@ -116,41 +116,30 @@ h2 em{font-style:normal;color:var(--wisteria)}
 @media (max-width:980px){.bots .sec-head{margin:0 0 6px}.sec-head{gap:12px}.sec-num{margin-top:6px}}
 .sub{max-width:600px;color:var(--ink-soft);font-size:18px;line-height:1.5}
 
-/* juego: calma al cliente (ventana) */
-dialog#gdlg{margin:auto;border:0;padding:0;width:min(760px,94vw);border-radius:28px;background:var(--floral);color:var(--ink);overflow:hidden;box-shadow:0 40px 100px -30px rgba(23,59,55,.7)}
+/* juego: conecta la llamada (tipo flow) */
+dialog#gdlg{margin:auto;border:0;padding:0;width:min(560px,94vw);border-radius:28px;background:var(--floral);color:var(--ink);overflow:hidden;box-shadow:0 40px 100px -30px rgba(23,59,55,.7)}
 dialog#gdlg[open]{animation:cdIn .45s cubic-bezier(.2,1,.3,1)}
 dialog#gdlg::backdrop{background:rgba(23,59,55,.6);backdrop-filter:blur(6px)}
 .g-top{display:flex;align-items:center;gap:12px;padding:14px 18px;background:var(--ink);color:var(--floral)}
 .g-top b{font:400 22px var(--serif);font-style:italic;color:var(--aqua)}
 .g-top span{font:600 11px var(--mono);letter-spacing:.1em;opacity:.7}
 .g-top button{margin-left:auto;width:34px;height:34px;border-radius:50%;background:rgba(255,248,241,.12);color:var(--floral);font-size:16px}
-.g-timer{height:6px;background:var(--lavender)}.g-timer i{display:block;height:100%;width:100%;background:var(--wisteria);transform-origin:left}
-.g-stage{display:grid;grid-template-columns:170px 1fr;gap:18px;align-items:center;padding:22px 22px 8px}
-.g-face{position:relative;width:170px;height:170px}.g-face svg{width:100%;height:100%;display:block;transition:transform .2s}
-.g-face.shake svg{animation:gmshake .4s}.g-face.pop svg{animation:gmpop .45s cubic-bezier(.2,1.6,.4,1)}
-@keyframes gmshake{20%,60%{transform:translateX(-8px) rotate(-4deg)}40%,80%{transform:translateX(8px) rotate(4deg)}}
-@keyframes gmpop{50%{transform:scale(1.15)}}
-.g-float{position:absolute;left:50%;top:6px;transform:translateX(-50%);font:800 22px var(--display);pointer-events:none;animation:gfloat 1s ease-out forwards;white-space:nowrap}
-@keyframes gfloat{to{transform:translate(-50%,-50px);opacity:0}}
-.g-say{position:relative;background:var(--lavender);border-radius:22px;border-bottom-left-radius:6px;padding:16px 18px;font:600 clamp(18px,2.4vw,22px)/1.3 var(--display);min-height:70px}
-.g-say.react{background:#fff;border:2px solid var(--line)}
-.g-meter{display:flex;align-items:center;gap:10px;padding:0 22px 6px;font:600 11px var(--mono);letter-spacing:.08em;color:var(--ink-soft);text-transform:uppercase}
-.g-meter .bar{flex:1;height:12px;border-radius:99px;background:var(--lavender);overflow:hidden}
-.g-meter .bar i{display:block;height:100%;border-radius:99px;transition:width .6s cubic-bezier(.2,1.4,.4,1),background .6s}
-.g-meter b{font:800 16px var(--display);color:var(--ink);min-width:44px;text-align:right}
-.g-opts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:12px 22px 22px}
-.g-opt{position:relative;background:#fff;border:2px solid var(--ink);border-radius:18px;border-bottom-right-radius:6px;padding:14px;font:600 15px/1.3 var(--display);text-align:left;box-shadow:0 5px 0 var(--ink);transition:transform .12s,box-shadow .12s}
-.g-opt:hover{transform:translateY(-3px);box-shadow:0 8px 0 var(--ink)}
-.g-opt:active{transform:translateY(3px);box-shadow:0 2px 0 var(--ink)}
-.g-opt.ok{background:#E6F0C6}.g-opt.no{background:#F8DDE1}.g-opt.dim{opacity:.35}
-.g-end{padding:28px 24px 26px;text-align:center;display:grid;gap:12px;justify-items:center}
-.g-stars{font-size:40px;letter-spacing:6px}
-.g-end h4{font:800 30px var(--display);letter-spacing:-.02em}
-.g-end p{max-width:520px;color:var(--ink-soft);font-size:16px;line-height:1.5}
-.g-end .row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:4px}
-.g-end button,.g-end a{border-radius:99px;padding:12px 20px;font-weight:700;font-size:15px;text-decoration:none}
-.g-end .p{background:var(--ink);color:var(--floral)}.g-end .s{border:2px solid var(--ink);color:var(--ink)}
-@media (max-width:640px){.g-stage{grid-template-columns:96px 1fr;padding:16px 14px 6px}.g-face{width:96px;height:96px}.g-opts{grid-template-columns:1fr;padding:10px 14px 16px}.g-meter{padding:0 14px 4px}}
+.g-wrap{padding:16px 18px 18px;display:grid;gap:12px}
+.g-help{font-size:14.5px;line-height:1.45;color:var(--ink-soft)}
+.g-help b{color:var(--ink)}
+.g-board{position:relative;width:100%;aspect-ratio:1;background:var(--ink);border-radius:20px;padding:8px;touch-action:none;user-select:none}
+.g-board svg{width:100%;height:100%;display:block;cursor:pointer}
+.g-bar{display:flex;align-items:center;gap:10px;font:600 12px var(--mono);color:var(--ink-soft)}
+.g-bar .calls{display:flex;gap:6px}.g-bar .calls i{width:14px;height:14px;border-radius:50%;border:2px solid var(--ink);opacity:.25;transition:.3s}.g-bar .calls i.on{opacity:1}
+.g-bar button{margin-left:auto;border:1.5px solid var(--ink);border-radius:99px;padding:7px 14px;font:700 13px var(--display)}
+.g-bar button:hover{background:var(--ink);color:var(--floral)}
+.g-win{position:absolute;inset:0;display:grid;place-items:center;background:rgba(23,59,55,.88);border-radius:20px;color:var(--floral);text-align:center;padding:20px;animation:pop .4s both}
+.g-win h4{font:400 34px/1.05 var(--serif);font-style:italic;color:var(--aqua);margin-bottom:6px}
+.g-win p{font-size:15px;opacity:.9;max-width:320px;margin:0 auto 14px}
+.g-win .stars{font-size:30px;letter-spacing:4px;margin-bottom:8px}
+.g-win .row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.g-win button,.g-win a{border-radius:99px;padding:11px 18px;font-weight:700;font-size:14px;text-decoration:none}
+.g-win .p{background:var(--aqua);color:var(--ink)}.g-win .s{border:1.5px solid var(--floral);color:var(--floral)}
 /* sticker fresita: se despega de verdad (frente + reverso doblado) */
 .hero-foot{display:flex;align-items:flex-end;justify-content:space-between;gap:20px 32px;flex-wrap:wrap;margin-top:34px}
 .hero-foot .stats{margin-top:0}
@@ -681,12 +670,12 @@ dialog#cdlg::backdrop{background:rgba(23,59,55,.55);backdrop-filter:blur(6px)}
     <div><b>3+</b><span data-i18n="st3">años atendiendo usuarios</span></div>
   </div>
   <div class="peel-slot" id="peelSlot">
-    <button class="under" id="under" aria-label="¿Jugamos? Abre el minijuego Calma al cliente"><svg viewBox="0 0 150 150" aria-hidden="true">
+    <button class="under" id="under" aria-label="¿Jugamos? Abre el minijuego Conecta la llamada"><svg viewBox="0 0 150 150" aria-hidden="true">
       <defs><filter id="ink"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="2.2"/></filter>
       <path id="ring" d="M75 75 m-56 0 a56 56 0 1 1 112 0 a56 56 0 1 1 -112 0"/></defs>
       <g filter="url(#ink)" fill="currentColor" stroke="currentColor" opacity=".88">
         <circle cx="75" cy="75" r="70" fill="none" stroke-width="3"/><circle cx="75" cy="75" r="44" fill="none" stroke-width="1.5"/>
-        <text font-family="Geist Mono,monospace" font-size="10.5" font-weight="600" letter-spacing="1" stroke="none"><textPath href="#ring" textLength="340" lengthAdjust="spacing" data-i18n="ring">MINIJUEGO · CALMA AL CLIENTE · DURA UN MINUTO ·</textPath></text>
+        <text font-family="Geist Mono,monospace" font-size="10.5" font-weight="600" letter-spacing="1" stroke="none"><textPath href="#ring" textLength="340" lengthAdjust="spacing" data-i18n="ring">MINIJUEGO · CONECTA LA LLAMADA · 3 NIVELES ·</textPath></text>
         <text x="75" y="68" text-anchor="middle" font-family="Instrument Serif,serif" font-style="italic" font-size="17" stroke="none" data-i18n="me1">¿Jugamos</text>
         <text x="75" y="84" text-anchor="middle" font-family="Instrument Serif,serif" font-style="italic" font-size="17" stroke="none" data-i18n="me2">un rato?</text>
         <text x="75" y="101" text-anchor="middle" font-family="Geist Mono,monospace" font-size="8.5" font-weight="600" stroke="none" data-i18n="me3">▶ JUGAR</text>
@@ -809,7 +798,7 @@ dialog#cdlg::backdrop{background:rgba(23,59,55,.55);backdrop-filter:blur(6px)}
 <dialog id="cdlg" aria-label="Caso completo"><div class="cd-bar"><span class="cd-count"></span><span class="sp"></span><button class="cd-prev" aria-label="Caso anterior">←</button><button class="cd-nextbtn" aria-label="Caso siguiente">→</button><button class="cd-close" aria-label="Cerrar">✕</button></div>
 <div class="cd-scroll" tabindex="-1"><div class="cd-visual"></div><div class="cd-body"></div></div>
 <div class="cd-foot"><button class="cd-next"><b>Siguiente caso</b><span></span>→</button></div></dialog>
-<dialog id="gdlg" aria-label="Minijuego Calma al cliente"><div class="g-top"><b data-i18n="g2">Calma al cliente</b><span id="gRound"></span><button id="gClose" aria-label="Cerrar">✕</button></div><div class="g-timer"><i id="gTime"></i></div><div id="gBody"></div></dialog>
+<dialog id="gdlg" aria-label="Minijuego Conecta la llamada"><div class="g-top"><b data-i18n="g2">Conecta la llamada</b><span id="gRound"></span><button id="gClose" aria-label="Cerrar">✕</button></div><div id="gBody"></div></dialog>
 <dialog id="idlg"><header><span id="ititle"></span><button id="iclose" aria-label="Cerrar">×</button></header><img id="iimg" alt=""></dialog>
 <dialog id="vdlg"><header><span id="vtitle"></span><button id="vclose" aria-label="Cerrar">×</button></header><video id="vel" controls playsinline preload="none"></video></dialog>
 <div class="nik-pet" id="pet" hidden><div class="pet-say" id="petSay"></div><div class="pet-body" id="petBody"></div><button class="pet-x" id="petX"><span data-i18n="px">adiós ✕</span></button></div>
@@ -1634,72 +1623,73 @@ const idlg=document.getElementById('idlg');
 document.querySelectorAll('button.cert[data-img]').forEach(b=>b.onclick=()=>{ document.getElementById('iimg').src=b.dataset.img; document.getElementById('iimg').alt=b.dataset.title; document.getElementById('ititle').textContent=b.dataset.title; idlg.showModal(); });
 document.getElementById('iclose').onclick=()=>idlg.close(); idlg.addEventListener('click',e=>{ if(e.target===idlg) idlg.close() });
 
-/* ===================== JUEGO: CALMA AL CLIENTE (se abre desde el sticker) ===================== */
+/* ===================== JUEGO: CONECTA LA LLAMADA (tipo Flow, se abre desde el sticker) ===================== */
 const gdlg=document.getElementById('gdlg');
 (()=>{
-const RONDAS=[
- {c:{es:'¡Dos horas sin luz y nadie me dice nada! 😤',en:'Two hours without power and nobody tells me anything! 😤'},o:[
-  {t:{es:'Uf, dos horas es muchísimo. Lo reviso contigo ya.',en:'Ugh, two hours is a lot. Let’s check it together now.'},d:25,r:{es:'…Ok. Al menos alguien me escucha.',en:'…Ok. At least someone’s listening.'}},
-  {t:{es:'Indíqueme su número de suministro.',en:'Please give me your account number.'},d:-15,r:{es:'¡¿En serio?! ¿Datos primero?',en:'Seriously?! Data first?'}},
-  {t:{es:'Puede ver el estado del servicio en nuestra app.',en:'You can check the status in our app.'},d:-20,r:{es:'¡No quiero una app, quiero luz!',en:'I don’t want an app, I want power!'}}]},
- {c:{es:'¿Y cuánto se va a demorar?',en:'And how long will it take?'},o:[
-  {t:{es:'La cuadrilla calcula dos horas. Si cambia, te aviso por SMS.',en:'The crew says two hours. If that changes, I’ll text you.'},d:25,r:{es:'Bueno… gracias por ser claro.',en:'Alright… thanks for being clear.'}},
-  {t:{es:'Treinta minutos, se lo aseguro.',en:'Thirty minutes, I promise.'},d:-15,r:{es:'Eso mismo me dijeron hace una hora…',en:'That’s what they told me an hour ago…'}},
-  {t:{es:'No tengo esa información.',en:'I don’t have that information.'},d:-20,r:{es:'¿Entonces para qué contestas?',en:'Then why did you pick up?'}}]},
- {c:{es:'Es que mi mamá usa un equipo de oxígeno en casa…',en:'It’s just that my mom uses an oxygen machine at home…'},o:[
-  {t:{es:'Eso es prioridad. Te paso ahora mismo con un especialista.',en:'That’s a priority. I’m putting you through to a specialist now.'},d:30,r:{es:'Gracias. De verdad, gracias.',en:'Thank you. Really, thank you.'}},
-  {t:{es:'Mantenga la calma, por favor.',en:'Please stay calm.'},d:-20,r:{es:'¡¿Calma?! ¡Es mi mamá!',en:'Calm?! It’s my mom!'}},
-  {t:{es:'Lo registro y lo revisan mañana.',en:'I’ll log it and they’ll check tomorrow.'},d:-25,r:{es:'¿¡MAÑANA!?',en:'TOMORROW?!'}}]},
- {c:{es:'Ok… gracias por la ayuda.',en:'Ok… thanks for the help.'},o:[
-  {t:{es:'¡Con gusto! Te mando el número de caso por SMS.',en:'Happy to help! I’ll text you the case number.'},d:20,r:{es:'Perfecto 😊',en:'Perfect 😊'}},
-  {t:{es:'¿Nos califica del 1 al 10?',en:'Could you rate us from 1 to 10?'},d:-5,r:{es:'Eh… ¿justo ahora?',en:'Uh… right now?'}},
-  {t:{es:'Fin de la llamada.',en:'Call ended.'},d:-10,r:{es:'…Ok.',en:'…Ok.'}}]},
+// cada nivel: tamaño y pares [cliente, agente] como [fila,col]
+const LEVELS=[
+ {n:5,p:[[[0,0],[2,4]],[[1,0],[4,4]],[[2,0],[4,3]]]},
+ {n:6,p:[[[0,0],[5,2]],[[0,1],[2,5]],[[1,1],[5,3]],[[2,1],[4,4]]]},
+ {n:6,p:[[[0,0],[2,2]],[[0,3],[5,5]],[[1,0],[5,4]],[[1,1],[4,4]],[[4,1],[4,3]]]},
 ];
-const SEC=12;
-const body=document.getElementById('gBody'), tbar=document.getElementById('gTime');
-let r=0, calm=10, timer, t0, locked=false;
-const col=k=>k<.34?'#E07C8E':k<.67?'#F2D27A':'#A9BF53';
-function faceSVG(v){ const k=v/100, brow=10-20*k, mouth=-14+28*k;
-  return `<svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="${col(k)}" stroke="#173B37" stroke-width="4"/>
-  <path d="M32 ${44-brow*.3} L52 ${44+brow*.3}" stroke="#173B37" stroke-width="5" stroke-linecap="round"/><path d="M88 ${44-brow*.3} L68 ${44+brow*.3}" stroke="#173B37" stroke-width="5" stroke-linecap="round"/>
-  <circle cx="44" cy="58" r="6.5" fill="#173B37"/><circle cx="76" cy="58" r="6.5" fill="#173B37"/><circle cx="46" cy="56" r="2" fill="#fff"/><circle cx="78" cy="56" r="2" fill="#fff"/>
-  <path d="M40 ${84-mouth*.25} Q60 ${84+mouth} 80 ${84-mouth*.25}" fill="none" stroke="#173B37" stroke-width="5" stroke-linecap="round"/>
-  ${k>.6?'<ellipse cx="30" cy="74" rx="8" ry="4.5" fill="#E07C8E" opacity=".75"/><ellipse cx="90" cy="74" rx="8" ry="4.5" fill="#E07C8E" opacity=".75"/>':''}
-  ${k<.25?'<path d="M96 22 q6 8 0 14 q-6 -6 0 -14z" fill="#80A1D4"/>':''}</svg>`; }
-function stage(text,react){
-  body.innerHTML=`<div class="g-stage"><div class="g-face" id="gFace">${faceSVG(calm)}</div><div class="g-say ${react?'react':''}" id="gSay">${text}</div></div>
-  <div class="g-meter"><span>${L('calma','calm')}</span><div class="bar"><i id="gBar" style="width:${calm}%;background:${col(calm/100)}"></i></div><b id="gPct">${calm}%</b></div><div class="g-opts" id="gOpts"></div>`; }
-function startTimer(){ cancelAnimationFrame(timer); t0=performance.now();
-  (function tick(){ const p=Math.max(0,1-(performance.now()-t0)/(SEC*1000)); tbar.style.transform=`scaleX(${p})`; tbar.style.background=p<.3?'#D33243':'#80A1D4';
-    if(p<=0){ timeout(); return } timer=requestAnimationFrame(tick) })(); }
-function round(){ locked=false; document.getElementById('gRound').textContent=`${L('RONDA','ROUND')} ${r+1}/${RONDAS.length}`;
-  stage(T(RONDAS[r].c));
-  const opts=document.getElementById('gOpts');
-  [...RONDAS[r].o].sort(()=>Math.random()-.5).forEach(o=>{ const b=document.createElement('button'); b.className='g-opt'; b.textContent=T(o.t); b.onclick=()=>pick(o,b); opts.appendChild(b) });
-  startTimer(); }
-function bump(d,face){ calm=Math.max(0,Math.min(100,calm+d)); const k=calm/100;
-  const bar=document.getElementById('gBar'); bar.style.width=calm+'%'; bar.style.background=col(k); document.getElementById('gPct').textContent=calm+'%';
-  face.innerHTML=faceSVG(calm); face.classList.remove('shake','pop'); void face.offsetWidth; face.classList.add(d>0?'pop':'shake');
-  const f=document.createElement('span'); f.className='g-float'; f.style.color=d>0?'#718804':'#D33243'; f.textContent=(d>0?'+':'')+d+(d>0?' 😌':' 😤'); face.appendChild(f); }
-function next(){ setTimeout(()=>{ r++; r<RONDAS.length?round():end() },1500) }
-function pick(o,btn){ if(locked) return; locked=true; cancelAnimationFrame(timer);
-  document.querySelectorAll('.g-opt').forEach(b=>b.classList.add(b===btn?(o.d>0?'ok':'no'):'dim'));
-  const say=document.getElementById('gSay'); say.classList.add('react'); say.textContent=T(o.r); bump(o.d,document.getElementById('gFace')); next(); }
-function timeout(){ if(locked) return; locked=true; document.querySelectorAll('.g-opt').forEach(b=>b.classList.add('dim'));
-  const say=document.getElementById('gSay'); say.classList.add('react'); say.textContent=L('¿Hola? ¿Sigues ahí? 😒','Hello? Are you still there? 😒'); bump(-10,document.getElementById('gFace')); next(); }
-function end(){ cancelAnimationFrame(timer); tbar.style.transform='scaleX(0)'; document.getElementById('gRound').textContent=L('FIN','END');
-  const st=calm>=80?3:calm>=50?2:1;
-  const t=[null,{h:L('Se te fue la llamada','You lost this one'),p:L('Tranqui, para eso existimos los diseñadores conversacionales.','No worries, that’s what conversational designers are for.')},
-    {h:L('¡Casi!','Almost!'),p:L('Se fue más tranquilo. Una frase más y lo tenías.','They left calmer. One more good line and you had it.')},
-    {h:L('¡Cliente feliz!','Happy customer!'),p:L('Escuchaste primero, dijiste solo lo cierto y pasaste a una persona cuando había riesgo. Así diseño mis agentes.','You listened first, only said what was true and handed over when there was risk. That’s how I design my agents.')}][st];
-  body.innerHTML=`<div class="g-end"><div class="g-face" style="width:120px;height:120px">${faceSVG(calm)}</div><div class="g-stars">${'★'.repeat(st)}<span style="opacity:.2">${'★'.repeat(3-st)}</span></div><h4>${t.h}</h4><p>${t.p}</p>
-   <div class="row"><button class="p" id="gAgain">${L('Jugar otra vez','Play again')}</button><a class="s" href="#contacto" id="gContact">${L('Quiero un agente así','I want an agent like this')}</a></div></div>`;
-  document.getElementById('gAgain').onclick=start; document.getElementById('gContact').onclick=()=>gdlg.close(); }
-function start(){ r=0; calm=10; round(); }
-window.gameRender=()=>{ if(r<RONDAS.length){ cancelAnimationFrame(timer); round() } else end() };
-document.getElementById('under').addEventListener('click',()=>{ gdlg.showModal(); start(); });
+const COLS=['#D33243','#3B9890','#A9BF53','#E07C8E','#80A1D4'];
+const body=document.getElementById('gBody');
+let lv=0, N, P, paths, owner, drawing=null, svg, done;
+const key=(r,c)=>r*N+c;
+function endpointColor(r,c){ for(let i=0;i<P.length;i++) for(let e=0;e<2;e++){ const [a,b]=P[i][e]; if(a===r&&b===c) return [i,e] } return null }
+function face(i,e,x,y,sz,happy){ const c=COLS[i], R=sz*.36;
+  if(e===0){ const m=happy?`M${x-R*.4} ${y+R*.2} Q${x} ${y+R*.6} ${x+R*.4} ${y+R*.2}`:`M${x-R*.4} ${y+R*.45} Q${x} ${y+R*.05} ${x+R*.4} ${y+R*.45}`;
+    return `<g><circle cx="${x}" cy="${y}" r="${R}" fill="${c}" stroke="#FFF8F1" stroke-width="3"/><circle cx="${x-R*.32}" cy="${y-R*.15}" r="${R*.11}" fill="#173B37"/><circle cx="${x+R*.32}" cy="${y-R*.15}" r="${R*.11}" fill="#173B37"/><path d="${m}" stroke="#173B37" stroke-width="${R*.12}" fill="none" stroke-linecap="round"/></g>`; }
+  const w=R*1.7,h=R*1.4;
+  return `<g><line x1="${x}" y1="${y-h/2}" x2="${x}" y2="${y-h/2-R*.35}" stroke="#FFF8F1" stroke-width="${R*.12}"/><circle cx="${x}" cy="${y-h/2-R*.4}" r="${R*.14}" fill="#F2D27A"/><rect x="${x-w/2}" y="${y-h/2}" width="${w}" height="${h}" rx="${R*.45}" fill="${c}" stroke="#FFF8F1" stroke-width="3"/><rect x="${x-w*.34}" y="${y-h*.26}" width="${w*.68}" height="${h*.48}" rx="${R*.22}" fill="#173B37"/><circle cx="${x-w*.15}" cy="${y-h*.02}" r="${R*.1}" fill="#A9BF53"/><circle cx="${x+w*.15}" cy="${y-h*.02}" r="${R*.1}" fill="#A9BF53"/></g>`; }
+function complete(i){ const pa=paths[i]; if(pa.length<2) return false; const [a,b]=[pa[0],pa[pa.length-1]]; const e0=P[i][0], e1=P[i][1];
+  const k0=key(...e0), k1=key(...e1); return (a===k0&&b===k1)||(a===k1&&b===k0); }
+function rebuildOwner(){ owner=new Array(N*N).fill(-1); paths.forEach((pa,i)=>pa.forEach(k=>owner[k]=i)); }
+function render(){ const S=100/N; let g='';
+  for(let r=0;r<N;r++) for(let c=0;c<N;c++){ const o=owner[key(r,c)]; g+=`<rect x="${c*S+1}" y="${r*S+1}" width="${S-2}" height="${S-2}" rx="${S*.18}" fill="${o>=0?COLS[o]+'2E':'#FFF8F10F'}"/>`; }
+  paths.forEach((pa,i)=>{ if(pa.length<2) return; const pts=pa.map(k=>`${(k%N)*S+S/2},${Math.floor(k/N)*S+S/2}`).join(' ');
+    g+=`<polyline points="${pts}" fill="none" stroke="${COLS[i]}" stroke-width="${S*.34}" stroke-linecap="round" stroke-linejoin="round"/>`;
+    g+=`<polyline points="${pts}" fill="none" stroke="#FFF8F1" stroke-opacity=".35" stroke-width="${S*.06}" stroke-dasharray="${S*.12} ${S*.14}" stroke-linecap="round"/>`; });
+  P.forEach((pr,i)=>pr.forEach(([r,c],e)=>{ g+=face(i,e,c*S+S/2,r*S+S/2,S,complete(i)) }));
+  svg.innerHTML=g;
+  const n=P.filter((_,i)=>complete(i)).length;
+  document.getElementById('gCalls').innerHTML=P.map((_,i)=>`<i class="${complete(i)?'on':''}" style="background:${COLS[i]}"></i>`).join('');
+  document.getElementById('gCount').textContent=`${n}/${P.length} ${L('llamadas conectadas','calls connected')}`;
+  if(n===P.length && !done){ done=true; setTimeout(win,250); } }
+function cellAt(ev){ const r=svg.getBoundingClientRect(); const c=Math.floor((ev.clientX-r.left)/r.width*N), w=Math.floor((ev.clientY-r.top)/r.height*N); if(c<0||w<0||c>=N||w>=N) return null; return [w,c]; }
+function down(ev){ if(done) return; const cell=cellAt(ev); if(!cell) return; svg.setPointerCapture(ev.pointerId); const k=key(...cell), ep=endpointColor(...cell);
+  if(ep){ const i=ep[0]; paths[i]=[k]; drawing=i; }
+  else if(owner[k]>=0){ const i=owner[k]; paths[i]=paths[i].slice(0,paths[i].indexOf(k)+1); drawing=i; }
+  else return;
+  rebuildOwner(); render(); }
+function move(ev){ if(drawing===null) return; const cell=cellAt(ev); if(!cell) return; const i=drawing, pa=paths[i], k=key(...cell), last=pa[pa.length-1]; if(k===last) return;
+  const lr=Math.floor(last/N), lc=last%N; if(Math.abs(lr-cell[0])+Math.abs(lc-cell[1])!==1) return;
+  if(pa.length>1 && pa[pa.length-2]===k){ pa.pop(); rebuildOwner(); render(); return; }
+  if(complete(i)) return;
+  if(pa.includes(k)){ paths[i]=pa.slice(0,pa.indexOf(k)+1); rebuildOwner(); render(); return; }
+  const ep=endpointColor(...cell); if(ep && ep[0]!==i) return;
+  if(ep && ep[0]===i && k===pa[0]) return;
+  const o=owner[k]; if(o>=0 && o!==i){ paths[o]=paths[o].slice(0,paths[o].indexOf(k)); }
+  pa.push(k); rebuildOwner(); render(); }
+function up(){ drawing=null; }
+function win(){ const full=owner.every(o=>o>=0), last=lv===LEVELS.length-1;
+  const box=document.createElement('div'); box.className='g-win';
+  box.innerHTML=`<div><div class="stars">${full?'★★★':'★★<span style="opacity:.25">★</span>'}</div><h4>${last?L('¡Todas las llamadas atendidas!','Every call answered!'):L('¡Conectado!','Connected!')}</h4><p>${last?L('Se te da bien conectar personas con quien las ayuda. A mí también: es lo que hago con mis agentes.','You’re good at connecting people with who can help. So am I: that’s what I do with my agents.'):(full?L('Tablero lleno, nivel perfecto.','Full board, perfect level.'):L('Tip: si llenas todo el tablero ganas la tercera estrella.','Tip: fill the whole board to earn the third star.'))}</p>
+   <div class="row">${last?`<button class="p" id="gAgain">${L('Jugar de nuevo','Play again')}</button><a class="s" href="#contacto" id="gContact">${L('Hablemos','Let’s talk')}</a>`:`<button class="p" id="gNext">${L('Siguiente nivel →','Next level →')}</button><button class="s" id="gRetry">${L('Repetir','Retry')}</button>`}</div></div>`;
+  document.getElementById('gBoard').appendChild(box);
+  const q=id=>document.getElementById(id);
+  if(q('gNext')) q('gNext').onclick=()=>{ lv++; level() }; if(q('gRetry')) q('gRetry').onclick=level;
+  if(q('gAgain')) q('gAgain').onclick=()=>{ lv=0; level() }; if(q('gContact')) q('gContact').onclick=()=>gdlg.close(); }
+function level(){ const L0=LEVELS[lv]; N=L0.n; P=L0.p; paths=P.map(()=>[]); done=false; drawing=null; rebuildOwner();
+  document.getElementById('gRound').textContent=`${L('NIVEL','LEVEL')} ${lv+1}/${LEVELS.length}`;
+  body.innerHTML=`<div class="g-wrap"><p class="g-help">${L('Une a cada <b>cliente</b> 🙂 con su <b>agente</b> 🤖 del mismo color. Los cables no se pueden cruzar.','Connect each <b>customer</b> 🙂 to the <b>agent</b> 🤖 of the same color. Cables can’t cross.')}</p>
+   <div class="g-board" id="gBoard"><svg viewBox="0 0 100 100" id="gSvg"></svg></div>
+   <div class="g-bar"><span class="calls" id="gCalls"></span><span id="gCount"></span><button id="gReset">${L('Reiniciar','Reset')}</button></div></div>`;
+  svg=document.getElementById('gSvg'); svg.addEventListener('pointerdown',down); svg.addEventListener('pointermove',move); svg.addEventListener('pointerup',up); svg.addEventListener('pointercancel',up);
+  document.getElementById('gReset').onclick=level; render(); }
+window.gameRender=()=>{ const keep=paths; level(); if(keep){ paths=keep; rebuildOwner(); render(); } };
+document.getElementById('under').addEventListener('click',()=>{ gdlg.showModal(); lv=0; level(); });
 document.getElementById('gClose').onclick=()=>gdlg.close();
-gdlg.addEventListener('close',()=>cancelAnimationFrame(timer));
 gdlg.addEventListener('click',e=>{ if(e.target===gdlg) gdlg.close() });
 })();
 
@@ -1745,7 +1735,7 @@ document.getElementById('compose').addEventListener('submit',e=>{e.preventDefaul
 
 
 /* ===================== CAMBIO DE IDIOMA (ES / EN) ===================== */
-const EN_STATIC={"g2":"Calm the customer","s8t":"Your turn: <em>calm the customer.</em>","s8n":"The power went out and a very upset person is calling. Choose what the agent says and watch their mood change.","g1":"customer mood","s2t":"Five robots, <em>five industries.</em>","s2n":"Each one is a real voice demo. Pick one and open its case.","s3t":"My method, <em>in terminal mode.</em>","s3n":"Six steps I repeat for every agent. Switch tabs to see what I bring to a team.","s4t":"I used to answer the calls. <em>Now I design who answers them.</em>","s4n":"Those years in support are my superpower: I know what a customer needs to hear to feel at ease.","s5t":"My keyboard, <em>my tools.</em>","s5n":"The colorful ones I use daily. Press a key (or one on your keyboard) and I’ll tell you what for.","s6t":"What I studied <em>(and keep studying).</em>","s6n":"Certifications and education. Each card links to its credential.","s7t":"Got an agent in mind? <em>Let’s talk.</em>","s7n":"The tablet tells you more about me. The desk has my CV, email and LinkedIn, one click away.","h1": "I design how<br>AI <span class=\"strike\">answers</span><br><span class=\"hl\">talks.</span>", "lead": "I design voice agents that solve what customers need and know <b>when to hand the call to a person</b>. I spent years in support, so I know what a frustrated customer sounds like and what calms them down.", "st1": "voice-agent demos", "st2": "sectors", "st3": "years supporting users", "ring": "MINI GAME · CALM THE CUSTOMER · TAKES ONE MINUTE ·", "me1": "Wanna", "me2": "play?", "me3": "▶ PLAY", "peel": "peel me →", "emo1": "emotion simulator · real audio", "emo2": "How does the customer arrive?", "emo3": "Real lines from my telco, energy and healthcare agents.", "b1": "02 · The agent family", "b2": "Five robots, <em>five industries.</em>", "b3": "· keep scrolling →", "m1": "03 · How I work", "m2": "My method, <em>in terminal mode.</em>", "m3": "Six steps I repeat for every agent, and in the other tab, what I bring to a team.", "tab2": "what-i-bring.md", "agentes": "agents", "x1": "04 · Journey", "x2": "My path <em>started on the support line.</em>", "x3": "2026 → now", "x4": "I design and build voice-agent demos for telecom, banking, healthcare, energy and collections, in ElevenLabs and n8n. I turn each client’s data into design rules and do UX research for e-commerce.", "x5": "Feb 2025 → Oct 2025", "x6": "Identified and prioritised pain points through incident analysis and feedback. API testing with Postman, analysis with SQL/NoSQL, and flows documented in Miro.", "x7": "Jun 2022 → Feb 2025", "x8": "Service Desk Specialist", "x9": "Resolved incidents with empathy and active listening, automated repetitive tasks and gathered user feedback continuously.", "tl-eb": "05 · Toolbox", "tl-h2": "My keyboard, <em>my tools.</em>", "tl-sub": "Top row: the ones I use daily. Press a key (or your real keyboard).", "c1": "06 · Credentials", "c2": "What I studied <em>(and keep studying).</em>", "c3": "Certifications and education. Each card links to its credential.", "c4": "JUL 2026", "c9": "DEC 2022", "c10": "AUG 2026", "c6": "SEP 2026", "c7": "University of Helsinki", "c8": "Google Analytics Certification", "c5": "<h5>Computer Systems Engineering</h5>", "k1": "07 · About & contact", "k2": "Got an agent in mind? <span class=\"it\">Let’s talk.</span>", "k3": "The tablet tells you a bit more about me. On the desk: the folder is my CV, the envelope copies my email and the stamp takes you to LinkedIn.", "k4": "Systems Eng.", "k5": "Download CV", "k6": "MAIL · PE", "k7": "Lima, Peru · remote", "k8": "Click to copy", "k9": "let’s talk about agents that listen!", "k10": "Write me <span>→</span>", "f1": "Made in Lima, while rewatching Modern Family", "fab": "Chat with Nikkita", "mt": "<span class=\"mic-tip\">Talk to her</span>", "vb": "<button id=\"vbEnd\">Hang up</button>", "px": "bye ✕"};
+const EN_STATIC={"g2":"Connect the call","s8t":"Your turn: <em>calm the customer.</em>","s8n":"The power went out and a very upset person is calling. Choose what the agent says and watch their mood change.","g1":"customer mood","s2t":"Five robots, <em>five industries.</em>","s2n":"Each one is a real voice demo. Pick one and open its case.","s3t":"My method, <em>in terminal mode.</em>","s3n":"Six steps I repeat for every agent. Switch tabs to see what I bring to a team.","s4t":"I used to answer the calls. <em>Now I design who answers them.</em>","s4n":"Those years in support are my superpower: I know what a customer needs to hear to feel at ease.","s5t":"My keyboard, <em>my tools.</em>","s5n":"The colorful ones I use daily. Press a key (or one on your keyboard) and I’ll tell you what for.","s6t":"What I studied <em>(and keep studying).</em>","s6n":"Certifications and education. Each card links to its credential.","s7t":"Got an agent in mind? <em>Let’s talk.</em>","s7n":"The tablet tells you more about me. The desk has my CV, email and LinkedIn, one click away.","h1": "I design how<br>AI <span class=\"strike\">answers</span><br><span class=\"hl\">talks.</span>", "lead": "I design voice agents that solve what customers need and know <b>when to hand the call to a person</b>. I spent years in support, so I know what a frustrated customer sounds like and what calms them down.", "st1": "voice-agent demos", "st2": "sectors", "st3": "years supporting users", "ring": "MINI GAME · CONNECT THE CALL · 3 LEVELS ·", "me1": "Wanna", "me2": "play?", "me3": "▶ PLAY", "peel": "peel me →", "emo1": "emotion simulator · real audio", "emo2": "How does the customer arrive?", "emo3": "Real lines from my telco, energy and healthcare agents.", "b1": "02 · The agent family", "b2": "Five robots, <em>five industries.</em>", "b3": "· keep scrolling →", "m1": "03 · How I work", "m2": "My method, <em>in terminal mode.</em>", "m3": "Six steps I repeat for every agent, and in the other tab, what I bring to a team.", "tab2": "what-i-bring.md", "agentes": "agents", "x1": "04 · Journey", "x2": "My path <em>started on the support line.</em>", "x3": "2026 → now", "x4": "I design and build voice-agent demos for telecom, banking, healthcare, energy and collections, in ElevenLabs and n8n. I turn each client’s data into design rules and do UX research for e-commerce.", "x5": "Feb 2025 → Oct 2025", "x6": "Identified and prioritised pain points through incident analysis and feedback. API testing with Postman, analysis with SQL/NoSQL, and flows documented in Miro.", "x7": "Jun 2022 → Feb 2025", "x8": "Service Desk Specialist", "x9": "Resolved incidents with empathy and active listening, automated repetitive tasks and gathered user feedback continuously.", "tl-eb": "05 · Toolbox", "tl-h2": "My keyboard, <em>my tools.</em>", "tl-sub": "Top row: the ones I use daily. Press a key (or your real keyboard).", "c1": "06 · Credentials", "c2": "What I studied <em>(and keep studying).</em>", "c3": "Certifications and education. Each card links to its credential.", "c4": "JUL 2026", "c9": "DEC 2022", "c10": "AUG 2026", "c6": "SEP 2026", "c7": "University of Helsinki", "c8": "Google Analytics Certification", "c5": "<h5>Computer Systems Engineering</h5>", "k1": "07 · About & contact", "k2": "Got an agent in mind? <span class=\"it\">Let’s talk.</span>", "k3": "The tablet tells you a bit more about me. On the desk: the folder is my CV, the envelope copies my email and the stamp takes you to LinkedIn.", "k4": "Systems Eng.", "k5": "Download CV", "k6": "MAIL · PE", "k7": "Lima, Peru · remote", "k8": "Click to copy", "k9": "let’s talk about agents that listen!", "k10": "Write me <span>→</span>", "f1": "Made in Lima, while rewatching Modern Family", "fab": "Chat with Nikkita", "mt": "<span class=\"mic-tip\">Talk to her</span>", "vb": "<button id=\"vbEnd\">Hang up</button>", "px": "bye ✕"};
 function setLang(l){
   LANG=l; try{localStorage.setItem('ns-lang',l)}catch(e){}
   document.documentElement.lang=l;
