@@ -116,6 +116,40 @@ h2 em{font-style:normal;color:var(--wisteria)}
 @media (max-width:980px){.bots .sec-head{margin:0 0 6px}.sec-head{gap:12px}.sec-num{margin-top:6px}}
 .sub{max-width:600px;color:var(--ink-soft);font-size:18px;line-height:1.5}
 
+/* juego: calma al cliente */
+.game{background:var(--lavender)}
+.gm{display:grid;grid-template-columns:240px minmax(0,1fr);gap:22px;max-width:1040px;background:var(--floral);border-radius:28px;padding:22px;box-shadow:0 24px 50px -30px rgba(23,59,55,.5)}
+.gm-side{display:flex;flex-direction:column;align-items:center;gap:14px;background:var(--ink);color:var(--floral);border-radius:20px;padding:20px 16px}
+.gm-face{width:150px;height:150px}.gm-face svg{width:100%;height:100%;display:block}
+.gm-face.shake{animation:gmshake .4s}.gm-face.pop{animation:gmpop .45s cubic-bezier(.2,1.6,.4,1)}
+@keyframes gmshake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+@keyframes gmpop{50%{transform:scale(1.12)}}
+.gm-meter{width:100%;display:grid;gap:6px;font-size:11px;letter-spacing:.06em;color:var(--peri);text-transform:uppercase}
+.gm-bar{height:10px;border-radius:99px;background:rgba(255,248,241,.12);overflow:hidden}
+.gm-bar i{display:block;height:100%;border-radius:99px;transition:width .6s cubic-bezier(.2,1,.3,1),background .6s}
+.gm-meter b{font:700 16px var(--display);color:var(--floral);text-transform:none;letter-spacing:0}
+.gm-step{font-size:11px;color:var(--peri)}
+.gm-main{display:flex;flex-direction:column;gap:14px;min-width:0}
+.gm-chat{display:flex;flex-direction:column;gap:8px;min-height:230px}
+.gm-b{max-width:82%;padding:10px 14px;border-radius:16px;font-size:15px;line-height:1.4;animation:pop .35s cubic-bezier(.2,1.4,.4,1) both}
+.gm-b.c{align-self:flex-start;background:var(--lavender);border-bottom-left-radius:4px}
+.gm-b.a{align-self:flex-end;background:var(--ink);color:var(--floral);border-bottom-right-radius:4px}
+.gm-b small{display:block;font:600 10px var(--mono);letter-spacing:.08em;text-transform:uppercase;opacity:.6;margin-bottom:2px}
+.gm-fb{align-self:stretch;border-radius:12px;padding:10px 14px;font-size:14px;line-height:1.45;animation:pop .35s both}
+.gm-fb.good{background:#E6F0C6;color:#3d4d06}.gm-fb.bad{background:#F8DDE1;color:#8a1c2a}.gm-fb.meh{background:#F6E9C4;color:#6b5210}
+.gm-fb b{margin-right:6px}
+.gm-opts{display:grid;gap:8px}
+.gm-opt{text-align:left;padding:12px 16px;border-radius:14px;border:1.5px solid var(--line);background:#fff;font-size:15px;line-height:1.35;transition:.2s}
+.gm-opt:hover{border-color:var(--ink);transform:translateX(4px)}
+.gm-next{justify-self:start;background:var(--ink);color:var(--floral);border-radius:99px;padding:11px 18px;font-weight:700}
+.gm-next:hover{background:var(--wisteria)}
+.gm-end{display:grid;gap:10px;background:var(--ink);color:var(--floral);border-radius:18px;padding:18px 20px;animation:pop .4s both}
+.gm-end h4{font:400 28px var(--serif);font-style:italic;color:var(--aqua)}
+.gm-end p{font-size:15px;line-height:1.5;opacity:.9}
+.gm-end .row{display:flex;flex-wrap:wrap;gap:8px}
+.gm-end button,.gm-end a{border-radius:99px;padding:10px 16px;font-weight:700;font-size:14px;text-decoration:none}
+.gm-end .p{background:var(--aqua);color:var(--ink)}.gm-end .s{border:1.5px solid var(--floral);color:var(--floral)}
+@media (max-width:980px){.gm{grid-template-columns:1fr;padding:14px}.gm-side{flex-direction:row;flex-wrap:wrap;justify-content:center}.gm-face{width:96px;height:96px}.gm-meter{flex:1;min-width:160px}}
 /* sticker fresita: se despega de verdad (frente + reverso doblado) */
 .hero-foot{display:flex;align-items:flex-end;justify-content:space-between;gap:20px 32px;flex-wrap:wrap;margin-top:34px}
 .hero-foot .stats{margin-top:0}
@@ -694,9 +728,25 @@ dialog#cdlg::backdrop{background:rgba(23,59,55,.55);backdrop-filter:blur(6px)}
   </div>
 </section>
 
+<!-- =============== JUEGO: CALMA AL CLIENTE =============== -->
+<section class="game" id="juego">
+  <header class="sec-head"><span class="sec-num">04</span><div><h2 data-i18n="s8t">Tu turno: <em>calma al cliente.</em></h2><p class="sec-note" data-i18n="s8n">Se cortó la luz y llama alguien muy molesto. Elige qué responde el agente y mira cómo cambia su humor.</p></div></header>
+  <div class="gm">
+    <div class="gm-side">
+      <div class="gm-face" id="gmFace"></div>
+      <div class="gm-meter"><span class="mono" data-i18n="g1">humor del cliente</span><div class="gm-bar"><i id="gmBar"></i></div><b id="gmMood"></b></div>
+      <div class="gm-step mono" id="gmStep"></div>
+    </div>
+    <div class="gm-main">
+      <div class="gm-chat" id="gmChat" aria-live="polite"></div>
+      <div class="gm-opts" id="gmOpts"></div>
+    </div>
+  </div>
+</section>
+
 <!-- =============== EXPERIENCIA =============== -->
 <section id="experiencia" style="background:var(--floral)">
-  <header class="sec-head"><span class="sec-num">04</span><div><h2 data-i18n="s4t">Contestaba llamadas. <em>Ahora diseño quién las contesta.</em></h2><p class="sec-note" data-i18n="s4n">Esos años en soporte son mi superpoder: sé qué necesita oír un cliente para quedarse tranquilo.</p></div></header>
+  <header class="sec-head"><span class="sec-num">05</span><div><h2 data-i18n="s4t">Contestaba llamadas. <em>Ahora diseño quién las contesta.</em></h2><p class="sec-note" data-i18n="s4n">Esos años en soporte son mi superpoder: sé qué necesita oír un cliente para quedarse tranquilo.</p></div></header>
   <div class="xp">
     <div class="xp-row"><div class="when"><span data-i18n="x3">2026 → hoy</span></div><h4>Conversational AI Designer<small>NTT DATA · Experience & Research</small></h4><p><span data-i18n="x4">Diseño y construyo demos de agentes de voz para telecom, banca, salud, energía y cobranza, en ElevenLabs y n8n. Paso los datos de cada cliente a reglas de diseño y hago UX research para e-commerce.</span></p></div>
     <div class="xp-row"><div class="when"><span data-i18n="x5">feb 2025 → oct 2025</span></div><h4>Tech Support Senior<small>Métrica Andina</small></h4><p><span data-i18n="x6">Detecté y prioricé puntos de dolor a partir de incidencias y feedback. Probé APIs con Postman, analicé datos con SQL y NoSQL, y documenté flujos en Miro.</span></p></div>
@@ -706,27 +756,27 @@ dialog#cdlg::backdrop{background:rgba(23,59,55,.55);backdrop-filter:blur(6px)}
 
 <!-- =============== HERRAMIENTAS =============== -->
 <section class="tools" id="herramientas">
-  <header class="sec-head"><span class="sec-num">05</span><div><h2 data-i18n="s5t">Mi teclado, <em>mis herramientas.</em></h2><p class="sec-note" data-i18n="s5n">Las de colores las uso a diario. Presiona una tecla (o la de tu teclado) y te cuento para qué.</p></div></header>
+  <header class="sec-head"><span class="sec-num">06</span><div><h2 data-i18n="s5t">Mi teclado, <em>mis herramientas.</em></h2><p class="sec-note" data-i18n="s5n">Las de colores las uso a diario. Presiona una tecla (o la de tu teclado) y te cuento para qué.</p></div></header>
   <div class="board"><div class="oled"><span class="led"></span><output id="kbOut" aria-live="polite"></output></div><div id="kb"></div></div>
 </section>
 
 <!-- =============== CERTIFICADOS =============== -->
 <section class="certs" id="certificados">
-  <header class="sec-head"><span class="sec-num">06</span><div><h2 data-i18n="s6t">Lo que estudié <em>(y lo que sigo estudiando).</em></h2><p class="sec-note" data-i18n="s6n">Certificaciones y formación. Cada tarjeta lleva a su credencial.</p></div></header>
+  <header class="sec-head"><span class="sec-num">07</span><div><h2 data-i18n="s6t">Lo que estudié <em>(y lo que sigo estudiando).</em></h2><p class="sec-note" data-i18n="s6n">Certificaciones y formación. Cada tarjeta lleva a su credencial.</p></div></header>
   <div class="cert-grid">
+    <a class="cert" style="--c:var(--peri)" href="https://certificates.mooc.fi/validate/y4r35vqafzj" target="_blank" rel="noopener"><span class="arr">↗</span><div class="issuer"><i>H</i><span data-i18n="c7">Universidad de Helsinki</span></div><h5>Elements of AI</h5><time><span data-i18n="c9">DIC 2022</span></time></a>
+    <div class="cert" style="--c:var(--aqua)"><div class="issuer"><i>S</i>Scrum</div><h5>Scrum Fundamentals</h5><time>2023</time></div>
+    <a class="cert" style="--c:var(--wisteria)" href="https://www.coursera.org/account/accomplishments/verify/RKAZH9ZC6CJD" target="_blank" rel="noopener"><span class="arr">↗</span><div class="issuer"><i>G</i>Google · Coursera</div><h5>Google UX Design Specialization</h5><time>2024</time></a>
     <button class="cert" style="--c:var(--aqua)" data-img="cert-openai.jpg" data-title="OpenAI Consultative Solutions Practitioner"><span class="arr">↗</span><div class="issuer"><i>O</i>OpenAI</div><h5>Consultative Solutions Practitioner</h5><time><span data-i18n="c4">JUL 2026</span></time></button>
+    <a class="cert" style="--c:var(--peri)" href="https://skillshop.credential.net/aad4ac9d-2135-4153-9901-b98c9acfcd19#acc.kdhMwRTD" target="_blank" rel="noopener"><span class="arr">↗</span><div class="issuer"><i>G</i>Google · Skillshop</div><h5><span data-i18n="c8">Certificación de Google Analytics</span></h5><time><span data-i18n="c10">AGO 2026</span></time></a>
     <button class="cert" style="--c:var(--wisteria)" data-img="cert-bootcamp.jpg" data-title="Bootcamp Conversational AI & Prompt Design"><span class="arr">↗</span><div class="issuer"><i>N</i>NTT DATA</div><h5>Bootcamp Conversational AI &amp; Prompt Design</h5><time><span data-i18n="c6">SET 2026</span></time></button>
-    <a class="cert" style="--c:var(--peri)" href="https://certificates.mooc.fi/validate/y4r35vqafzj" target="_blank" rel="noopener"><span class="arr">↗</span><div class="issuer"><i>H</i><span data-i18n="c7">Universidad de Helsinki</span></div><h5>Elements of AI</h5><time>MOOC</time></a>
-    <a class="cert" style="--c:var(--aqua)" href="https://skillshop.credential.net/aad4ac9d-2135-4153-9901-b98c9acfcd19#acc.kdhMwRTD" target="_blank" rel="noopener"><span class="arr">↗</span><div class="issuer"><i>G</i>Google · Skillshop</div><h5><span data-i18n="c8">Certificación de Google Analytics</span></h5><time>Google</time></a>
-    <a class="cert" style="--c:var(--wisteria)" href="#" target="_blank" rel="noopener"><span class="arr">↗</span><div class="issuer"><i>G</i>Google · Coursera</div><h5>Google UX Design Specialization</h5><time>2024</time></a>
-    <a class="cert" style="--c:var(--peri)" href="#" target="_blank" rel="noopener"><span class="arr">↗</span><div class="issuer"><i>S</i>Scrum</div><h5>Scrum Fundamentals</h5><time>2023</time></a>
   </div>
 </section>
 
 <!-- =============== CONTACTO =============== -->
 <section class="contact" id="contacto">
   <div class="contact-head">
-    <header class="sec-head"><span class="sec-num">07</span><div><h2 data-i18n="s7t">¿Tienes un agente en mente? <em>Hablemos.</em></h2><p class="sec-note" data-i18n="s7n">En la tablet te cuento más de mí. En el escritorio: CV, correo y LinkedIn, todo a un clic.</p></div></header>
+    <header class="sec-head"><span class="sec-num">08</span><div><h2 data-i18n="s7t">¿Tienes un agente en mente? <em>Hablemos.</em></h2><p class="sec-note" data-i18n="s7n">En la tablet te cuento más de mí. En el escritorio: CV, correo y LinkedIn, todo a un clic.</p></div></header>
   </div>
   <div class="contact-body">
     <div class="ereader" aria-label="Sobre mí, en una tablet">
@@ -1378,7 +1428,7 @@ addEventListener('resize',()=>{ if(P.mode!=='hidden'){P.x=Math.min(P.x,innerWidt
 document.getElementById('petX').onclick=()=>{ if(conv) endNikkita(); else { bubble(L('¡Chau!','Bye!'),1500); mood('wave',1500); setTimeout(hidePet,900) } };
 
 // herramientas que el agente puede usar (las mismas de tu sitio actual)
-const SECTIONS={inicio:'inicio',sobre_mi:'contacto',competencias:'metodo',herramientas:'herramientas',clarito:'casos',metodo:'metodo',emociones:'casos',casos:'casos',research:'experiencia',experiencia:'experiencia',certificados:'certificados',contacto:'contacto'};
+const SECTIONS={inicio:'inicio',sobre_mi:'contacto',competencias:'metodo',herramientas:'herramientas',juego:'juego',clarito:'casos',metodo:'metodo',emociones:'casos',casos:'casos',research:'experiencia',experiencia:'experiencia',certificados:'certificados',contacto:'contacto'};
 const EMOS={feliz:'happy',sorprendida:'wow',pensando:'think',empatica:'empathy',empática:'empathy',saludo:'wave',saludar:'wave',escuchando:'listen',señalar:'point'};
 const tools={
   ir_a_seccion:({seccion})=>{const s=SECTIONS[seccion]; if(!s) return 'Sección no encontrada'; mood('point',1500); if(seccion==='clarito') goBot(0); else go(s); return 'Mostrando la sección '+seccion},
@@ -1594,6 +1644,63 @@ const idlg=document.getElementById('idlg');
 document.querySelectorAll('button.cert[data-img]').forEach(b=>b.onclick=()=>{ document.getElementById('iimg').src=b.dataset.img; document.getElementById('iimg').alt=b.dataset.title; document.getElementById('ititle').textContent=b.dataset.title; idlg.showModal(); });
 document.getElementById('iclose').onclick=()=>idlg.close(); idlg.addEventListener('click',e=>{ if(e.target===idlg) idlg.close() });
 
+/* ===================== JUEGO: CALMA AL CLIENTE ===================== */
+(()=>{
+const RONDAS=[
+ {c:{es:'¡Llevo dos horas sin luz y nadie me dice nada!',en:'I’ve been without power for two hours and nobody tells me anything!'},o:[
+  {t:{es:'Entiendo, dos horas sin luz es muchísimo. Lo reviso contigo ahora mismo.',en:'I get it, two hours without power is a lot. Let’s check it together right now.'},d:2,f:{es:'Reconociste su molestia antes de pedirle nada.',en:'You acknowledged the frustration before asking for anything.'}},
+  {t:{es:'Por favor, indíqueme su número de suministro.',en:'Please give me your account number.'},d:-1,f:{es:'Pediste datos antes de escucharlo. Primero se reconoce el problema.',en:'You asked for data before listening. Acknowledge the problem first.'}},
+  {t:{es:'Le recordamos que puede ver el estado del servicio en nuestra app.',en:'Remember you can check the service status in our app.'},d:-2,f:{es:'Lo mandaste a otro canal justo cuando necesitaba ayuda.',en:'You sent them elsewhere right when they needed help.'}}]},
+ {c:{es:'Ya, ¿y cuánto se va a demorar?',en:'Fine, and how long will it take?'},o:[
+  {t:{es:'La cuadrilla estima unas dos horas. Si cambia, te aviso por SMS.',en:'The crew estimates about two hours. If that changes, I’ll text you.'},d:2,f:{es:'Dato real y un próximo paso claro.',en:'A real figure and a clear next step.'}},
+  {t:{es:'Treinta minutos como máximo, se lo aseguro.',en:'Thirty minutes max, I promise.'},d:-1,f:{es:'Prometiste algo que no sabes. El agente solo dice lo que existe.',en:'You promised something you don’t know. The agent only says what’s real.'}},
+  {t:{es:'No cuento con esa información.',en:'I don’t have that information.'},d:-2,f:{es:'Respuesta seca: la persona se queda sin salida.',en:'A flat answer leaves the person stuck.'}}]},
+ {c:{es:'Es que mi mamá usa un equipo de oxígeno en casa…',en:'The thing is, my mom uses an oxygen machine at home…'},o:[
+  {t:{es:'Eso es prioritario. Te paso ahora mismo con un especialista.',en:'That’s a priority. I’m connecting you to a specialist right now.'},d:3,f:{es:'Había riesgo y lo derivaste a una persona sin hacerlo esperar.',en:'There was a risk and you handed it to a person without making them wait.'}},
+  {t:{es:'Por favor, mantenga la calma.',en:'Please stay calm.'},d:-2,f:{es:'Pedir calma casi siempre provoca lo contrario.',en:'Asking someone to stay calm usually does the opposite.'}},
+  {t:{es:'Lo registro y el equipo lo revisa mañana.',en:'I’ll log it and the team will check tomorrow.'},d:-3,f:{es:'Con un riesgo de salud, nada puede quedar para mañana.',en:'With a health risk, nothing can wait until tomorrow.'}}]},
+ {c:{es:'Ok… gracias, de verdad.',en:'Ok… thank you, really.'},o:[
+  {t:{es:'¡Con gusto! Te dejo el número de caso por SMS. Que se resuelva pronto.',en:'You’re welcome! I’ll text you the case number. Hope it’s fixed soon.'},d:1,f:{es:'Cierre cálido y con un próximo paso.',en:'A warm close with a next step.'}},
+  {t:{es:'¿Podría calificar nuestra atención del 1 al 10?',en:'Could you rate our service from 1 to 10?'},d:0,f:{es:'No está mal, pero pedir la encuesta justo ahí corta el momento.',en:'Not bad, but asking for a survey right then breaks the moment.'}},
+  {t:{es:'Gracias por llamar. Fin de la llamada.',en:'Thanks for calling. Call ended.'},d:-1,f:{es:'Correcto, pero frío. El cierre también se diseña.',en:'Correct, but cold. The goodbye is designed too.'}}]},
+];
+const MOODS=[{es:'Furioso',en:'Furious'},{es:'Molesto',en:'Upset'},{es:'Impaciente',en:'Impatient'},{es:'Escuchando',en:'Listening'},{es:'Más tranquilo',en:'Calmer'},{es:'Tranquilo',en:'Calm'},{es:'Agradecido',en:'Grateful'}];
+const face=document.getElementById('gmFace'), chat=document.getElementById('gmChat'), opts=document.getElementById('gmOpts');
+let r=0, mood=1, hist=[];
+function faceSVG(m){ const k=m/6, brow=10-20*k, mouth=-14+28*k, col=k<.34?'#E07C8E':k<.67?'#F2D27A':'#A9BF53';
+  return `<svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="50" fill="${col}" stroke="#FFF8F1" stroke-width="4"/>
+  <path d="M34 ${44-brow*.3} L52 ${44+brow*.3}" stroke="#173B37" stroke-width="5" stroke-linecap="round"/><path d="M86 ${44-brow*.3} L68 ${44+brow*.3}" stroke="#173B37" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="44" cy="58" r="6" fill="#173B37"/><circle cx="76" cy="58" r="6" fill="#173B37"/>
+  <path d="M40 ${84-mouth*.25} Q60 ${84+mouth} 80 ${84-mouth*.25}" fill="none" stroke="#173B37" stroke-width="5" stroke-linecap="round"/>
+  ${k>.6?'<ellipse cx="32" cy="74" rx="7" ry="4" fill="#E07C8E" opacity=".7"/><ellipse cx="88" cy="74" rx="7" ry="4" fill="#E07C8E" opacity=".7"/>':''}</svg>`; }
+function meter(){ const k=mood/6; const bar=document.getElementById('gmBar'); bar.style.width=(8+k*92)+'%'; bar.style.background=k<.34?'#E07C8E':k<.67?'#F2D27A':'#A9BF53';
+  document.getElementById('gmMood').textContent=T(MOODS[mood]); face.innerHTML=faceSVG(mood);
+  document.getElementById('gmStep').textContent=r<RONDAS.length? `${L('ronda','round')} ${r+1} / ${RONDAS.length}` : L('fin de la llamada','call ended'); }
+function b(cls,txt,who){ const d=document.createElement('div'); d.className='gm-b '+cls; d.innerHTML=(who?`<small>${who}</small>`:'')+txt; chat.appendChild(d); }
+function render(){ chat.innerHTML=''; opts.innerHTML='';
+  hist.forEach(h=>{ b('c',T(RONDAS[h.r].c),L('cliente','customer')); b('a',T(h.o.t),L('agente','agent')); });
+  if(r<RONDAS.length){ b('c',T(RONDAS[r].c),L('cliente','customer'));
+    const o=[...RONDAS[r].o].sort(()=>Math.random()-.5);
+    o.forEach(x=>{ const bt=document.createElement('button'); bt.className='gm-opt'; bt.textContent=T(x.t); bt.onclick=()=>choose(x); opts.appendChild(bt); });
+  } else end();
+  meter(); if(hist.length>2) chat.querySelectorAll('.gm-b').forEach((e,i,a)=>{ if(i<a.length-3) e.remove() });
+}
+function choose(x){ opts.innerHTML=''; b('a',T(x.t),L('agente','agent'));
+  mood=Math.max(0,Math.min(6,mood+x.d)); face.classList.remove('shake','pop'); void face.offsetWidth; face.classList.add(x.d>0?'pop':x.d<0?'shake':'pop'); meter();
+  const fb=document.createElement('div'); fb.className='gm-fb '+(x.d>0?'good':x.d<0?'bad':'meh'); fb.innerHTML=`<b>${x.d>0?L('¡Bien!','Nice!'):x.d<0?L('Uy.','Oops.'):L('Mmm.','Hmm.')}</b>${T(x.f)}`; chat.appendChild(fb);
+  hist.push({r,o:x});
+  const nx=document.createElement('button'); nx.className='gm-next'; nx.textContent=r<RONDAS.length-1?L('Siguiente →','Next →'):L('Ver resultado →','See result →'); nx.onclick=()=>{ r++; render(); }; opts.appendChild(nx);
+}
+function end(){ const ok=mood>=5, mid=mood>=3;
+  const t= ok? {h:L('¡Lo calmaste!','You calmed them down!'),p:L('Así diseño a mis agentes: escuchar primero, decir solo lo que es cierto y pasar a una persona cuando hay riesgo.','That’s how I design my agents: listen first, say only what’s true and hand over to a person when there’s risk.')}
+     : mid? {h:L('Casi lo logras.','Almost there.'),p:L('Se fue más tranquilo, pero no del todo. Diseñar un agente es justo eso: elegir bien cada frase.','They left calmer, but not quite. Designing an agent is exactly that: picking every line carefully.')}
+     : {h:L('Se fue más molesto.','They left even angrier.'),p:L('Tranqui, para eso existen los diseñadores conversacionales. Inténtalo otra vez.','No worries, that’s what conversational designers are for. Give it another go.')};
+  opts.innerHTML=`<div class="gm-end"><h4>${t.h}</h4><p>${t.p}</p><div class="row"><button class="p" id="gmAgain">${L('Jugar otra vez','Play again')}</button><a class="s" href="#contacto">${L('Quiero un agente así','I want an agent like this')}</a></div></div>`;
+  document.getElementById('gmAgain').onclick=()=>{ r=0; mood=1; hist=[]; render(); };
+}
+window.gameRender=render; render();
+})();
+
 /* ===================== CONTACTO ===================== */
 const toast=document.getElementById('toast');
 function showToast(t){toast.textContent=t;toast.classList.add('show');setTimeout(()=>toast.classList.remove('show'),1800)}
@@ -1636,7 +1743,7 @@ document.getElementById('compose').addEventListener('submit',e=>{e.preventDefaul
 
 
 /* ===================== CAMBIO DE IDIOMA (ES / EN) ===================== */
-const EN_STATIC={"s2t":"Five robots, <em>five industries.</em>","s2n":"Each one is a real voice demo. Pick one and open its case.","s3t":"My method, <em>in terminal mode.</em>","s3n":"Six steps I repeat for every agent. Switch tabs to see what I bring to a team.","s4t":"I used to answer the calls. <em>Now I design who answers them.</em>","s4n":"Those years in support are my superpower: I know what a customer needs to hear to feel at ease.","s5t":"My keyboard, <em>my tools.</em>","s5n":"The colorful ones I use daily. Press a key (or one on your keyboard) and I’ll tell you what for.","s6t":"What I studied <em>(and keep studying).</em>","s6n":"Certifications and education. Each card links to its credential.","s7t":"Got an agent in mind? <em>Let’s talk.</em>","s7n":"The tablet tells you more about me. The desk has my CV, email and LinkedIn, one click away.","h1": "I design how<br>AI <span class=\"strike\">answers</span><br><span class=\"hl\">talks.</span>", "lead": "I design voice agents that solve what customers need and know <b>when to hand the call to a person</b>. I spent years in support, so I know what a frustrated customer sounds like and what calms them down.", "st1": "voice-agent demos", "st2": "sectors", "st3": "years supporting users", "ring": "OPEN TO NEW CHALLENGES · CONVERSATIONAL DESIGN · VOICE UX ·", "me1": "You", "me2": "found me!", "me3": "→ WRITE ME", "peel": "peel me →", "emo1": "emotion simulator · real audio", "emo2": "How does the customer arrive?", "emo3": "Real lines from my telco, energy and healthcare agents.", "b1": "02 · The agent family", "b2": "Five robots, <em>five industries.</em>", "b3": "· keep scrolling →", "m1": "03 · How I work", "m2": "My method, <em>in terminal mode.</em>", "m3": "Six steps I repeat for every agent, and in the other tab, what I bring to a team.", "tab2": "what-i-bring.md", "agentes": "agents", "x1": "04 · Journey", "x2": "My path <em>started on the support line.</em>", "x3": "2026 → now", "x4": "I design and build voice-agent demos for telecom, banking, healthcare, energy and collections, in ElevenLabs and n8n. I turn each client’s data into design rules and do UX research for e-commerce.", "x5": "Feb 2025 → Oct 2025", "x6": "Identified and prioritised pain points through incident analysis and feedback. API testing with Postman, analysis with SQL/NoSQL, and flows documented in Miro.", "x7": "Jun 2022 → Feb 2025", "x8": "Service Desk Specialist", "x9": "Resolved incidents with empathy and active listening, automated repetitive tasks and gathered user feedback continuously.", "tl-eb": "05 · Toolbox", "tl-h2": "My keyboard, <em>my tools.</em>", "tl-sub": "Top row: the ones I use daily. Press a key (or your real keyboard).", "c1": "06 · Credentials", "c2": "What I studied <em>(and keep studying).</em>", "c3": "Certifications and education. Each card links to its credential.", "c4": "JUL 2026", "c6": "SEP 2026", "c7": "University of Helsinki", "c8": "Google Analytics Certification", "c5": "<h5>Computer Systems Engineering</h5>", "k1": "07 · About & contact", "k2": "Got an agent in mind? <span class=\"it\">Let’s talk.</span>", "k3": "The tablet tells you a bit more about me. On the desk: the folder is my CV, the envelope copies my email and the stamp takes you to LinkedIn.", "k4": "Systems Eng.", "k5": "Download CV", "k6": "MAIL · PE", "k7": "Lima, Peru · remote", "k8": "Click to copy", "k9": "let’s talk about agents that listen!", "k10": "Write me <span>→</span>", "f1": "Made in Lima, while rewatching Modern Family", "fab": "Chat with Nikkita", "mt": "<span class=\"mic-tip\">Talk to her</span>", "vb": "<button id=\"vbEnd\">Hang up</button>", "px": "bye ✕"};
+const EN_STATIC={"s8t":"Your turn: <em>calm the customer.</em>","s8n":"The power went out and a very upset person is calling. Choose what the agent says and watch their mood change.","g1":"customer mood","s2t":"Five robots, <em>five industries.</em>","s2n":"Each one is a real voice demo. Pick one and open its case.","s3t":"My method, <em>in terminal mode.</em>","s3n":"Six steps I repeat for every agent. Switch tabs to see what I bring to a team.","s4t":"I used to answer the calls. <em>Now I design who answers them.</em>","s4n":"Those years in support are my superpower: I know what a customer needs to hear to feel at ease.","s5t":"My keyboard, <em>my tools.</em>","s5n":"The colorful ones I use daily. Press a key (or one on your keyboard) and I’ll tell you what for.","s6t":"What I studied <em>(and keep studying).</em>","s6n":"Certifications and education. Each card links to its credential.","s7t":"Got an agent in mind? <em>Let’s talk.</em>","s7n":"The tablet tells you more about me. The desk has my CV, email and LinkedIn, one click away.","h1": "I design how<br>AI <span class=\"strike\">answers</span><br><span class=\"hl\">talks.</span>", "lead": "I design voice agents that solve what customers need and know <b>when to hand the call to a person</b>. I spent years in support, so I know what a frustrated customer sounds like and what calms them down.", "st1": "voice-agent demos", "st2": "sectors", "st3": "years supporting users", "ring": "OPEN TO NEW CHALLENGES · CONVERSATIONAL DESIGN · VOICE UX ·", "me1": "You", "me2": "found me!", "me3": "→ WRITE ME", "peel": "peel me →", "emo1": "emotion simulator · real audio", "emo2": "How does the customer arrive?", "emo3": "Real lines from my telco, energy and healthcare agents.", "b1": "02 · The agent family", "b2": "Five robots, <em>five industries.</em>", "b3": "· keep scrolling →", "m1": "03 · How I work", "m2": "My method, <em>in terminal mode.</em>", "m3": "Six steps I repeat for every agent, and in the other tab, what I bring to a team.", "tab2": "what-i-bring.md", "agentes": "agents", "x1": "04 · Journey", "x2": "My path <em>started on the support line.</em>", "x3": "2026 → now", "x4": "I design and build voice-agent demos for telecom, banking, healthcare, energy and collections, in ElevenLabs and n8n. I turn each client’s data into design rules and do UX research for e-commerce.", "x5": "Feb 2025 → Oct 2025", "x6": "Identified and prioritised pain points through incident analysis and feedback. API testing with Postman, analysis with SQL/NoSQL, and flows documented in Miro.", "x7": "Jun 2022 → Feb 2025", "x8": "Service Desk Specialist", "x9": "Resolved incidents with empathy and active listening, automated repetitive tasks and gathered user feedback continuously.", "tl-eb": "05 · Toolbox", "tl-h2": "My keyboard, <em>my tools.</em>", "tl-sub": "Top row: the ones I use daily. Press a key (or your real keyboard).", "c1": "06 · Credentials", "c2": "What I studied <em>(and keep studying).</em>", "c3": "Certifications and education. Each card links to its credential.", "c4": "JUL 2026", "c9": "DEC 2022", "c10": "AUG 2026", "c6": "SEP 2026", "c7": "University of Helsinki", "c8": "Google Analytics Certification", "c5": "<h5>Computer Systems Engineering</h5>", "k1": "07 · About & contact", "k2": "Got an agent in mind? <span class=\"it\">Let’s talk.</span>", "k3": "The tablet tells you a bit more about me. On the desk: the folder is my CV, the envelope copies my email and the stamp takes you to LinkedIn.", "k4": "Systems Eng.", "k5": "Download CV", "k6": "MAIL · PE", "k7": "Lima, Peru · remote", "k8": "Click to copy", "k9": "let’s talk about agents that listen!", "k10": "Write me <span>→</span>", "f1": "Made in Lima, while rewatching Modern Family", "fab": "Chat with Nikkita", "mt": "<span class=\"mic-tip\">Talk to her</span>", "vb": "<button id=\"vbEnd\">Hang up</button>", "px": "bye ✕"};
 function setLang(l){
   LANG=l; try{localStorage.setItem('ns-lang',l)}catch(e){}
   document.documentElement.lang=l;
@@ -1644,7 +1751,7 @@ function setLang(l){
   document.querySelectorAll('[data-ph-en]').forEach(el=>{ if(el.dataset.phEs===undefined) el.dataset.phEs=el.placeholder; el.placeholder = l==='en'?el.dataset.phEn:el.dataset.phEs; });
   document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===l));
   setActive(active,true); emoRender(); if(!emoCard.classList.contains('playing')) emoStop(); if(termSeen) renderTerm(false); renderTools(); erTabsRender(); erShow(erI); renderChips();
-  if(cdlg.open) renderCase(); setCall(callState);
+  if(cdlg.open) renderCase(); setCall(callState); if(window.gameRender) gameRender();
   document.title = l==='en' ? 'Nicole Sebastiani — Conversational AI Designer' : 'Nicole Sebastiani — Conversational AI Designer';
 }
 document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>setLang(b.dataset.lang));
