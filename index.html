@@ -116,45 +116,50 @@ h2 em{font-style:normal;color:var(--wisteria)}
 @media (max-width:980px){.bots .sec-head{margin:0 0 6px}.sec-head{gap:12px}.sec-num{margin-top:6px}}
 .sub{max-width:600px;color:var(--ink-soft);font-size:18px;line-height:1.5}
 
-/* juego: calma al cliente */
-.game{background:var(--lavender)}
-.gm{display:grid;grid-template-columns:240px minmax(0,1fr);gap:22px;max-width:1040px;background:var(--floral);border-radius:28px;padding:22px;box-shadow:0 24px 50px -30px rgba(23,59,55,.5)}
-.gm-side{display:flex;flex-direction:column;align-items:center;gap:14px;background:var(--ink);color:var(--floral);border-radius:20px;padding:20px 16px}
-.gm-face{width:150px;height:150px}.gm-face svg{width:100%;height:100%;display:block}
-.gm-face.shake{animation:gmshake .4s}.gm-face.pop{animation:gmpop .45s cubic-bezier(.2,1.6,.4,1)}
-@keyframes gmshake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
-@keyframes gmpop{50%{transform:scale(1.12)}}
-.gm-meter{width:100%;display:grid;gap:6px;font-size:11px;letter-spacing:.06em;color:var(--peri);text-transform:uppercase}
-.gm-bar{height:10px;border-radius:99px;background:rgba(255,248,241,.12);overflow:hidden}
-.gm-bar i{display:block;height:100%;border-radius:99px;transition:width .6s cubic-bezier(.2,1,.3,1),background .6s}
-.gm-meter b{font:700 16px var(--display);color:var(--floral);text-transform:none;letter-spacing:0}
-.gm-step{font-size:11px;color:var(--peri)}
-.gm-main{display:flex;flex-direction:column;gap:14px;min-width:0}
-.gm-chat{display:flex;flex-direction:column;gap:8px;min-height:230px}
-.gm-b{max-width:82%;padding:10px 14px;border-radius:16px;font-size:15px;line-height:1.4;animation:pop .35s cubic-bezier(.2,1.4,.4,1) both}
-.gm-b.c{align-self:flex-start;background:var(--lavender);border-bottom-left-radius:4px}
-.gm-b.a{align-self:flex-end;background:var(--ink);color:var(--floral);border-bottom-right-radius:4px}
-.gm-b small{display:block;font:600 10px var(--mono);letter-spacing:.08em;text-transform:uppercase;opacity:.6;margin-bottom:2px}
-.gm-fb{align-self:stretch;border-radius:12px;padding:10px 14px;font-size:14px;line-height:1.45;animation:pop .35s both}
-.gm-fb.good{background:#E6F0C6;color:#3d4d06}.gm-fb.bad{background:#F8DDE1;color:#8a1c2a}.gm-fb.meh{background:#F6E9C4;color:#6b5210}
-.gm-fb b{margin-right:6px}
-.gm-opts{display:grid;gap:8px}
-.gm-opt{text-align:left;padding:12px 16px;border-radius:14px;border:1.5px solid var(--line);background:#fff;font-size:15px;line-height:1.35;transition:.2s}
-.gm-opt:hover{border-color:var(--ink);transform:translateX(4px)}
-.gm-next{justify-self:start;background:var(--ink);color:var(--floral);border-radius:99px;padding:11px 18px;font-weight:700}
-.gm-next:hover{background:var(--wisteria)}
-.gm-end{display:grid;gap:10px;background:var(--ink);color:var(--floral);border-radius:18px;padding:18px 20px;animation:pop .4s both}
-.gm-end h4{font:400 28px var(--serif);font-style:italic;color:var(--aqua)}
-.gm-end p{font-size:15px;line-height:1.5;opacity:.9}
-.gm-end .row{display:flex;flex-wrap:wrap;gap:8px}
-.gm-end button,.gm-end a{border-radius:99px;padding:10px 16px;font-weight:700;font-size:14px;text-decoration:none}
-.gm-end .p{background:var(--aqua);color:var(--ink)}.gm-end .s{border:1.5px solid var(--floral);color:var(--floral)}
-@media (max-width:980px){.gm{grid-template-columns:1fr;padding:14px}.gm-side{flex-direction:row;flex-wrap:wrap;justify-content:center}.gm-face{width:96px;height:96px}.gm-meter{flex:1;min-width:160px}}
+/* juego: calma al cliente (ventana) */
+dialog#gdlg{margin:auto;border:0;padding:0;width:min(760px,94vw);border-radius:28px;background:var(--floral);color:var(--ink);overflow:hidden;box-shadow:0 40px 100px -30px rgba(23,59,55,.7)}
+dialog#gdlg[open]{animation:cdIn .45s cubic-bezier(.2,1,.3,1)}
+dialog#gdlg::backdrop{background:rgba(23,59,55,.6);backdrop-filter:blur(6px)}
+.g-top{display:flex;align-items:center;gap:12px;padding:14px 18px;background:var(--ink);color:var(--floral)}
+.g-top b{font:400 22px var(--serif);font-style:italic;color:var(--aqua)}
+.g-top span{font:600 11px var(--mono);letter-spacing:.1em;opacity:.7}
+.g-top button{margin-left:auto;width:34px;height:34px;border-radius:50%;background:rgba(255,248,241,.12);color:var(--floral);font-size:16px}
+.g-timer{height:6px;background:var(--lavender)}.g-timer i{display:block;height:100%;width:100%;background:var(--wisteria);transform-origin:left}
+.g-stage{display:grid;grid-template-columns:170px 1fr;gap:18px;align-items:center;padding:22px 22px 8px}
+.g-face{position:relative;width:170px;height:170px}.g-face svg{width:100%;height:100%;display:block;transition:transform .2s}
+.g-face.shake svg{animation:gmshake .4s}.g-face.pop svg{animation:gmpop .45s cubic-bezier(.2,1.6,.4,1)}
+@keyframes gmshake{20%,60%{transform:translateX(-8px) rotate(-4deg)}40%,80%{transform:translateX(8px) rotate(4deg)}}
+@keyframes gmpop{50%{transform:scale(1.15)}}
+.g-float{position:absolute;left:50%;top:6px;transform:translateX(-50%);font:800 22px var(--display);pointer-events:none;animation:gfloat 1s ease-out forwards;white-space:nowrap}
+@keyframes gfloat{to{transform:translate(-50%,-50px);opacity:0}}
+.g-say{position:relative;background:var(--lavender);border-radius:22px;border-bottom-left-radius:6px;padding:16px 18px;font:600 clamp(18px,2.4vw,22px)/1.3 var(--display);min-height:70px}
+.g-say.react{background:#fff;border:2px solid var(--line)}
+.g-meter{display:flex;align-items:center;gap:10px;padding:0 22px 6px;font:600 11px var(--mono);letter-spacing:.08em;color:var(--ink-soft);text-transform:uppercase}
+.g-meter .bar{flex:1;height:12px;border-radius:99px;background:var(--lavender);overflow:hidden}
+.g-meter .bar i{display:block;height:100%;border-radius:99px;transition:width .6s cubic-bezier(.2,1.4,.4,1),background .6s}
+.g-meter b{font:800 16px var(--display);color:var(--ink);min-width:44px;text-align:right}
+.g-opts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:12px 22px 22px}
+.g-opt{position:relative;background:#fff;border:2px solid var(--ink);border-radius:18px;border-bottom-right-radius:6px;padding:14px;font:600 15px/1.3 var(--display);text-align:left;box-shadow:0 5px 0 var(--ink);transition:transform .12s,box-shadow .12s}
+.g-opt:hover{transform:translateY(-3px);box-shadow:0 8px 0 var(--ink)}
+.g-opt:active{transform:translateY(3px);box-shadow:0 2px 0 var(--ink)}
+.g-opt.ok{background:#E6F0C6}.g-opt.no{background:#F8DDE1}.g-opt.dim{opacity:.35}
+.g-end{padding:28px 24px 26px;text-align:center;display:grid;gap:12px;justify-items:center}
+.g-stars{font-size:40px;letter-spacing:6px}
+.g-end h4{font:800 30px var(--display);letter-spacing:-.02em}
+.g-end p{max-width:520px;color:var(--ink-soft);font-size:16px;line-height:1.5}
+.g-end .row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:4px}
+.g-end button,.g-end a{border-radius:99px;padding:12px 20px;font-weight:700;font-size:15px;text-decoration:none}
+.g-end .p{background:var(--ink);color:var(--floral)}.g-end .s{border:2px solid var(--ink);color:var(--ink)}
+@media (max-width:640px){.g-stage{grid-template-columns:96px 1fr;padding:16px 14px 6px}.g-face{width:96px;height:96px}.g-opts{grid-template-columns:1fr;padding:10px 14px 16px}.g-meter{padding:0 14px 4px}}
 /* sticker fresita: se despega de verdad (frente + reverso doblado) */
 .hero-foot{display:flex;align-items:flex-end;justify-content:space-between;gap:20px 32px;flex-wrap:wrap;margin-top:34px}
 .hero-foot .stats{margin-top:0}
 .peel-slot{position:relative;width:150px;height:150px;flex:none;margin-left:auto}
-.under{position:absolute;inset:0;opacity:0;transition:opacity .2s;display:block;color:#D33243;text-decoration:none;transform:rotate(-10deg)}
+.under{position:absolute;inset:0;opacity:0;transition:opacity .2s,transform .25s;display:block;color:#D33243;text-decoration:none;transform:rotate(-10deg);padding:0;cursor:pointer;border-radius:50%}
+.under:hover{transform:rotate(-4deg) scale(1.06)}
+.peel-slot:not(.peeled) .under{pointer-events:none}
+.peel-slot.peeled .under{animation:wiggle2 2.4s ease-in-out 1s infinite}
+@keyframes wiggle2{0%,90%,100%{transform:rotate(-10deg)}93%{transform:rotate(-4deg)}96%{transform:rotate(-14deg)}}
 .under svg{width:100%;height:100%;overflow:visible;mix-blend-mode:multiply}
 .under:hover{color:var(--ink)}
 .sticker{position:absolute;left:10px;top:4px;width:130px;height:146px;cursor:grab;touch-action:none;user-select:none;transform:rotate(-8deg)}
@@ -676,16 +681,16 @@ dialog#cdlg::backdrop{background:rgba(23,59,55,.55);backdrop-filter:blur(6px)}
     <div><b>3+</b><span data-i18n="st3">años atendiendo usuarios</span></div>
   </div>
   <div class="peel-slot" id="peelSlot">
-    <a class="under" id="under" href="#contacto" aria-label="Abierta a nuevos retos. Escríbeme"><svg viewBox="0 0 150 150" aria-hidden="true">
+    <button class="under" id="under" aria-label="¿Jugamos? Abre el minijuego Calma al cliente"><svg viewBox="0 0 150 150" aria-hidden="true">
       <defs><filter id="ink"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="2.2"/></filter>
       <path id="ring" d="M75 75 m-56 0 a56 56 0 1 1 112 0 a56 56 0 1 1 -112 0"/></defs>
       <g filter="url(#ink)" fill="currentColor" stroke="currentColor" opacity=".88">
         <circle cx="75" cy="75" r="70" fill="none" stroke-width="3"/><circle cx="75" cy="75" r="44" fill="none" stroke-width="1.5"/>
-        <text font-family="Geist Mono,monospace" font-size="10.5" font-weight="600" letter-spacing="1" stroke="none"><textPath href="#ring" textLength="340" lengthAdjust="spacing" data-i18n="ring">ABIERTA A NUEVOS RETOS · CONVERSATIONAL DESIGN · VOICE UX ·</textPath></text>
-        <text x="75" y="68" text-anchor="middle" font-family="Instrument Serif,serif" font-style="italic" font-size="17" stroke="none" data-i18n="me1">¡Me</text>
-        <text x="75" y="84" text-anchor="middle" font-family="Instrument Serif,serif" font-style="italic" font-size="17" stroke="none" data-i18n="me2">encontraste!</text>
-        <text x="75" y="101" text-anchor="middle" font-family="Geist Mono,monospace" font-size="8.5" font-weight="600" stroke="none" data-i18n="me3">→ ESCRÍBEME</text>
-      </g></svg></a>
+        <text font-family="Geist Mono,monospace" font-size="10.5" font-weight="600" letter-spacing="1" stroke="none"><textPath href="#ring" textLength="340" lengthAdjust="spacing" data-i18n="ring">MINIJUEGO · CALMA AL CLIENTE · DURA UN MINUTO ·</textPath></text>
+        <text x="75" y="68" text-anchor="middle" font-family="Instrument Serif,serif" font-style="italic" font-size="17" stroke="none" data-i18n="me1">¿Jugamos</text>
+        <text x="75" y="84" text-anchor="middle" font-family="Instrument Serif,serif" font-style="italic" font-size="17" stroke="none" data-i18n="me2">un rato?</text>
+        <text x="75" y="101" text-anchor="middle" font-family="Geist Mono,monospace" font-size="8.5" font-weight="600" stroke="none" data-i18n="me3">▶ JUGAR</text>
+      </g></svg></button>
     <div class="sticker" id="sticker" role="button" tabindex="0" aria-label="Despegar el sticker"><div class="front" id="stFront"><svg aria-hidden="true" viewBox="0 0 100 112"><g stroke="#173B37" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><path d="M30 86 Q8 84 10 62 Q20 76 34 74 Z" fill="#A9BF53"/><path d="M12 66 l3 -4 2 5 3 -4 2 5" fill="none" stroke-width="1.8"/><ellipse cx="50" cy="80" rx="27" ry="25" fill="#A9BF53"/><path d="M38 64 Q50 60 62 64 Q66 82 60 100 Q50 104 40 100 Q34 82 38 64Z" fill="#E9F0C8"/><path d="M41 74 Q50 77 59 74 M40 82 Q50 85 60 82 M41 90 Q50 93 59 90" fill="none" stroke="#B9C77E" stroke-width="1.6"/><ellipse cx="36" cy="104" rx="9" ry="5" fill="#A9BF53"/><ellipse cx="64" cy="104" rx="9" ry="5" fill="#A9BF53"/><path d="M33 106 v-3 M37 107 v-3 M61 107 v-3 M65 106 v-3" fill="none" stroke-width="1.5"/><path d="M27 82 Q22 92 30 96" fill="none"/><path d="M73 82 Q78 92 70 96" fill="none"/><path d="M22 44 Q22 22 48 20 Q72 18 82 34 Q90 40 88 50 Q86 62 70 64 L34 64 Q22 60 22 44Z" fill="#A9BF53"/><path d="M30 26 l2 -6 4 4 3 -6 4 5 3 -6 4 5" fill="#8FA83F" stroke-width="1.8"/><path d="M32 58 Q54 66 84 54" fill="none"/><path d="M44 61 l2 4 2 -3.6 M70 58.6 l2 3.6 2 -4.4" fill="#fff" stroke-width="1.5"/></g><circle cx="40" cy="40" r="7.5" fill="#173B37"/><circle cx="62" cy="38" r="7.5" fill="#173B37"/><circle cx="42.5" cy="37" r="2.6" fill="#fff"/><circle cx="64.5" cy="35" r="2.6" fill="#fff"/><circle cx="38" cy="43" r="1.2" fill="#fff"/><circle cx="60" cy="41" r="1.2" fill="#fff"/><circle cx="76" cy="44" r="1.6" fill="#173B37"/><circle cx="82" cy="43" r="1.6" fill="#173B37"/><ellipse cx="32" cy="52" rx="5" ry="3" fill="#E07C8E" opacity=".75"/><ellipse cx="72" cy="51" rx="5" ry="3" fill="#E07C8E" opacity=".75"/><circle cx="30" cy="84" r="2.2" fill="#8FA83F"/><circle cx="68" cy="88" r="2" fill="#8FA83F"/><circle cx="26" cy="76" r="1.6" fill="#8FA83F"/></svg></div><div class="back-wrap" id="stBackWrap"><div class="back" id="stBack"><svg viewBox="0 0 100 112" aria-hidden="true"><g fill="#EFE8DD" stroke="#E2D8C8" stroke-width="1.5"><path d="M30 86 Q8 84 10 62 Q20 76 34 74 Z"/><ellipse cx="50" cy="80" rx="27" ry="25"/><ellipse cx="36" cy="104" rx="9" ry="5"/><ellipse cx="64" cy="104" rx="9" ry="5"/><path d="M22 44 Q22 22 48 20 Q72 18 82 34 Q90 40 88 50 Q86 62 70 64 L34 64 Q22 60 22 44Z"/></g></svg></div></div></div>
   </div>
   </div>
@@ -728,25 +733,9 @@ dialog#cdlg::backdrop{background:rgba(23,59,55,.55);backdrop-filter:blur(6px)}
   </div>
 </section>
 
-<!-- =============== JUEGO: CALMA AL CLIENTE =============== -->
-<section class="game" id="juego">
-  <header class="sec-head"><span class="sec-num">04</span><div><h2 data-i18n="s8t">Tu turno: <em>calma al cliente.</em></h2><p class="sec-note" data-i18n="s8n">Se cortó la luz y llama alguien muy molesto. Elige qué responde el agente y mira cómo cambia su humor.</p></div></header>
-  <div class="gm">
-    <div class="gm-side">
-      <div class="gm-face" id="gmFace"></div>
-      <div class="gm-meter"><span class="mono" data-i18n="g1">humor del cliente</span><div class="gm-bar"><i id="gmBar"></i></div><b id="gmMood"></b></div>
-      <div class="gm-step mono" id="gmStep"></div>
-    </div>
-    <div class="gm-main">
-      <div class="gm-chat" id="gmChat" aria-live="polite"></div>
-      <div class="gm-opts" id="gmOpts"></div>
-    </div>
-  </div>
-</section>
-
 <!-- =============== EXPERIENCIA =============== -->
 <section id="experiencia" style="background:var(--floral)">
-  <header class="sec-head"><span class="sec-num">05</span><div><h2 data-i18n="s4t">Contestaba llamadas. <em>Ahora diseño quién las contesta.</em></h2><p class="sec-note" data-i18n="s4n">Esos años en soporte son mi superpoder: sé qué necesita oír un cliente para quedarse tranquilo.</p></div></header>
+  <header class="sec-head"><span class="sec-num">04</span><div><h2 data-i18n="s4t">Contestaba llamadas. <em>Ahora diseño quién las contesta.</em></h2><p class="sec-note" data-i18n="s4n">Esos años en soporte son mi superpoder: sé qué necesita oír un cliente para quedarse tranquilo.</p></div></header>
   <div class="xp">
     <div class="xp-row"><div class="when"><span data-i18n="x3">2026 → hoy</span></div><h4>Conversational AI Designer<small>NTT DATA · Experience & Research</small></h4><p><span data-i18n="x4">Diseño y construyo demos de agentes de voz para telecom, banca, salud, energía y cobranza, en ElevenLabs y n8n. Paso los datos de cada cliente a reglas de diseño y hago UX research para e-commerce.</span></p></div>
     <div class="xp-row"><div class="when"><span data-i18n="x5">feb 2025 → oct 2025</span></div><h4>Tech Support Senior<small>Métrica Andina</small></h4><p><span data-i18n="x6">Detecté y prioricé puntos de dolor a partir de incidencias y feedback. Probé APIs con Postman, analicé datos con SQL y NoSQL, y documenté flujos en Miro.</span></p></div>
@@ -756,13 +745,13 @@ dialog#cdlg::backdrop{background:rgba(23,59,55,.55);backdrop-filter:blur(6px)}
 
 <!-- =============== HERRAMIENTAS =============== -->
 <section class="tools" id="herramientas">
-  <header class="sec-head"><span class="sec-num">06</span><div><h2 data-i18n="s5t">Mi teclado, <em>mis herramientas.</em></h2><p class="sec-note" data-i18n="s5n">Las de colores las uso a diario. Presiona una tecla (o la de tu teclado) y te cuento para qué.</p></div></header>
+  <header class="sec-head"><span class="sec-num">05</span><div><h2 data-i18n="s5t">Mi teclado, <em>mis herramientas.</em></h2><p class="sec-note" data-i18n="s5n">Las de colores las uso a diario. Presiona una tecla (o la de tu teclado) y te cuento para qué.</p></div></header>
   <div class="board"><div class="oled"><span class="led"></span><output id="kbOut" aria-live="polite"></output></div><div id="kb"></div></div>
 </section>
 
 <!-- =============== CERTIFICADOS =============== -->
 <section class="certs" id="certificados">
-  <header class="sec-head"><span class="sec-num">07</span><div><h2 data-i18n="s6t">Lo que estudié <em>(y lo que sigo estudiando).</em></h2><p class="sec-note" data-i18n="s6n">Certificaciones y formación. Cada tarjeta lleva a su credencial.</p></div></header>
+  <header class="sec-head"><span class="sec-num">06</span><div><h2 data-i18n="s6t">Lo que estudié <em>(y lo que sigo estudiando).</em></h2><p class="sec-note" data-i18n="s6n">Certificaciones y formación. Cada tarjeta lleva a su credencial.</p></div></header>
   <div class="cert-grid">
     <a class="cert" style="--c:var(--peri)" href="https://certificates.mooc.fi/validate/y4r35vqafzj" target="_blank" rel="noopener"><span class="arr">↗</span><div class="issuer"><i>H</i><span data-i18n="c7">Universidad de Helsinki</span></div><h5>Elements of AI</h5><time><span data-i18n="c9">DIC 2022</span></time></a>
     <div class="cert" style="--c:var(--aqua)"><div class="issuer"><i>S</i>Scrum</div><h5>Scrum Fundamentals</h5><time>2023</time></div>
@@ -776,7 +765,7 @@ dialog#cdlg::backdrop{background:rgba(23,59,55,.55);backdrop-filter:blur(6px)}
 <!-- =============== CONTACTO =============== -->
 <section class="contact" id="contacto">
   <div class="contact-head">
-    <header class="sec-head"><span class="sec-num">08</span><div><h2 data-i18n="s7t">¿Tienes un agente en mente? <em>Hablemos.</em></h2><p class="sec-note" data-i18n="s7n">En la tablet te cuento más de mí. En el escritorio: CV, correo y LinkedIn, todo a un clic.</p></div></header>
+    <header class="sec-head"><span class="sec-num">07</span><div><h2 data-i18n="s7t">¿Tienes un agente en mente? <em>Hablemos.</em></h2><p class="sec-note" data-i18n="s7n">En la tablet te cuento más de mí. En el escritorio: CV, correo y LinkedIn, todo a un clic.</p></div></header>
   </div>
   <div class="contact-body">
     <div class="ereader" aria-label="Sobre mí, en una tablet">
@@ -820,6 +809,7 @@ dialog#cdlg::backdrop{background:rgba(23,59,55,.55);backdrop-filter:blur(6px)}
 <dialog id="cdlg" aria-label="Caso completo"><div class="cd-bar"><span class="cd-count"></span><span class="sp"></span><button class="cd-prev" aria-label="Caso anterior">←</button><button class="cd-nextbtn" aria-label="Caso siguiente">→</button><button class="cd-close" aria-label="Cerrar">✕</button></div>
 <div class="cd-scroll" tabindex="-1"><div class="cd-visual"></div><div class="cd-body"></div></div>
 <div class="cd-foot"><button class="cd-next"><b>Siguiente caso</b><span></span>→</button></div></dialog>
+<dialog id="gdlg" aria-label="Minijuego Calma al cliente"><div class="g-top"><b data-i18n="g2">Calma al cliente</b><span id="gRound"></span><button id="gClose" aria-label="Cerrar">✕</button></div><div class="g-timer"><i id="gTime"></i></div><div id="gBody"></div></dialog>
 <dialog id="idlg"><header><span id="ititle"></span><button id="iclose" aria-label="Cerrar">×</button></header><img id="iimg" alt=""></dialog>
 <dialog id="vdlg"><header><span id="vtitle"></span><button id="vclose" aria-label="Cerrar">×</button></header><video id="vel" controls playsinline preload="none"></video></dialog>
 <div class="nik-pet" id="pet" hidden><div class="pet-say" id="petSay"></div><div class="pet-body" id="petBody"></div><button class="pet-x" id="petX"><span data-i18n="px">adiós ✕</span></button></div>
@@ -1428,7 +1418,7 @@ addEventListener('resize',()=>{ if(P.mode!=='hidden'){P.x=Math.min(P.x,innerWidt
 document.getElementById('petX').onclick=()=>{ if(conv) endNikkita(); else { bubble(L('¡Chau!','Bye!'),1500); mood('wave',1500); setTimeout(hidePet,900) } };
 
 // herramientas que el agente puede usar (las mismas de tu sitio actual)
-const SECTIONS={inicio:'inicio',sobre_mi:'contacto',competencias:'metodo',herramientas:'herramientas',juego:'juego',clarito:'casos',metodo:'metodo',emociones:'casos',casos:'casos',research:'experiencia',experiencia:'experiencia',certificados:'certificados',contacto:'contacto'};
+const SECTIONS={inicio:'inicio',sobre_mi:'contacto',competencias:'metodo',herramientas:'herramientas',clarito:'casos',metodo:'metodo',emociones:'casos',casos:'casos',research:'experiencia',experiencia:'experiencia',certificados:'certificados',contacto:'contacto'};
 const EMOS={feliz:'happy',sorprendida:'wow',pensando:'think',empatica:'empathy',empática:'empathy',saludo:'wave',saludar:'wave',escuchando:'listen',señalar:'point'};
 const tools={
   ir_a_seccion:({seccion})=>{const s=SECTIONS[seccion]; if(!s) return 'Sección no encontrada'; mood('point',1500); if(seccion==='clarito') goBot(0); else go(s); return 'Mostrando la sección '+seccion},
@@ -1644,61 +1634,73 @@ const idlg=document.getElementById('idlg');
 document.querySelectorAll('button.cert[data-img]').forEach(b=>b.onclick=()=>{ document.getElementById('iimg').src=b.dataset.img; document.getElementById('iimg').alt=b.dataset.title; document.getElementById('ititle').textContent=b.dataset.title; idlg.showModal(); });
 document.getElementById('iclose').onclick=()=>idlg.close(); idlg.addEventListener('click',e=>{ if(e.target===idlg) idlg.close() });
 
-/* ===================== JUEGO: CALMA AL CLIENTE ===================== */
+/* ===================== JUEGO: CALMA AL CLIENTE (se abre desde el sticker) ===================== */
+const gdlg=document.getElementById('gdlg');
 (()=>{
 const RONDAS=[
- {c:{es:'¡Llevo dos horas sin luz y nadie me dice nada!',en:'I’ve been without power for two hours and nobody tells me anything!'},o:[
-  {t:{es:'Entiendo, dos horas sin luz es muchísimo. Lo reviso contigo ahora mismo.',en:'I get it, two hours without power is a lot. Let’s check it together right now.'},d:2,f:{es:'Reconociste su molestia antes de pedirle nada.',en:'You acknowledged the frustration before asking for anything.'}},
-  {t:{es:'Por favor, indíqueme su número de suministro.',en:'Please give me your account number.'},d:-1,f:{es:'Pediste datos antes de escucharlo. Primero se reconoce el problema.',en:'You asked for data before listening. Acknowledge the problem first.'}},
-  {t:{es:'Le recordamos que puede ver el estado del servicio en nuestra app.',en:'Remember you can check the service status in our app.'},d:-2,f:{es:'Lo mandaste a otro canal justo cuando necesitaba ayuda.',en:'You sent them elsewhere right when they needed help.'}}]},
- {c:{es:'Ya, ¿y cuánto se va a demorar?',en:'Fine, and how long will it take?'},o:[
-  {t:{es:'La cuadrilla estima unas dos horas. Si cambia, te aviso por SMS.',en:'The crew estimates about two hours. If that changes, I’ll text you.'},d:2,f:{es:'Dato real y un próximo paso claro.',en:'A real figure and a clear next step.'}},
-  {t:{es:'Treinta minutos como máximo, se lo aseguro.',en:'Thirty minutes max, I promise.'},d:-1,f:{es:'Prometiste algo que no sabes. El agente solo dice lo que existe.',en:'You promised something you don’t know. The agent only says what’s real.'}},
-  {t:{es:'No cuento con esa información.',en:'I don’t have that information.'},d:-2,f:{es:'Respuesta seca: la persona se queda sin salida.',en:'A flat answer leaves the person stuck.'}}]},
- {c:{es:'Es que mi mamá usa un equipo de oxígeno en casa…',en:'The thing is, my mom uses an oxygen machine at home…'},o:[
-  {t:{es:'Eso es prioritario. Te paso ahora mismo con un especialista.',en:'That’s a priority. I’m connecting you to a specialist right now.'},d:3,f:{es:'Había riesgo y lo derivaste a una persona sin hacerlo esperar.',en:'There was a risk and you handed it to a person without making them wait.'}},
-  {t:{es:'Por favor, mantenga la calma.',en:'Please stay calm.'},d:-2,f:{es:'Pedir calma casi siempre provoca lo contrario.',en:'Asking someone to stay calm usually does the opposite.'}},
-  {t:{es:'Lo registro y el equipo lo revisa mañana.',en:'I’ll log it and the team will check tomorrow.'},d:-3,f:{es:'Con un riesgo de salud, nada puede quedar para mañana.',en:'With a health risk, nothing can wait until tomorrow.'}}]},
- {c:{es:'Ok… gracias, de verdad.',en:'Ok… thank you, really.'},o:[
-  {t:{es:'¡Con gusto! Te dejo el número de caso por SMS. Que se resuelva pronto.',en:'You’re welcome! I’ll text you the case number. Hope it’s fixed soon.'},d:1,f:{es:'Cierre cálido y con un próximo paso.',en:'A warm close with a next step.'}},
-  {t:{es:'¿Podría calificar nuestra atención del 1 al 10?',en:'Could you rate our service from 1 to 10?'},d:0,f:{es:'No está mal, pero pedir la encuesta justo ahí corta el momento.',en:'Not bad, but asking for a survey right then breaks the moment.'}},
-  {t:{es:'Gracias por llamar. Fin de la llamada.',en:'Thanks for calling. Call ended.'},d:-1,f:{es:'Correcto, pero frío. El cierre también se diseña.',en:'Correct, but cold. The goodbye is designed too.'}}]},
+ {c:{es:'¡Dos horas sin luz y nadie me dice nada! 😤',en:'Two hours without power and nobody tells me anything! 😤'},o:[
+  {t:{es:'Uf, dos horas es muchísimo. Lo reviso contigo ya.',en:'Ugh, two hours is a lot. Let’s check it together now.'},d:25,r:{es:'…Ok. Al menos alguien me escucha.',en:'…Ok. At least someone’s listening.'}},
+  {t:{es:'Indíqueme su número de suministro.',en:'Please give me your account number.'},d:-15,r:{es:'¡¿En serio?! ¿Datos primero?',en:'Seriously?! Data first?'}},
+  {t:{es:'Puede ver el estado del servicio en nuestra app.',en:'You can check the status in our app.'},d:-20,r:{es:'¡No quiero una app, quiero luz!',en:'I don’t want an app, I want power!'}}]},
+ {c:{es:'¿Y cuánto se va a demorar?',en:'And how long will it take?'},o:[
+  {t:{es:'La cuadrilla calcula dos horas. Si cambia, te aviso por SMS.',en:'The crew says two hours. If that changes, I’ll text you.'},d:25,r:{es:'Bueno… gracias por ser claro.',en:'Alright… thanks for being clear.'}},
+  {t:{es:'Treinta minutos, se lo aseguro.',en:'Thirty minutes, I promise.'},d:-15,r:{es:'Eso mismo me dijeron hace una hora…',en:'That’s what they told me an hour ago…'}},
+  {t:{es:'No tengo esa información.',en:'I don’t have that information.'},d:-20,r:{es:'¿Entonces para qué contestas?',en:'Then why did you pick up?'}}]},
+ {c:{es:'Es que mi mamá usa un equipo de oxígeno en casa…',en:'It’s just that my mom uses an oxygen machine at home…'},o:[
+  {t:{es:'Eso es prioridad. Te paso ahora mismo con un especialista.',en:'That’s a priority. I’m putting you through to a specialist now.'},d:30,r:{es:'Gracias. De verdad, gracias.',en:'Thank you. Really, thank you.'}},
+  {t:{es:'Mantenga la calma, por favor.',en:'Please stay calm.'},d:-20,r:{es:'¡¿Calma?! ¡Es mi mamá!',en:'Calm?! It’s my mom!'}},
+  {t:{es:'Lo registro y lo revisan mañana.',en:'I’ll log it and they’ll check tomorrow.'},d:-25,r:{es:'¿¡MAÑANA!?',en:'TOMORROW?!'}}]},
+ {c:{es:'Ok… gracias por la ayuda.',en:'Ok… thanks for the help.'},o:[
+  {t:{es:'¡Con gusto! Te mando el número de caso por SMS.',en:'Happy to help! I’ll text you the case number.'},d:20,r:{es:'Perfecto 😊',en:'Perfect 😊'}},
+  {t:{es:'¿Nos califica del 1 al 10?',en:'Could you rate us from 1 to 10?'},d:-5,r:{es:'Eh… ¿justo ahora?',en:'Uh… right now?'}},
+  {t:{es:'Fin de la llamada.',en:'Call ended.'},d:-10,r:{es:'…Ok.',en:'…Ok.'}}]},
 ];
-const MOODS=[{es:'Furioso',en:'Furious'},{es:'Molesto',en:'Upset'},{es:'Impaciente',en:'Impatient'},{es:'Escuchando',en:'Listening'},{es:'Más tranquilo',en:'Calmer'},{es:'Tranquilo',en:'Calm'},{es:'Agradecido',en:'Grateful'}];
-const face=document.getElementById('gmFace'), chat=document.getElementById('gmChat'), opts=document.getElementById('gmOpts');
-let r=0, mood=1, hist=[];
-function faceSVG(m){ const k=m/6, brow=10-20*k, mouth=-14+28*k, col=k<.34?'#E07C8E':k<.67?'#F2D27A':'#A9BF53';
-  return `<svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="50" fill="${col}" stroke="#FFF8F1" stroke-width="4"/>
-  <path d="M34 ${44-brow*.3} L52 ${44+brow*.3}" stroke="#173B37" stroke-width="5" stroke-linecap="round"/><path d="M86 ${44-brow*.3} L68 ${44+brow*.3}" stroke="#173B37" stroke-width="5" stroke-linecap="round"/>
-  <circle cx="44" cy="58" r="6" fill="#173B37"/><circle cx="76" cy="58" r="6" fill="#173B37"/>
+const SEC=12;
+const body=document.getElementById('gBody'), tbar=document.getElementById('gTime');
+let r=0, calm=10, timer, t0, locked=false;
+const col=k=>k<.34?'#E07C8E':k<.67?'#F2D27A':'#A9BF53';
+function faceSVG(v){ const k=v/100, brow=10-20*k, mouth=-14+28*k;
+  return `<svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="${col(k)}" stroke="#173B37" stroke-width="4"/>
+  <path d="M32 ${44-brow*.3} L52 ${44+brow*.3}" stroke="#173B37" stroke-width="5" stroke-linecap="round"/><path d="M88 ${44-brow*.3} L68 ${44+brow*.3}" stroke="#173B37" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="44" cy="58" r="6.5" fill="#173B37"/><circle cx="76" cy="58" r="6.5" fill="#173B37"/><circle cx="46" cy="56" r="2" fill="#fff"/><circle cx="78" cy="56" r="2" fill="#fff"/>
   <path d="M40 ${84-mouth*.25} Q60 ${84+mouth} 80 ${84-mouth*.25}" fill="none" stroke="#173B37" stroke-width="5" stroke-linecap="round"/>
-  ${k>.6?'<ellipse cx="32" cy="74" rx="7" ry="4" fill="#E07C8E" opacity=".7"/><ellipse cx="88" cy="74" rx="7" ry="4" fill="#E07C8E" opacity=".7"/>':''}</svg>`; }
-function meter(){ const k=mood/6; const bar=document.getElementById('gmBar'); bar.style.width=(8+k*92)+'%'; bar.style.background=k<.34?'#E07C8E':k<.67?'#F2D27A':'#A9BF53';
-  document.getElementById('gmMood').textContent=T(MOODS[mood]); face.innerHTML=faceSVG(mood);
-  document.getElementById('gmStep').textContent=r<RONDAS.length? `${L('ronda','round')} ${r+1} / ${RONDAS.length}` : L('fin de la llamada','call ended'); }
-function b(cls,txt,who){ const d=document.createElement('div'); d.className='gm-b '+cls; d.innerHTML=(who?`<small>${who}</small>`:'')+txt; chat.appendChild(d); }
-function render(){ chat.innerHTML=''; opts.innerHTML='';
-  hist.forEach(h=>{ b('c',T(RONDAS[h.r].c),L('cliente','customer')); b('a',T(h.o.t),L('agente','agent')); });
-  if(r<RONDAS.length){ b('c',T(RONDAS[r].c),L('cliente','customer'));
-    const o=[...RONDAS[r].o].sort(()=>Math.random()-.5);
-    o.forEach(x=>{ const bt=document.createElement('button'); bt.className='gm-opt'; bt.textContent=T(x.t); bt.onclick=()=>choose(x); opts.appendChild(bt); });
-  } else end();
-  meter(); if(hist.length>2) chat.querySelectorAll('.gm-b').forEach((e,i,a)=>{ if(i<a.length-3) e.remove() });
-}
-function choose(x){ opts.innerHTML=''; b('a',T(x.t),L('agente','agent'));
-  mood=Math.max(0,Math.min(6,mood+x.d)); face.classList.remove('shake','pop'); void face.offsetWidth; face.classList.add(x.d>0?'pop':x.d<0?'shake':'pop'); meter();
-  const fb=document.createElement('div'); fb.className='gm-fb '+(x.d>0?'good':x.d<0?'bad':'meh'); fb.innerHTML=`<b>${x.d>0?L('¡Bien!','Nice!'):x.d<0?L('Uy.','Oops.'):L('Mmm.','Hmm.')}</b>${T(x.f)}`; chat.appendChild(fb);
-  hist.push({r,o:x});
-  const nx=document.createElement('button'); nx.className='gm-next'; nx.textContent=r<RONDAS.length-1?L('Siguiente →','Next →'):L('Ver resultado →','See result →'); nx.onclick=()=>{ r++; render(); }; opts.appendChild(nx);
-}
-function end(){ const ok=mood>=5, mid=mood>=3;
-  const t= ok? {h:L('¡Lo calmaste!','You calmed them down!'),p:L('Así diseño a mis agentes: escuchar primero, decir solo lo que es cierto y pasar a una persona cuando hay riesgo.','That’s how I design my agents: listen first, say only what’s true and hand over to a person when there’s risk.')}
-     : mid? {h:L('Casi lo logras.','Almost there.'),p:L('Se fue más tranquilo, pero no del todo. Diseñar un agente es justo eso: elegir bien cada frase.','They left calmer, but not quite. Designing an agent is exactly that: picking every line carefully.')}
-     : {h:L('Se fue más molesto.','They left even angrier.'),p:L('Tranqui, para eso existen los diseñadores conversacionales. Inténtalo otra vez.','No worries, that’s what conversational designers are for. Give it another go.')};
-  opts.innerHTML=`<div class="gm-end"><h4>${t.h}</h4><p>${t.p}</p><div class="row"><button class="p" id="gmAgain">${L('Jugar otra vez','Play again')}</button><a class="s" href="#contacto">${L('Quiero un agente así','I want an agent like this')}</a></div></div>`;
-  document.getElementById('gmAgain').onclick=()=>{ r=0; mood=1; hist=[]; render(); };
-}
-window.gameRender=render; render();
+  ${k>.6?'<ellipse cx="30" cy="74" rx="8" ry="4.5" fill="#E07C8E" opacity=".75"/><ellipse cx="90" cy="74" rx="8" ry="4.5" fill="#E07C8E" opacity=".75"/>':''}
+  ${k<.25?'<path d="M96 22 q6 8 0 14 q-6 -6 0 -14z" fill="#80A1D4"/>':''}</svg>`; }
+function stage(text,react){
+  body.innerHTML=`<div class="g-stage"><div class="g-face" id="gFace">${faceSVG(calm)}</div><div class="g-say ${react?'react':''}" id="gSay">${text}</div></div>
+  <div class="g-meter"><span>${L('calma','calm')}</span><div class="bar"><i id="gBar" style="width:${calm}%;background:${col(calm/100)}"></i></div><b id="gPct">${calm}%</b></div><div class="g-opts" id="gOpts"></div>`; }
+function startTimer(){ cancelAnimationFrame(timer); t0=performance.now();
+  (function tick(){ const p=Math.max(0,1-(performance.now()-t0)/(SEC*1000)); tbar.style.transform=`scaleX(${p})`; tbar.style.background=p<.3?'#D33243':'#80A1D4';
+    if(p<=0){ timeout(); return } timer=requestAnimationFrame(tick) })(); }
+function round(){ locked=false; document.getElementById('gRound').textContent=`${L('RONDA','ROUND')} ${r+1}/${RONDAS.length}`;
+  stage(T(RONDAS[r].c));
+  const opts=document.getElementById('gOpts');
+  [...RONDAS[r].o].sort(()=>Math.random()-.5).forEach(o=>{ const b=document.createElement('button'); b.className='g-opt'; b.textContent=T(o.t); b.onclick=()=>pick(o,b); opts.appendChild(b) });
+  startTimer(); }
+function bump(d,face){ calm=Math.max(0,Math.min(100,calm+d)); const k=calm/100;
+  const bar=document.getElementById('gBar'); bar.style.width=calm+'%'; bar.style.background=col(k); document.getElementById('gPct').textContent=calm+'%';
+  face.innerHTML=faceSVG(calm); face.classList.remove('shake','pop'); void face.offsetWidth; face.classList.add(d>0?'pop':'shake');
+  const f=document.createElement('span'); f.className='g-float'; f.style.color=d>0?'#718804':'#D33243'; f.textContent=(d>0?'+':'')+d+(d>0?' 😌':' 😤'); face.appendChild(f); }
+function next(){ setTimeout(()=>{ r++; r<RONDAS.length?round():end() },1500) }
+function pick(o,btn){ if(locked) return; locked=true; cancelAnimationFrame(timer);
+  document.querySelectorAll('.g-opt').forEach(b=>b.classList.add(b===btn?(o.d>0?'ok':'no'):'dim'));
+  const say=document.getElementById('gSay'); say.classList.add('react'); say.textContent=T(o.r); bump(o.d,document.getElementById('gFace')); next(); }
+function timeout(){ if(locked) return; locked=true; document.querySelectorAll('.g-opt').forEach(b=>b.classList.add('dim'));
+  const say=document.getElementById('gSay'); say.classList.add('react'); say.textContent=L('¿Hola? ¿Sigues ahí? 😒','Hello? Are you still there? 😒'); bump(-10,document.getElementById('gFace')); next(); }
+function end(){ cancelAnimationFrame(timer); tbar.style.transform='scaleX(0)'; document.getElementById('gRound').textContent=L('FIN','END');
+  const st=calm>=80?3:calm>=50?2:1;
+  const t=[null,{h:L('Se te fue la llamada','You lost this one'),p:L('Tranqui, para eso existimos los diseñadores conversacionales.','No worries, that’s what conversational designers are for.')},
+    {h:L('¡Casi!','Almost!'),p:L('Se fue más tranquilo. Una frase más y lo tenías.','They left calmer. One more good line and you had it.')},
+    {h:L('¡Cliente feliz!','Happy customer!'),p:L('Escuchaste primero, dijiste solo lo cierto y pasaste a una persona cuando había riesgo. Así diseño mis agentes.','You listened first, only said what was true and handed over when there was risk. That’s how I design my agents.')}][st];
+  body.innerHTML=`<div class="g-end"><div class="g-face" style="width:120px;height:120px">${faceSVG(calm)}</div><div class="g-stars">${'★'.repeat(st)}<span style="opacity:.2">${'★'.repeat(3-st)}</span></div><h4>${t.h}</h4><p>${t.p}</p>
+   <div class="row"><button class="p" id="gAgain">${L('Jugar otra vez','Play again')}</button><a class="s" href="#contacto" id="gContact">${L('Quiero un agente así','I want an agent like this')}</a></div></div>`;
+  document.getElementById('gAgain').onclick=start; document.getElementById('gContact').onclick=()=>gdlg.close(); }
+function start(){ r=0; calm=10; round(); }
+window.gameRender=()=>{ if(r<RONDAS.length){ cancelAnimationFrame(timer); round() } else end() };
+document.getElementById('under').addEventListener('click',()=>{ gdlg.showModal(); start(); });
+document.getElementById('gClose').onclick=()=>gdlg.close();
+gdlg.addEventListener('close',()=>cancelAnimationFrame(timer));
+gdlg.addEventListener('click',e=>{ if(e.target===gdlg) gdlg.close() });
 })();
 
 /* ===================== CONTACTO ===================== */
@@ -1743,7 +1745,7 @@ document.getElementById('compose').addEventListener('submit',e=>{e.preventDefaul
 
 
 /* ===================== CAMBIO DE IDIOMA (ES / EN) ===================== */
-const EN_STATIC={"s8t":"Your turn: <em>calm the customer.</em>","s8n":"The power went out and a very upset person is calling. Choose what the agent says and watch their mood change.","g1":"customer mood","s2t":"Five robots, <em>five industries.</em>","s2n":"Each one is a real voice demo. Pick one and open its case.","s3t":"My method, <em>in terminal mode.</em>","s3n":"Six steps I repeat for every agent. Switch tabs to see what I bring to a team.","s4t":"I used to answer the calls. <em>Now I design who answers them.</em>","s4n":"Those years in support are my superpower: I know what a customer needs to hear to feel at ease.","s5t":"My keyboard, <em>my tools.</em>","s5n":"The colorful ones I use daily. Press a key (or one on your keyboard) and I’ll tell you what for.","s6t":"What I studied <em>(and keep studying).</em>","s6n":"Certifications and education. Each card links to its credential.","s7t":"Got an agent in mind? <em>Let’s talk.</em>","s7n":"The tablet tells you more about me. The desk has my CV, email and LinkedIn, one click away.","h1": "I design how<br>AI <span class=\"strike\">answers</span><br><span class=\"hl\">talks.</span>", "lead": "I design voice agents that solve what customers need and know <b>when to hand the call to a person</b>. I spent years in support, so I know what a frustrated customer sounds like and what calms them down.", "st1": "voice-agent demos", "st2": "sectors", "st3": "years supporting users", "ring": "OPEN TO NEW CHALLENGES · CONVERSATIONAL DESIGN · VOICE UX ·", "me1": "You", "me2": "found me!", "me3": "→ WRITE ME", "peel": "peel me →", "emo1": "emotion simulator · real audio", "emo2": "How does the customer arrive?", "emo3": "Real lines from my telco, energy and healthcare agents.", "b1": "02 · The agent family", "b2": "Five robots, <em>five industries.</em>", "b3": "· keep scrolling →", "m1": "03 · How I work", "m2": "My method, <em>in terminal mode.</em>", "m3": "Six steps I repeat for every agent, and in the other tab, what I bring to a team.", "tab2": "what-i-bring.md", "agentes": "agents", "x1": "04 · Journey", "x2": "My path <em>started on the support line.</em>", "x3": "2026 → now", "x4": "I design and build voice-agent demos for telecom, banking, healthcare, energy and collections, in ElevenLabs and n8n. I turn each client’s data into design rules and do UX research for e-commerce.", "x5": "Feb 2025 → Oct 2025", "x6": "Identified and prioritised pain points through incident analysis and feedback. API testing with Postman, analysis with SQL/NoSQL, and flows documented in Miro.", "x7": "Jun 2022 → Feb 2025", "x8": "Service Desk Specialist", "x9": "Resolved incidents with empathy and active listening, automated repetitive tasks and gathered user feedback continuously.", "tl-eb": "05 · Toolbox", "tl-h2": "My keyboard, <em>my tools.</em>", "tl-sub": "Top row: the ones I use daily. Press a key (or your real keyboard).", "c1": "06 · Credentials", "c2": "What I studied <em>(and keep studying).</em>", "c3": "Certifications and education. Each card links to its credential.", "c4": "JUL 2026", "c9": "DEC 2022", "c10": "AUG 2026", "c6": "SEP 2026", "c7": "University of Helsinki", "c8": "Google Analytics Certification", "c5": "<h5>Computer Systems Engineering</h5>", "k1": "07 · About & contact", "k2": "Got an agent in mind? <span class=\"it\">Let’s talk.</span>", "k3": "The tablet tells you a bit more about me. On the desk: the folder is my CV, the envelope copies my email and the stamp takes you to LinkedIn.", "k4": "Systems Eng.", "k5": "Download CV", "k6": "MAIL · PE", "k7": "Lima, Peru · remote", "k8": "Click to copy", "k9": "let’s talk about agents that listen!", "k10": "Write me <span>→</span>", "f1": "Made in Lima, while rewatching Modern Family", "fab": "Chat with Nikkita", "mt": "<span class=\"mic-tip\">Talk to her</span>", "vb": "<button id=\"vbEnd\">Hang up</button>", "px": "bye ✕"};
+const EN_STATIC={"g2":"Calm the customer","s8t":"Your turn: <em>calm the customer.</em>","s8n":"The power went out and a very upset person is calling. Choose what the agent says and watch their mood change.","g1":"customer mood","s2t":"Five robots, <em>five industries.</em>","s2n":"Each one is a real voice demo. Pick one and open its case.","s3t":"My method, <em>in terminal mode.</em>","s3n":"Six steps I repeat for every agent. Switch tabs to see what I bring to a team.","s4t":"I used to answer the calls. <em>Now I design who answers them.</em>","s4n":"Those years in support are my superpower: I know what a customer needs to hear to feel at ease.","s5t":"My keyboard, <em>my tools.</em>","s5n":"The colorful ones I use daily. Press a key (or one on your keyboard) and I’ll tell you what for.","s6t":"What I studied <em>(and keep studying).</em>","s6n":"Certifications and education. Each card links to its credential.","s7t":"Got an agent in mind? <em>Let’s talk.</em>","s7n":"The tablet tells you more about me. The desk has my CV, email and LinkedIn, one click away.","h1": "I design how<br>AI <span class=\"strike\">answers</span><br><span class=\"hl\">talks.</span>", "lead": "I design voice agents that solve what customers need and know <b>when to hand the call to a person</b>. I spent years in support, so I know what a frustrated customer sounds like and what calms them down.", "st1": "voice-agent demos", "st2": "sectors", "st3": "years supporting users", "ring": "MINI GAME · CALM THE CUSTOMER · TAKES ONE MINUTE ·", "me1": "Wanna", "me2": "play?", "me3": "▶ PLAY", "peel": "peel me →", "emo1": "emotion simulator · real audio", "emo2": "How does the customer arrive?", "emo3": "Real lines from my telco, energy and healthcare agents.", "b1": "02 · The agent family", "b2": "Five robots, <em>five industries.</em>", "b3": "· keep scrolling →", "m1": "03 · How I work", "m2": "My method, <em>in terminal mode.</em>", "m3": "Six steps I repeat for every agent, and in the other tab, what I bring to a team.", "tab2": "what-i-bring.md", "agentes": "agents", "x1": "04 · Journey", "x2": "My path <em>started on the support line.</em>", "x3": "2026 → now", "x4": "I design and build voice-agent demos for telecom, banking, healthcare, energy and collections, in ElevenLabs and n8n. I turn each client’s data into design rules and do UX research for e-commerce.", "x5": "Feb 2025 → Oct 2025", "x6": "Identified and prioritised pain points through incident analysis and feedback. API testing with Postman, analysis with SQL/NoSQL, and flows documented in Miro.", "x7": "Jun 2022 → Feb 2025", "x8": "Service Desk Specialist", "x9": "Resolved incidents with empathy and active listening, automated repetitive tasks and gathered user feedback continuously.", "tl-eb": "05 · Toolbox", "tl-h2": "My keyboard, <em>my tools.</em>", "tl-sub": "Top row: the ones I use daily. Press a key (or your real keyboard).", "c1": "06 · Credentials", "c2": "What I studied <em>(and keep studying).</em>", "c3": "Certifications and education. Each card links to its credential.", "c4": "JUL 2026", "c9": "DEC 2022", "c10": "AUG 2026", "c6": "SEP 2026", "c7": "University of Helsinki", "c8": "Google Analytics Certification", "c5": "<h5>Computer Systems Engineering</h5>", "k1": "07 · About & contact", "k2": "Got an agent in mind? <span class=\"it\">Let’s talk.</span>", "k3": "The tablet tells you a bit more about me. On the desk: the folder is my CV, the envelope copies my email and the stamp takes you to LinkedIn.", "k4": "Systems Eng.", "k5": "Download CV", "k6": "MAIL · PE", "k7": "Lima, Peru · remote", "k8": "Click to copy", "k9": "let’s talk about agents that listen!", "k10": "Write me <span>→</span>", "f1": "Made in Lima, while rewatching Modern Family", "fab": "Chat with Nikkita", "mt": "<span class=\"mic-tip\">Talk to her</span>", "vb": "<button id=\"vbEnd\">Hang up</button>", "px": "bye ✕"};
 function setLang(l){
   LANG=l; try{localStorage.setItem('ns-lang',l)}catch(e){}
   document.documentElement.lang=l;
@@ -1751,7 +1753,7 @@ function setLang(l){
   document.querySelectorAll('[data-ph-en]').forEach(el=>{ if(el.dataset.phEs===undefined) el.dataset.phEs=el.placeholder; el.placeholder = l==='en'?el.dataset.phEn:el.dataset.phEs; });
   document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===l));
   setActive(active,true); emoRender(); if(!emoCard.classList.contains('playing')) emoStop(); if(termSeen) renderTerm(false); renderTools(); erTabsRender(); erShow(erI); renderChips();
-  if(cdlg.open) renderCase(); setCall(callState); if(window.gameRender) gameRender();
+  if(cdlg.open) renderCase(); setCall(callState); if(window.gameRender&&gdlg.open) gameRender();
   document.title = l==='en' ? 'Nicole Sebastiani — Conversational AI Designer' : 'Nicole Sebastiani — Conversational AI Designer';
 }
 document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>setLang(b.dataset.lang));
