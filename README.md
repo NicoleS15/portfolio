@@ -1,2 +1,2 @@
 # portfolio
-Portafolio de Nicole Sebastiani · Conversational AI esigner
+Portafolio de Nicole Sebastiani · Conversational AI designer
