@@ -107,6 +107,13 @@ section{padding:96px clamp(24px,6vw,96px);position:relative}
 .eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-soft);display:flex;align-items:center;gap:8px}
 h2{font-size:clamp(38px,5vw,72px);line-height:.95;letter-spacing:-.03em;font-weight:800;margin:14px 0 18px;max-width:900px}
 h2 em{font-style:normal;color:var(--wisteria)}
+.sec-head{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:start;border-top:2px solid var(--ink);padding-top:18px;margin-bottom:30px;max-width:1040px}
+.sec-num{font:600 13px var(--mono);border:1.5px solid currentColor;border-radius:99px;padding:5px 11px;margin-top:10px}
+.sec-head h2{margin:0 0 6px;font-size:clamp(34px,4.2vw,58px)}
+.sec-note{color:var(--ink-soft);font-size:17px;line-height:1.5;max-width:640px}
+.certs .sec-head{border-color:var(--floral)}.certs .sec-note{color:var(--peri)}
+.bots .sec-head{margin-bottom:6px}.bots .sec-head h2{font-size:clamp(30px,3.4vw,48px)}
+@media (max-width:980px){.bots .sec-head{margin:0 0 6px}.sec-head{gap:12px}.sec-num{margin-top:6px}}
 .sub{max-width:600px;color:var(--ink-soft);font-size:18px;line-height:1.5}
 
 /* sticker fresita: se despega de verdad (frente + reverso doblado) */
@@ -169,7 +176,7 @@ h2 em{font-style:normal;color:var(--wisteria)}
 .kpis b{display:block;font-size:20px;line-height:1.1}
 .kpis small{font-size:11.5px;line-height:1.25;color:var(--ink-soft);display:block;margin-top:2px}
 .dec{list-style:none;display:grid;gap:4px;font-size:14px;margin-bottom:12px}
-.dec li::before{content:"✦ ";color:var(--wisteria)}
+.dec li::before{content:"";display:inline-block;width:10px;height:3px;border-radius:2px;background:var(--wisteria);vertical-align:middle;margin:0 9px 2px 0}
 .listen-row{display:flex;flex-wrap:wrap;gap:6px;align-items:center;border-top:1px dashed var(--line);padding-top:12px;margin-bottom:10px}
 .lbl-s{font-size:11px;color:var(--ink-soft);width:100%}
 .voice-btn{display:inline-flex;align-items:center;gap:7px;padding:7px 12px;border-radius:99px;border:1.5px solid var(--ink);font-size:13px;font-weight:600;transition:.2s}
@@ -207,7 +214,7 @@ dialog#vdlg::backdrop{background:rgba(23,59,55,.55);backdrop-filter:blur(4px)}
 @keyframes caret{50%{opacity:0}}
 
 /* ---------- EXPERIENCE ---------- */
-.xp{display:grid;gap:0;margin-top:36px;border-top:2px solid var(--ink)}
+.xp{display:grid;gap:0;margin-top:8px;border-top:1px solid var(--line)}
 .xp-row{display:grid;grid-template-columns:160px 1fr 1.3fr;gap:24px;padding:24px 0;border-bottom:1px solid var(--line);transition:background .25s,padding .25s}
 .xp-row:hover{background:var(--lavender);padding-left:14px;padding-right:14px}
 .xp-row .when{font-family:var(--mono);font-size:12px;color:var(--ink-soft)}
@@ -273,6 +280,18 @@ dialog#vdlg::backdrop{background:rgba(23,59,55,.55);backdrop-filter:blur(4px)}
 /* nikkita sticker */
 .postit{left:8%;top:74%;width:150px;height:130px;background:#F6E27A;padding:16px 14px;font:600 22px/1.05 var(--hand);transform:rotate(-7deg);box-shadow:0 12px 18px -12px rgba(23,59,55,.5)}
 .postit:hover{transform:rotate(-2deg) translateY(-5px)}
+.contact{position:relative}
+.panda{position:absolute;left:max(44%,365px);top:2%;width:clamp(110px,15%,150px);padding:0;transform:rotate(-6deg);filter:drop-shadow(0 0 0 #fff) drop-shadow(2px 0 0 #fff) drop-shadow(-2px 0 0 #fff) drop-shadow(0 2px 0 #fff) drop-shadow(0 -2px 0 #fff) drop-shadow(0 8px 6px rgba(23,59,55,.25));z-index:6;cursor:grab;transition:transform .25s cubic-bezier(.2,1.4,.4,1)}
+.panda svg{display:block;width:100%;height:auto}
+.panda .pin{position:absolute;left:44%;top:-2%;width:15px;height:15px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#F0A3B0,#D33243 60%,#9c1f2d);box-shadow:3px 5px 4px rgba(23,59,55,.35);z-index:2;transition:.2s}
+.panda:hover{transform:rotate(-2deg) scale(1.05)}
+.panda.carry{position:fixed;z-index:80;pointer-events:none;transform:rotate(8deg) scale(1.15);filter:drop-shadow(0 0 0 #fff) drop-shadow(2px 0 0 #fff) drop-shadow(-2px 0 0 #fff) drop-shadow(0 2px 0 #fff) drop-shadow(0 -2px 0 #fff) drop-shadow(0 24px 16px rgba(23,59,55,.3));transition:none}
+.panda.carry .pin{opacity:0}
+.panda.stamp{animation:stampit .35s cubic-bezier(.2,1.6,.4,1)}
+@keyframes stampit{0%{transform:rotate(var(--r)) scale(1.25)}60%{transform:rotate(var(--r)) scale(.92)}100%{transform:rotate(var(--r)) scale(1)}}
+.contact.placing{cursor:copy}
+.contact.placing a,.contact.placing button:not(.panda){pointer-events:none}
+.desk.flow .panda{position:relative;left:auto;top:auto;order:5;width:130px}
 .desk-btn{position:absolute;right:2%;bottom:0}
 .desk.flow{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:34px 18px;height:auto;width:100%!important;transform:none!important;padding:34px 4px 10px}
 .desk.flow .obj,.desk.flow .desk-btn{position:relative;left:auto;top:auto;right:auto;bottom:auto}
@@ -303,7 +322,7 @@ dialog#vdlg::backdrop{background:rgba(23,59,55,.55);backdrop-filter:blur(4px)}
 .er-page .ch{display:inline-block;font:600 10px var(--mono);letter-spacing:.12em;color:var(--teal,#3B9890);color:#3B9890;margin-bottom:4px}
 .er-page p{font:400 15px/1.5 var(--display);color:var(--ink-soft);margin-bottom:8px}
 .er-page ul{list-style:none;font:500 14.5px/1.4 var(--display);display:grid;gap:7px}
-.er-page ul li::before{content:"✦ ";color:var(--wisteria)}
+.er-page ul li::before{content:"";display:inline-block;width:10px;height:3px;border-radius:2px;background:var(--wisteria);vertical-align:middle;margin:0 9px 2px 0}
 .er-photo{width:100%;aspect-ratio:1.15;object-fit:cover;object-position:50% 20%;border-radius:14px;margin-bottom:12px;display:block}
 .er-likes{display:grid;gap:8px;margin-top:6px}
 .er-likes span{display:flex;gap:10px;align-items:center;background:var(--floral);border-radius:12px;padding:10px 12px;font:600 14px var(--display)}
@@ -609,12 +628,12 @@ dialog#cdlg::backdrop{background:rgba(23,59,55,.55);backdrop-filter:blur(6px)}
   <div class="hero-txt">
   <div class="kicker mono">Nicole Sebastiani · Conversational AI Designer · Lima</div>
   <h1 data-i18n="h1">Diseño cómo<br><span class="strike">responde</span> <span class="hl">conversa</span><br>la IA.</h1>
-  <p class="lead" data-i18n="lead">Les doy voz, tono y límites a agentes de IA: qué sienten los usuarios, qué dice el agente y <b>cuándo le pasa la llamada a una persona</b>. Antes estuve del otro lado del teléfono, en soporte; por eso escucho primero.</p>
+  <p class="lead" data-i18n="lead">Diseño agentes de voz que resuelven lo que el cliente necesita y saben <b>cuándo pasarle la llamada a una persona</b>. Pasé años en soporte, así que sé cómo suena un cliente frustrado y qué lo tranquiliza.</p>
   <div class="hero-foot">
   <div class="stats">
     <div><b>5</b><span data-i18n="st1">demos de agentes de voz</span></div>
     <div><b>5</b><span data-i18n="st2">sectores</span></div>
-    <div><b class="inf">∞</b><span data-i18n="st3">pruebas antes de aprobar</span></div>
+    <div><b>3+</b><span data-i18n="st3">años atendiendo usuarios</span></div>
   </div>
   <div class="peel-slot" id="peelSlot">
     <a class="under" id="under" href="#contacto" aria-label="Abierta a nuevos retos. Escríbeme"><svg viewBox="0 0 150 150" aria-hidden="true">
@@ -627,12 +646,7 @@ dialog#cdlg::backdrop{background:rgba(23,59,55,.55);backdrop-filter:blur(6px)}
         <text x="75" y="84" text-anchor="middle" font-family="Instrument Serif,serif" font-style="italic" font-size="17" stroke="none" data-i18n="me2">encontraste!</text>
         <text x="75" y="101" text-anchor="middle" font-family="Geist Mono,monospace" font-size="8.5" font-weight="600" stroke="none" data-i18n="me3">→ ESCRÍBEME</text>
       </g></svg></a>
-    <div class="sticker" id="sticker" role="button" tabindex="0" aria-label="Despegar el sticker de fresa"><div class="front" id="stFront"><svg viewBox="0 0 100 112" aria-hidden="true"><path d="M50 26 C20 22 6 42 13 64 C20 86 38 104 50 106 C62 104 80 86 87 64 C94 42 80 22 50 26Z" fill="#D33243"/>
-<g fill="#F2D27A"><ellipse cx="30" cy="50" rx="2" ry="3"/><ellipse cx="70" cy="50" rx="2" ry="3"/><ellipse cx="22" cy="70" rx="2" ry="3"/><ellipse cx="78" cy="70" rx="2" ry="3"/><ellipse cx="38" cy="90" rx="2" ry="3"/><ellipse cx="62" cy="90" rx="2" ry="3"/><ellipse cx="50" cy="38" rx="2" ry="3"/><ellipse cx="50" cy="98" rx="2" ry="3"/></g>
-<path d="M50 28 C40 12 26 16 20 22 C33 25 42 28 50 28 C58 28 67 25 80 22 C74 16 60 12 50 28Z" fill="#A9BF53"/><path d="M50 28 C48 18 50 9 57 4" stroke="#718804" stroke-width="5" stroke-linecap="round" fill="none"/>
-<circle cx="39" cy="62" r="5" fill="#173B37"/><circle cx="61" cy="62" r="5" fill="#173B37"/><circle cx="40.8" cy="60.2" r="1.8" fill="#fff"/><circle cx="62.8" cy="60.2" r="1.8" fill="#fff"/>
-<path d="M44 73 Q50 79 56 73" stroke="#173B37" stroke-width="3.2" fill="none" stroke-linecap="round"/><ellipse cx="30" cy="72" rx="5" ry="3.5" fill="#F0A3B0"/><ellipse cx="70" cy="72" rx="5" ry="3.5" fill="#F0A3B0"/></svg></div><div class="back-wrap" id="stBackWrap"><div class="back" id="stBack"><svg viewBox="0 0 100 112" aria-hidden="true"><path d="M50 26 C20 22 6 42 13 64 C20 86 38 104 50 106 C62 104 80 86 87 64 C94 42 80 22 50 26Z" fill="#EFE8DD"/><path d="M50 28 C40 12 26 16 20 22 C33 25 42 28 50 28 C58 28 67 25 80 22 C74 16 60 12 50 28Z" fill="#E6DED1"/><path d="M50 28 C48 18 50 9 57 4" stroke="#E6DED1" stroke-width="5" stroke-linecap="round" fill="none"/></svg></div></div></div>
-    <span class="peel-hint"><span data-i18n="peel">despégame →</span></span>
+    <div class="sticker" id="sticker" role="button" tabindex="0" aria-label="Despegar el sticker"><div class="front" id="stFront"><svg aria-hidden="true" viewBox="0 0 100 112"><g stroke="#173B37" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><path d="M30 86 Q8 84 10 62 Q20 76 34 74 Z" fill="#A9BF53"/><path d="M12 66 l3 -4 2 5 3 -4 2 5" fill="none" stroke-width="1.8"/><ellipse cx="50" cy="80" rx="27" ry="25" fill="#A9BF53"/><path d="M38 64 Q50 60 62 64 Q66 82 60 100 Q50 104 40 100 Q34 82 38 64Z" fill="#E9F0C8"/><path d="M41 74 Q50 77 59 74 M40 82 Q50 85 60 82 M41 90 Q50 93 59 90" fill="none" stroke="#B9C77E" stroke-width="1.6"/><ellipse cx="36" cy="104" rx="9" ry="5" fill="#A9BF53"/><ellipse cx="64" cy="104" rx="9" ry="5" fill="#A9BF53"/><path d="M33 106 v-3 M37 107 v-3 M61 107 v-3 M65 106 v-3" fill="none" stroke-width="1.5"/><path d="M27 82 Q22 92 30 96" fill="none"/><path d="M73 82 Q78 92 70 96" fill="none"/><path d="M22 44 Q22 22 48 20 Q72 18 82 34 Q90 40 88 50 Q86 62 70 64 L34 64 Q22 60 22 44Z" fill="#A9BF53"/><path d="M30 26 l2 -6 4 4 3 -6 4 5 3 -6 4 5" fill="#8FA83F" stroke-width="1.8"/><path d="M32 58 Q54 66 84 54" fill="none"/><path d="M44 61 l2 4 2 -3.6 M70 58.6 l2 3.6 2 -4.4" fill="#fff" stroke-width="1.5"/></g><circle cx="40" cy="40" r="7.5" fill="#173B37"/><circle cx="62" cy="38" r="7.5" fill="#173B37"/><circle cx="42.5" cy="37" r="2.6" fill="#fff"/><circle cx="64.5" cy="35" r="2.6" fill="#fff"/><circle cx="38" cy="43" r="1.2" fill="#fff"/><circle cx="60" cy="41" r="1.2" fill="#fff"/><circle cx="76" cy="44" r="1.6" fill="#173B37"/><circle cx="82" cy="43" r="1.6" fill="#173B37"/><ellipse cx="32" cy="52" rx="5" ry="3" fill="#E07C8E" opacity=".75"/><ellipse cx="72" cy="51" rx="5" ry="3" fill="#E07C8E" opacity=".75"/><circle cx="30" cy="84" r="2.2" fill="#8FA83F"/><circle cx="68" cy="88" r="2" fill="#8FA83F"/><circle cx="26" cy="76" r="1.6" fill="#8FA83F"/></svg></div><div class="back-wrap" id="stBackWrap"><div class="back" id="stBack"><svg viewBox="0 0 100 112" aria-hidden="true"><g fill="#EFE8DD" stroke="#E2D8C8" stroke-width="1.5"><path d="M30 86 Q8 84 10 62 Q20 76 34 74 Z"/><ellipse cx="50" cy="80" rx="27" ry="25"/><ellipse cx="36" cy="104" rx="9" ry="5"/><ellipse cx="64" cy="104" rx="9" ry="5"/><path d="M22 44 Q22 22 48 20 Q72 18 82 34 Q90 40 88 50 Q86 62 70 64 L34 64 Q22 60 22 44Z"/></g></svg></div></div></div>
   </div>
   </div>
   </div>
@@ -650,10 +664,7 @@ dialog#cdlg::backdrop{background:rgba(23,59,55,.55);backdrop-filter:blur(6px)}
 <!-- =============== ROBOTS / CASOS =============== -->
 <section class="bots" id="casos">
   <div class="bots-stick">
-    <header>
-      <div class="eyebrow"><span class="star"></span> <span data-i18n="b1">02 · La familia de agentes</span></div>
-      <h2 data-i18n="b2">Cinco robots, <em>cinco rubros.</em></h2>
-    </header>
+    <header class="sec-head"><span class="sec-num">02</span><div><h2 data-i18n="s2t">Cinco robots, <em>cinco rubros.</em></h2><p class="sec-note" data-i18n="s2n">Cada uno es una demo de voz real. Elige uno y abre su caso.</p></div></header>
     <div class="track-wrap" id="trackWrap">
       <div class="ground"></div>
       <div class="track" id="track"></div>
@@ -665,9 +676,7 @@ dialog#cdlg::backdrop{background:rgba(23,59,55,.55);backdrop-filter:blur(6px)}
 
 <!-- =============== MÉTODO =============== -->
 <section id="metodo">
-  <div class="eyebrow"><span class="star"></span> <span data-i18n="m1">03 · Cómo trabajo</span></div>
-  <h2 data-i18n="m2">Mi método, <em>en modo terminal.</em></h2>
-  <p class="sub" data-i18n="m3">Seis pasos que repito en cada agente y, en la otra pestaña, lo que llevo a un equipo.</p>
+  <header class="sec-head"><span class="sec-num">03</span><div><h2 data-i18n="s3t">Mi método, <em>en modo terminal.</em></h2><p class="sec-note" data-i18n="s3n">Seis pasos que repito en cada agente. Cambia de pestaña para ver lo que aporto a un equipo.</p></div></header>
   <div class="term" role="region" aria-label="Método de diseño">
     <div class="term-bar"><i></i><i></i><i></i><div class="term-tabs" role="tablist"><button class="term-tab" role="tab" aria-selected="true">metodo.sh</button><button class="term-tab" role="tab" aria-selected="false" data-i18n="tab2">lo-que-aporto.md</button></div><span>nicole@ntt: ~/<span data-i18n="agentes">agentes</span></span></div>
     <div class="term-body">
@@ -681,28 +690,23 @@ dialog#cdlg::backdrop{background:rgba(23,59,55,.55);backdrop-filter:blur(6px)}
 
 <!-- =============== EXPERIENCIA =============== -->
 <section id="experiencia" style="background:var(--floral)">
-  <div class="eyebrow"><span class="star"></span> <span data-i18n="x1">04 · Recorrido</span></div>
-  <h2 data-i18n="x2">De resolver tickets <em>a diseñar a quien los resuelve.</em></h2>
+  <header class="sec-head"><span class="sec-num">04</span><div><h2 data-i18n="s4t">Contestaba llamadas. <em>Ahora diseño quién las contesta.</em></h2><p class="sec-note" data-i18n="s4n">Esos años en soporte son mi superpoder: sé qué necesita oír un cliente para quedarse tranquilo.</p></div></header>
   <div class="xp">
     <div class="xp-row"><div class="when"><span data-i18n="x3">2026 → hoy</span></div><h4>Conversational AI Designer<small>NTT DATA · Experience & Research</small></h4><p><span data-i18n="x4">Diseño y construyo demos de agentes de voz para telecom, banca, salud, energía y cobranza, en ElevenLabs y n8n. Paso los datos de cada cliente a reglas de diseño y hago UX research para e-commerce.</span></p></div>
     <div class="xp-row"><div class="when"><span data-i18n="x5">feb 2025 → oct 2025</span></div><h4>Tech Support Senior<small>Métrica Andina</small></h4><p><span data-i18n="x6">Detecté y prioricé puntos de dolor a partir de incidencias y feedback. Probé APIs con Postman, analicé datos con SQL y NoSQL, y documenté flujos en Miro.</span></p></div>
-    <div class="xp-row"><div class="when"><span data-i18n="x7">jun 2022 → feb 2025</span></div><h4><span data-i18n="x8">Especialista de Service Desk</span><small>Canvia</small></h4><p><span data-i18n="x9">Atendí a usuarios con empatía y escucha activa. Ahí aprendí que una conversación funciona cuando la persona se siente escuchada, no cuando el sistema responde rápido.</span></p></div>
+    <div class="xp-row"><div class="when"><span data-i18n="x7">jun 2022 → feb 2025</span></div><h4><span data-i18n="x8">Especialista de Service Desk</span><small>Canvia</small></h4><p><span data-i18n="x9">Resolví incidencias con empatía y escucha activa, automaticé tareas repetitivas y recogí feedback de los usuarios de forma continua.</span></p></div>
   </div>
 </section>
 
 <!-- =============== HERRAMIENTAS =============== -->
 <section class="tools" id="herramientas">
-  <div class="eyebrow"><span class="star"></span> <span data-i18n="tl-eb">05 · Caja de herramientas</span></div>
-  <h2 data-i18n="tl-h2">Mi teclado, <em>mis herramientas.</em></h2>
-  <p class="sub" data-i18n="tl-sub">Arriba, las que uso a diario. Presiona una tecla (o tu teclado de verdad).</p>
+  <header class="sec-head"><span class="sec-num">05</span><div><h2 data-i18n="s5t">Mi teclado, <em>mis herramientas.</em></h2><p class="sec-note" data-i18n="s5n">Las de colores las uso a diario. Presiona una tecla (o la de tu teclado) y te cuento para qué.</p></div></header>
   <div class="board"><div class="oled"><span class="led"></span><output id="kbOut" aria-live="polite"></output></div><div id="kb"></div></div>
 </section>
 
 <!-- =============== CERTIFICADOS =============== -->
 <section class="certs" id="certificados">
-  <div class="eyebrow"><span class="star" style="color:var(--aqua)"></span> <span data-i18n="c1">06 · Credenciales</span></div>
-  <h2 data-i18n="c2">Lo que estudié <em>(y lo que sigo estudiando).</em></h2>
-  <p class="sub"><span data-i18n="c3">Certificaciones y formación. Cada tarjeta lleva a su credencial.</span></p>
+  <header class="sec-head"><span class="sec-num">06</span><div><h2 data-i18n="s6t">Lo que estudié <em>(y lo que sigo estudiando).</em></h2><p class="sec-note" data-i18n="s6n">Certificaciones y formación. Cada tarjeta lleva a su credencial.</p></div></header>
   <div class="cert-grid">
     <a class="cert" style="--c:var(--aqua)" href="#" target="_blank" rel="noopener"><span class="arr">↗</span><div class="issuer"><i>O</i>OpenAI</div><h5>ChatGPT Expert — Core Knowledge</h5><time><span data-i18n="c4">AGO 2026</span></time></a>
     <a class="cert" style="--c:var(--wisteria)" href="#" target="_blank" rel="noopener"><span class="arr">↗</span><div class="issuer"><i>G</i>Google · Coursera</div><h5>Google UX Design Specialization</h5><time>2024</time></a>
@@ -715,9 +719,7 @@ dialog#cdlg::backdrop{background:rgba(23,59,55,.55);backdrop-filter:blur(6px)}
 <!-- =============== CONTACTO =============== -->
 <section class="contact" id="contacto">
   <div class="contact-head">
-    <div class="eyebrow"><span class="star"></span> <span data-i18n="k1">07 · Sobre mí y contacto</span></div>
-    <h2 data-i18n="k2">Hablemos, <span class="it">de verdad.</span></h2>
-    <p class="sub"><span data-i18n="k3">En la tablet te cuento un poco más de mí. En el escritorio: la carpeta es mi CV, el sobre copia mi correo y el sello te lleva a LinkedIn.</span></p>
+    <header class="sec-head"><span class="sec-num">07</span><div><h2 data-i18n="s7t">¿Tienes un agente en mente? <em>Hablemos.</em></h2><p class="sec-note" data-i18n="s7n">En la tablet te cuento más de mí. En el escritorio: CV, correo y LinkedIn, todo a un clic.</p></div></header>
   </div>
   <div class="contact-body">
     <div class="ereader" aria-label="Sobre mí, en una tablet">
@@ -746,6 +748,7 @@ dialog#cdlg::backdrop{background:rgba(23,59,55,.55);backdrop-filter:blur(6px)}
       <div class="obj bcard"><span class="tape"></span><b>Nicole Sebastiani</b><small>Conversational AI Designer</small><p><span data-i18n="k7">Lima, Perú · remoto</span></p></div>
       <button class="obj env" id="mail"><span class="seal">N</span><span class="addr">nicolesebastiani15@gmail.com</span><em class="lbl"><span data-i18n="k8">Clic para copiar</span></em></button>
       <div class="obj postit"><span data-i18n="k9">¡hablemos de agentes que escuchan!</span></div>
+      <button class="panda" id="panda" aria-label="Sticker de panda: haz clic para despegarlo y vuelve a hacer clic para pegarlo en otro lugar"><span class="pin"></span><svg aria-hidden="true" viewBox="0 0 120 124"><g stroke="#173B37" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><circle cx="30" cy="26" r="13" fill="#173B37"/><circle cx="90" cy="26" r="13" fill="#173B37"/><ellipse cx="60" cy="94" rx="34" ry="27" fill="#FFF8F1"/><ellipse cx="30" cy="112" rx="13" ry="9" fill="#173B37"/><ellipse cx="90" cy="112" rx="13" ry="9" fill="#173B37"/><path d="M30 86 Q22 100 36 104" fill="#173B37"/><path d="M90 86 Q98 100 84 104" fill="#173B37"/><ellipse cx="60" cy="50" rx="40" ry="34" fill="#FFF8F1"/><ellipse cx="44" cy="52" rx="10" ry="12" fill="#173B37" transform="rotate(-25 44 52)"/><ellipse cx="76" cy="52" rx="10" ry="12" fill="#173B37" transform="rotate(25 76 52)"/><path d="M54 66 Q60 71 66 66" fill="none"/><path d="M96 84 l14 -22" stroke="#718804" stroke-width="5"/><path d="M104 72 q10 -6 12 -16 q-10 2 -12 16z M100 78 q-10 -4 -14 -14 q10 0 14 14z" fill="#A9BF53" stroke-width="2.2"/></g><circle cx="45" cy="51" r="4.2" fill="#FFF8F1"/><circle cx="75" cy="51" r="4.2" fill="#FFF8F1"/><circle cx="46" cy="52" r="2.2" fill="#173B37"/><circle cx="76" cy="52" r="2.2" fill="#173B37"/><ellipse cx="60" cy="61" rx="5" ry="3.4" fill="#173B37"/><ellipse cx="34" cy="66" rx="6" ry="3.5" fill="#E07C8E" opacity=".8"/><ellipse cx="86" cy="66" rx="6" ry="3.5" fill="#E07C8E" opacity=".8"/></svg></button>
       <a class="btn desk-btn" href="mailto:nicolesebastiani15@gmail.com"><span data-i18n="k10">Escríbeme <span>→</span></span></a>
     </div></div>
   </div>
@@ -857,7 +860,7 @@ window.CASES = [
   decisions:[
     [{es:"Escuchar la urgencia en todo momento",en:"Listen for urgency at all times"},{es:"Si aparece una señal de riesgo, el agente suspende el trámite y pasa al triaje.",en:"If a risk signal appears, the agent pauses the request and moves to triage."},{es:"Una urgencia no puede esperar a que termine un trámite.",en:"An emergency can’t wait for a request to finish."}],
     [{es:"No diagnostica ni aconseja",en:"It doesn’t diagnose or advise"},{es:"Orienta y deriva a quien corresponda.",en:"It guides and refers to the right person."},{es:"El criterio médico no se delega a un agente.",en:"Medical judgement isn’t delegated to an agent."}],
-    [{es:"De pantalla a voz",en:"From screen to voice"},{es:"En lugar de un calendario, ofrece dos o tres horarios.",en:"Instead of a calendar, it offers two or three time slots."},{es:"Por voz, una lista larga satura la memoria y alarga la llamada.",en:"By voice, a long list overloads memory and stretches the call."}],
+    [{es:"Pensado para escucharse",en:"Built to be heard"},{es:"En lugar de un calendario, ofrece dos o tres horarios.",en:"Instead of a calendar, it offers two or three time slots."},{es:"Por voz, una lista larga satura la memoria y alarga la llamada.",en:"By voice, a long list overloads memory and stretches the call."}],
     [{es:"Confirmar antes de cerrar",en:"Confirm before closing"},{es:"Repite especialidad, día, hora y sede.",en:"It repeats specialty, day, time and location."},{es:"Un error en la cita obliga a volver a llamar.",en:"A booking mistake means calling back."}]
   ],
   metrics:[
@@ -884,7 +887,7 @@ window.CASES = [
   topic:{es:"Interrupciones de servicio",en:"Service outages"},
   sector:{es:"Energía",en:"Energy"}, year:"2026",
   title:{es:"Agente de voz para interrupciones de servicio",en:"Voice agent for service outages"},
-  short:{es:"De una demo a un piloto, recortando alcance con criterio.",en:"From a demo to a pilot, cutting scope with judgement."},
+  short:{es:"Una demo que pasó a piloto, con el alcance bien recortado.",en:"A demo that became a pilot, with a well-trimmed scope."},
   line:{es:"«Diseñar bien también es decidir qué no integrar todavía.»",en:"“Good design is also deciding what not to integrate yet.”"},
   lead:{es:"Un agente que atiende en lenguaje natural llamadas por cortes de energía: identifica al cliente, consulta si ya existe un reporte, registra el caso y deriva a una persona cuando hay riesgo.",
         en:"A voice agent that handles power-outage calls in natural language: it identifies the customer, checks for an existing report, logs the case and hands over to a person when there is risk."},
@@ -926,13 +929,13 @@ window.CASES = [
   sector:{es:"Cobranza",en:"Collections"}, year:"2026",
   title:{es:"Agente de voz para cobranza",en:"Voice agent for collections"},
   short:{es:"Negociar una deuda sin presionar.",en:"Negotiating a debt without pressure."},
-  line:{es:"«El reto no es cobrar, sino lograr un acuerdo que la persona pueda cumplir.»",en:"“The challenge isn’t collecting, it’s reaching an agreement the person can keep.”"},
+  line:{es:"«La meta es un acuerdo que la persona sí pueda cumplir.»",en:"“The goal is an agreement the person can actually keep.”"},
   lead:{es:"Un agente que negocia el pago de una deuda de forma escalonada y registra el acuerdo, sin presionar al cliente.",
         en:"A voice agent that negotiates debt repayment in installments and records the agreement, firm but never pressuring."},
   role:{es:"Diseño conversacional y UX, y construcción del demo",en:"Conversational design and UX, and demo build"},
   stats:[["4 → 1",{es:"Etapas de cobranza en un solo flujo",en:"Collection stages in a single flow"}],["3",{es:"Ofertas escalonadas: hoy, cuotas o descuento",en:"Stepped offers: today, instalments or discount"}],["0",{es:"Ofertas inventadas por el agente",en:"Offers made up by the agent"}],["En vivo",{es:"Registro del acuerdo durante la llamada",en:"Agreement recorded during the call"}]],
-  challenge:{es:"En una llamada de cobranza, el cliente suele llegar a la defensiva. El reto no es cobrar, sino lograr un acuerdo que la persona pueda cumplir.",
-             en:"In a collections call, the customer is usually on the defensive. The challenge isn’t collecting, it’s reaching an agreement the person can keep."},
+  challenge:{es:"En una llamada de cobranza, el cliente suele llegar a la defensiva. Por eso el agente busca un acuerdo que la persona sí pueda cumplir.",
+             en:"In a collections call, the customer is usually on the defensive. So the agent looks for an agreement the person can actually keep."},
   videos:[["pago-1.mp4","pago-1-poster.jpg"]],
   decisions:[
     [{es:"Un solo flujo para todas las etapas",en:"One flow for every stage"},{es:"Solo cambian la deuda que presenta y las ofertas que puede hacer.",en:"Only the debt presented and the available offers change."},{es:"Un mismo comportamiento es más fácil de mantener, probar y mejorar.",en:"One behaviour is easier to maintain, test and improve."}],
@@ -1443,7 +1446,7 @@ function renderTerm(animate){
     cmd.textContent=L('nikkita --metodo --verbose','nikkita --method --verbose'); cmt.textContent=L('# cargando 6 pasos…','# loading 6 steps…');
     stepsEl.className=''; stepsEl.innerHTML=STEPS.map((s,i)=>`<div class="step"><b>[${i+1}]</b><div><strong>${T(s[0])}</strong><p>${T(s[1])}</p></div></div>`).join('');
   } else {
-    cmd.textContent=L('cat lo-que-aporto.md','cat what-i-bring.md'); cmt.textContent=L('# del research a la llamada en producción: diseño todo y también lo construyo','# from research to the live call: I design it all and build it too');
+    cmd.textContent=L('cat lo-que-aporto.md','cat what-i-bring.md'); cmt.textContent=L('# diseño el agente completo y también lo construyo','# I design the whole agent and build it too');
     stepsEl.className='aporto'; stepsEl.innerHTML=APORTO.map((g,i)=>`<div class="step ap ap${i}"><div><strong>## ${T(g[0])}</strong><ul>${g[1].map(x=>`<li>${T(x)}</li>`).join('')}</ul></div></div>`).join('');
   }
   const items=[...stepsEl.children]; if(animate===false){ items.forEach(s=>s.classList.add('in')); return }
@@ -1463,29 +1466,29 @@ function halfPlane(c,keepLess){ // recorta el rectángulo con la recta x+y=c (Su
     if(ia) out.push(a);
     if(ia!==ib){ const t=(c-a[0]-a[1])/((b[0]-a[0])+(b[1]-a[1])); out.push([a[0]+(b[0]-a[0])*t, a[1]+(b[1]-a[1])*t]); } }
   return out.length ? 'polygon('+out.map(q=>q[0].toFixed(1)+'px '+q[1].toFixed(1)+'px').join(',')+')' : 'polygon(0 0,0 0,0 0)'; }
-let peelP=0, peelT=0, peelRaf;
+let peelP=0, peelT=0, peelRaf, peeling=false;
 function renderPeel(){ const c=MAXP-peelP; stF.style.clipPath=halfPlane(c,true); stB.style.clipPath=halfPlane(c,false);
-  stBW.style.transform=`matrix(0,-1,-1,0,${c},${c})`; under.style.opacity=Math.min(1,Math.max(0,(peelP-100)/70)); }
+  stBW.style.transform=`matrix(0,-1,-1,0,${c},${c})`; under.style.opacity= peeling ? 1 : Math.min(1,Math.max(0,(peelP-100)/70)); }
 function tweenPeel(){ peelP+=(peelT-peelP)*.22; renderPeel(); if(Math.abs(peelT-peelP)>.4) peelRaf=requestAnimationFrame(tweenPeel); else {peelP=peelT;renderPeel()} }
 function peelTo(v){ peelT=v; cancelAnimationFrame(peelRaf); tweenPeel(); }
 renderPeel();
 let sx,sy,drag=false;
-st.addEventListener('pointerenter',()=>{ if(!drag && !st.classList.contains('gone')) peelTo(92) });
-st.addEventListener('pointerleave',()=>{ if(!drag && !st.classList.contains('gone')) peelTo(0) });
+st.addEventListener('pointerenter',()=>{ if(!drag && !peeling) peelTo(92) });
+st.addEventListener('pointerleave',()=>{ if(!drag && !peeling) peelTo(0) });
 st.addEventListener('pointerdown',e=>{drag=true;sx=e.clientX;sy=e.clientY;st.classList.add('dragging');st.setPointerCapture(e.pointerId);cancelAnimationFrame(peelRaf)});
 st.addEventListener('pointermove',e=>{ if(!drag) return; const d=Math.hypot(e.clientX-sx,e.clientY-sy); peelP=peelT=Math.min(MAXP*.8,92+d*1.2); renderPeel(); if(d>110) peel(); });
 st.addEventListener('pointerup',()=>{ drag=false; st.classList.remove('dragging'); if(!st.classList.contains('gone')) peelTo(peelP>150?MAXP:0), peelP>150&&peel() });
 st.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();peel()}});
 let clicks=0; st.addEventListener('click',()=>{ if(++clicks>=2) peel() });
-function peel(){ if(st.classList.contains('gone')) return; drag=false; st.classList.remove('dragging'); peelT=MAXP*.7; cancelAnimationFrame(peelRaf);
+function peel(){ if(st.classList.contains('gone')||peeling) return; peeling=true; drag=false; st.classList.remove('dragging'); peelT=MAXP*.7; cancelAnimationFrame(peelRaf);
   (function out(){ peelP+=(peelT-peelP)*.3; renderPeel(); if(peelT-peelP>2) requestAnimationFrame(out); else { st.classList.add('gone'); under.style.opacity=1; peelSlot.classList.add('peeled'); } })(); }
 
 /* ===================== TABLET (sobre mí) ===================== */
 const PHOTO='photo.jpg';
 const ER=[
  [{es:'Hola',en:'Hi'},{es:`<img class="er-photo" src="${PHOTO}" alt="Nicole Sebastiani"><h4>Hola, soy <em>Nicole.</em></h4><p>Conversational AI Designer en NTT DATA, desde Lima.</p>`,en:`<img class="er-photo" src="${PHOTO}" alt="Nicole Sebastiani"><h4>Hi, I’m <em>Nicole.</em></h4><p>Conversational AI Designer at NTT DATA, based in Lima.</p>`}],
- [{es:'Origen',en:'Origin'},{es:`<span class="ch">EL ORIGEN</span><h4>Empecé del otro lado <em>del teléfono.</em></h4><p>Años en soporte, atendiendo a personas frustradas. Ahí aprendí que una conversación funciona cuando el usuario se siente escuchado, no cuando el sistema responde rápido.</p>`,en:`<span class="ch">ORIGIN</span><h4>I started on the other end <em>of the line.</em></h4><p>Years in support, helping frustrated people. That taught me a conversation works when users feel heard, not when the system answers fast.</p>`}],
- [{es:'Ingeniera',en:'Engineer'},{es:`<span class="ch">LA INGENIERA</span><h4>Ingeniera de Sistemas <em>que diseña.</em></h4><p>Estudié Ingeniería de Sistemas Computacionales y después UX/UI. Por eso no solo diseño el agente: lo construyo, lo conecto y lo pruebo en llamadas hasta aprobarlo.</p>`,en:`<span class="ch">THE ENGINEER</span><h4>A Systems Engineer <em>who designs.</em></h4><p>I studied Computer Systems Engineering and then UX/UI. That’s why I don’t just design the agent: I build it, connect it and test it in calls until it’s ready.</p>`}],
+ [{es:'Origen',en:'Origin'},{es:`<span class="ch">EL ORIGEN</span><h4>Empecé del otro lado <em>del teléfono.</em></h4><p>Pasé años en soporte atendiendo a personas frustradas. Ahí entendí que lo que más calma a alguien es sentirse escuchado.</p>`,en:`<span class="ch">ORIGIN</span><h4>I started on the other end <em>of the line.</em></h4><p>I spent years in support helping frustrated people. That’s where I learned that what calms someone down most is feeling heard.</p>`}],
+ [{es:'Ingeniera',en:'Engineer'},{es:`<span class="ch">LA INGENIERA</span><h4>Ingeniera de Sistemas <em>que diseña.</em></h4><p>Estudié Ingeniería de Sistemas Computacionales y después UX/UI. Diseño el agente, lo construyo, lo conecto y lo pruebo en llamadas reales hasta que funciona.</p>`,en:`<span class="ch">THE ENGINEER</span><h4>A Systems Engineer <em>who designs.</em></h4><p>I studied Computer Systems Engineering and then UX/UI. I design the agent, build it, connect it and test it in real calls until it works.</p>`}],
  [{es:'Me encanta',en:'I love'},{es:`<span class="ch">FUERA DEL TRABAJO</span><h4>Lo que <em>me encanta.</em></h4><div class="er-likes"><span><b>📚</b>Novelas de romance</span><span><b>🐉</b>Novelas de fantasía</span><span><b>📺</b>Series tailandesas</span><span><b>🦸‍♀️</b>Marvel</span></div>`,en:`<span class="ch">OUTSIDE WORK</span><h4>What <em>I love.</em></h4><div class="er-likes"><span><b>📚</b>Romance novels</span><span><b>🐉</b>Fantasy novels</span><span><b>📺</b>Thai series</span><span><b>🦸‍♀️</b>Marvel</span></div>`}],
 ];
 let erI=0;
@@ -1559,6 +1562,25 @@ addEventListener('keydown',e=>{ if(!kbVisible||e.metaKey||e.ctrlKey||e.altKey||/
   const nx=order.find(i=>i>kbSel); pressKey(nx??order[0]); });
 renderTools();
 
+
+/* ===================== PANDA: despegar y volver a pegar ===================== */
+(()=>{const pd=document.getElementById('panda'), sec=document.getElementById('contacto'); let carrying=false, justPicked=false;
+ const follow=e=>{ if(!carrying) return; const w=pd.offsetWidth; pd.style.left=(e.clientX-w/2)+'px'; pd.style.top=(e.clientY-w*0.45)+'px'; };
+ pd.addEventListener('click',e=>{ if(carrying) return; e.preventDefault(); e.stopPropagation();
+   const r=pd.getBoundingClientRect(); carrying=true; justPicked=true; document.body.appendChild(pd); pd.classList.remove('stamp'); pd.classList.add('carry');
+   pd.style.left=r.left+'px'; pd.style.top=r.top+'px'; pd.style.right='auto'; sec.classList.add('placing'); setTimeout(()=>justPicked=false,50); });
+ addEventListener('pointermove',follow,{passive:true});
+ addEventListener('click',e=>{ if(!carrying||justPicked) return; e.preventDefault(); e.stopPropagation();
+   const sr=sec.getBoundingClientRect(), w=pd.offsetWidth;
+   const inside=e.clientX>=sr.left&&e.clientX<=sr.right&&e.clientY>=sr.top&&e.clientY<=sr.bottom;
+   let x=e.clientX, y=e.clientY; if(!inside){ x=Math.min(Math.max(x,sr.left+w/2),sr.right-w/2); y=Math.min(Math.max(y,sr.top+w/2),sr.bottom-w/2); }
+   const rot=(Math.random()*24-12).toFixed(1);
+   sec.appendChild(pd); pd.classList.remove('carry'); carrying=false; sec.classList.remove('placing');
+   pd.style.left=(x-sr.left-w/2)+'px'; pd.style.top=(y-sr.top-w*0.45)+'px'; pd.style.setProperty('--r',rot+'deg'); pd.style.transform=`rotate(${rot}deg)`;
+   void pd.offsetWidth; pd.classList.add('stamp'); },true);
+ addEventListener('keydown',e=>{ if(e.key==='Escape'&&carrying){ const r=pd.getBoundingClientRect(); const sr=sec.getBoundingClientRect(); sec.appendChild(pd); pd.classList.remove('carry'); carrying=false; sec.classList.remove('placing'); pd.style.left=(r.left-sr.left)+'px'; pd.style.top=(r.top-sr.top)+'px'; } });
+})();
+
 /* ===================== CONTACTO ===================== */
 const toast=document.getElementById('toast');
 function showToast(t){toast.textContent=t;toast.classList.add('show');setTimeout(()=>toast.classList.remove('show'),1800)}
@@ -1573,7 +1595,7 @@ function typing(ms){return new Promise(r=>{const t=document.createElement('div')
 async function say(list){for(const m of list){await typing(Math.min(1300,350+m.length*9));add(m)}}
 const go=id=>{document.getElementById(id).scrollIntoView({behavior:'smooth'}); };
 const REPLIES={
-  quien:{q:{es:'¿Quién es Nicole?',en:'Who is Nicole?'},a:{es:['Diseñadora conversacional en NTT DATA','Les da tono, emociones y límites a agentes de voz, y los construye en ElevenLabs + n8n.'],en:['A conversational designer at NTT DATA','She gives voice agents a tone, emotions and limits, and builds them in ElevenLabs + n8n.']},to:'inicio'},
+  quien:{q:{es:'¿Quién es Nicole?',en:'Who is Nicole?'},a:{es:['Diseñadora conversacional en NTT DATA','Diseña y construye agentes de voz en ElevenLabs y n8n para banca, salud, energía, telecom y cobranza.'],en:['A conversational designer at NTT DATA','She designs and builds voice agents in ElevenLabs and n8n for banking, healthcare, energy, telecom and collections.']},to:'inicio'},
   robots:{q:{es:'Muéstrame sus agentes',en:'Show me her agents'},a:{es:['Tengo 5 primos robots, uno por rubro 🤖','Elige uno y abre su caso completo'],en:['I have 5 robot cousins, one per industry 🤖','Pick one and open its full case']},to:'casos'},
   voz:{q:{es:'🎙 Quiero hablarte por voz',en:'🎙 I want to talk by voice'},a:{es:['¡Sí! Activa tu micrófono y salgo a la pantalla 🏃‍♀️'],en:['Yes! Turn on your mic and I’ll pop onto the screen 🏃‍♀️']},call:true},
   metodo:{q:{es:'¿Cómo trabaja?',en:'How does she work?'},a:{es:['Seis pasos, y los límites van primero.','Lo puse en modo terminal porque somos un poco nerds.'],en:['Six steps, and limits come first.','I put it in terminal mode because we’re a bit nerdy.']},to:'metodo'},
@@ -1601,7 +1623,7 @@ document.getElementById('compose').addEventListener('submit',e=>{e.preventDefaul
 
 
 /* ===================== CAMBIO DE IDIOMA (ES / EN) ===================== */
-const EN_STATIC={"h1": "I design how<br>AI <span class=\"strike\">answers</span><br><span class=\"hl\">talks.</span>", "lead": "I give AI agents a voice, a tone and limits: what users feel, what the agent says and <b>when it hands the call to a person</b>. I used to be on the other end of the phone, in support; that’s why I listen first.", "st1": "voice-agent demos", "st2": "sectors", "st3": "test calls before sign-off", "ring": "OPEN TO NEW CHALLENGES · CONVERSATIONAL DESIGN · VOICE UX ·", "me1": "You", "me2": "found me!", "me3": "→ WRITE ME", "peel": "peel me →", "emo1": "emotion simulator · real audio", "emo2": "How does the customer arrive?", "emo3": "Real lines from my telco, energy and healthcare agents.", "b1": "02 · The agent family", "b2": "Five robots, <em>five industries.</em>", "b3": "· keep scrolling →", "m1": "03 · How I work", "m2": "My method, <em>in terminal mode.</em>", "m3": "Six steps I repeat for every agent, and in the other tab, what I bring to a team.", "tab2": "what-i-bring.md", "agentes": "agents", "x1": "04 · Journey", "x2": "From solving tickets <em>to designing who solves them.</em>", "x3": "2026 → now", "x4": "I design and build voice-agent demos for telecom, banking, healthcare, energy and collections, in ElevenLabs and n8n. I turn each client’s data into design rules and do UX research for e-commerce.", "x5": "Feb 2025 → Oct 2025", "x6": "Identified and prioritised pain points through incident analysis and feedback. API testing with Postman, analysis with SQL/NoSQL, and flows documented in Miro.", "x7": "Jun 2022 → Feb 2025", "x8": "Service Desk Specialist", "x9": "Direct support with empathy and active listening. That’s where I learned a conversation works when people feel heard, not when the system answers fast.", "tl-eb": "05 · Toolbox", "tl-h2": "My keyboard, <em>my tools.</em>", "tl-sub": "Top row: the ones I use daily. Press a key (or your real keyboard).", "c1": "06 · Credentials", "c2": "What I studied <em>(and keep studying).</em>", "c3": "Certifications and education. Each card links to its credential.", "c4": "AUG 2026", "c5": "<h5>Computer Systems Engineering</h5>", "k1": "07 · About & contact", "k2": "Let’s talk, <span class=\"it\">for real.</span>", "k3": "The tablet tells you a bit more about me. On the desk: the folder is my CV, the envelope copies my email and the stamp takes you to LinkedIn.", "k4": "Systems Eng.", "k5": "Download CV", "k6": "MAIL · PE", "k7": "Lima, Peru · remote", "k8": "Click to copy", "k9": "let’s talk about agents that listen!", "k10": "Write me <span>→</span>", "f1": "Made in Lima, while rewatching Modern Family", "fab": "Chat with Nikkita", "mt": "<span class=\"mic-tip\">Talk to her</span>", "vb": "<button id=\"vbEnd\">Hang up</button>", "px": "bye ✕"};
+const EN_STATIC={"s2t":"Five robots, <em>five industries.</em>","s2n":"Each one is a real voice demo. Pick one and open its case.","s3t":"My method, <em>in terminal mode.</em>","s3n":"Six steps I repeat for every agent. Switch tabs to see what I bring to a team.","s4t":"I used to answer the calls. <em>Now I design who answers them.</em>","s4n":"Those years in support are my superpower: I know what a customer needs to hear to feel at ease.","s5t":"My keyboard, <em>my tools.</em>","s5n":"The colorful ones I use daily. Press a key (or one on your keyboard) and I’ll tell you what for.","s6t":"What I studied <em>(and keep studying).</em>","s6n":"Certifications and education. Each card links to its credential.","s7t":"Got an agent in mind? <em>Let’s talk.</em>","s7n":"The tablet tells you more about me. The desk has my CV, email and LinkedIn, one click away.","h1": "I design how<br>AI <span class=\"strike\">answers</span><br><span class=\"hl\">talks.</span>", "lead": "I design voice agents that solve what customers need and know <b>when to hand the call to a person</b>. I spent years in support, so I know what a frustrated customer sounds like and what calms them down.", "st1": "voice-agent demos", "st2": "sectors", "st3": "years supporting users", "ring": "OPEN TO NEW CHALLENGES · CONVERSATIONAL DESIGN · VOICE UX ·", "me1": "You", "me2": "found me!", "me3": "→ WRITE ME", "peel": "peel me →", "emo1": "emotion simulator · real audio", "emo2": "How does the customer arrive?", "emo3": "Real lines from my telco, energy and healthcare agents.", "b1": "02 · The agent family", "b2": "Five robots, <em>five industries.</em>", "b3": "· keep scrolling →", "m1": "03 · How I work", "m2": "My method, <em>in terminal mode.</em>", "m3": "Six steps I repeat for every agent, and in the other tab, what I bring to a team.", "tab2": "what-i-bring.md", "agentes": "agents", "x1": "04 · Journey", "x2": "My path <em>started on the support line.</em>", "x3": "2026 → now", "x4": "I design and build voice-agent demos for telecom, banking, healthcare, energy and collections, in ElevenLabs and n8n. I turn each client’s data into design rules and do UX research for e-commerce.", "x5": "Feb 2025 → Oct 2025", "x6": "Identified and prioritised pain points through incident analysis and feedback. API testing with Postman, analysis with SQL/NoSQL, and flows documented in Miro.", "x7": "Jun 2022 → Feb 2025", "x8": "Service Desk Specialist", "x9": "Resolved incidents with empathy and active listening, automated repetitive tasks and gathered user feedback continuously.", "tl-eb": "05 · Toolbox", "tl-h2": "My keyboard, <em>my tools.</em>", "tl-sub": "Top row: the ones I use daily. Press a key (or your real keyboard).", "c1": "06 · Credentials", "c2": "What I studied <em>(and keep studying).</em>", "c3": "Certifications and education. Each card links to its credential.", "c4": "AUG 2026", "c5": "<h5>Computer Systems Engineering</h5>", "k1": "07 · About & contact", "k2": "Got an agent in mind? <span class=\"it\">Let’s talk.</span>", "k3": "The tablet tells you a bit more about me. On the desk: the folder is my CV, the envelope copies my email and the stamp takes you to LinkedIn.", "k4": "Systems Eng.", "k5": "Download CV", "k6": "MAIL · PE", "k7": "Lima, Peru · remote", "k8": "Click to copy", "k9": "let’s talk about agents that listen!", "k10": "Write me <span>→</span>", "f1": "Made in Lima, while rewatching Modern Family", "fab": "Chat with Nikkita", "mt": "<span class=\"mic-tip\">Talk to her</span>", "vb": "<button id=\"vbEnd\">Hang up</button>", "px": "bye ✕"};
 function setLang(l){
   LANG=l; try{localStorage.setItem('ns-lang',l)}catch(e){}
   document.documentElement.lang=l;
