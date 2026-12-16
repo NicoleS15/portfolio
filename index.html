@@ -145,7 +145,7 @@ dialog#gdlg::backdrop{background:rgba(23,59,55,.6);backdrop-filter:blur(6px)}
 /* sticker fresita: se despega de verdad (frente + reverso doblado) */
 .hero-foot{display:flex;align-items:flex-end;justify-content:space-between;gap:20px 32px;flex-wrap:wrap;margin-top:34px}
 .hero-foot .stats{margin-top:0}
-.peel-slot{position:relative;width:180px;height:150px;flex:none;margin-left:auto}
+.peel-slot{position:relative;width:250px;height:170px;flex:none;margin-left:auto}
 .under{position:absolute;inset:0;opacity:0;transition:opacity .2s,transform .25s;display:block;color:#D33243;text-decoration:none;transform:rotate(-10deg);padding:0;cursor:pointer;border-radius:50%}
 .under:hover{transform:rotate(-4deg) scale(1.06)}
 .peel-slot:not(.peeled) .under{pointer-events:none}
@@ -153,8 +153,8 @@ dialog#gdlg::backdrop{background:rgba(23,59,55,.6);backdrop-filter:blur(6px)}
 @keyframes wiggle2{0%,90%,100%{transform:rotate(-10deg)}93%{transform:rotate(-4deg)}96%{transform:rotate(-14deg)}}
 .under svg{width:100%;height:100%;overflow:visible;mix-blend-mode:multiply}
 .under:hover{color:var(--ink)}
-.sticker{position:absolute;left:0;top:18px;width:180px;height:103px;cursor:grab;touch-action:none;user-select:none;transform:rotate(-5deg)}
-.sticker .front,.sticker .back-wrap,.sticker .back{position:absolute;left:0;top:0;width:180px;height:103px}
+.sticker{position:absolute;left:0;top:12px;width:230px;height:132px;cursor:grab;touch-action:none;user-select:none;transform:rotate(-5deg)}
+.sticker .front,.sticker .back-wrap,.sticker .back{position:absolute;left:0;top:0;width:230px;height:132px}
 .sticker .front{filter:drop-shadow(0 2px 1.5px rgba(23,59,55,.28))}\n.sticker .front img,.sticker .back img{width:100%;height:100%;display:block;object-fit:contain;pointer-events:none}\n.sticker .back img{filter:brightness(1.16) sepia(.2);opacity:.72}
 .sticker .back-wrap{transform-origin:0 0;filter:drop-shadow(-4px 6px 5px rgba(23,59,55,.3));pointer-events:none}
 .sticker svg{width:100%;height:100%;display:block}
@@ -1498,7 +1498,7 @@ new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){termSeen=tr
 /* ===================== STICKER QUE SE DESPEGA ===================== */
 const st=document.getElementById('sticker'), peelSlot=document.getElementById('peelSlot'), under=document.getElementById('under');
 const stF=document.getElementById('stFront'), stB=document.getElementById('stBack'), stBW=document.getElementById('stBackWrap');
-const SW=130, SH=146, MAXP=SW+SH;
+const SW=230, SH=132, MAXP=SW+SH;
 function halfPlane(c,keepLess){ // recorta el rectángulo con la recta x+y=c (Sutherland–Hodgman)
   const pts=[[0,0],[SW,0],[SW,SH],[0,SH]], ins=q=>keepLess ? q[0]+q[1]<=c : q[0]+q[1]>=c, out=[];
   for(let k=0;k<4;k++){ const a=pts[k], b=pts[(k+1)%4], ia=ins(a), ib=ins(b);
