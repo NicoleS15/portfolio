@@ -145,7 +145,7 @@ dialog#gdlg::backdrop{background:rgba(23,59,55,.6);backdrop-filter:blur(6px)}
 /* sticker fresita: se despega de verdad (frente + reverso doblado) */
 .hero-foot{display:flex;align-items:flex-end;justify-content:space-between;gap:20px 32px;flex-wrap:wrap;margin-top:34px}
 .hero-foot .stats{margin-top:0}
-.peel-slot{position:relative;width:150px;height:150px;flex:none;margin-left:auto}
+.peel-slot{position:relative;width:180px;height:150px;flex:none;margin-left:auto}
 .under{position:absolute;inset:0;opacity:0;transition:opacity .2s,transform .25s;display:block;color:#D33243;text-decoration:none;transform:rotate(-10deg);padding:0;cursor:pointer;border-radius:50%}
 .under:hover{transform:rotate(-4deg) scale(1.06)}
 .peel-slot:not(.peeled) .under{pointer-events:none}
@@ -153,9 +153,9 @@ dialog#gdlg::backdrop{background:rgba(23,59,55,.6);backdrop-filter:blur(6px)}
 @keyframes wiggle2{0%,90%,100%{transform:rotate(-10deg)}93%{transform:rotate(-4deg)}96%{transform:rotate(-14deg)}}
 .under svg{width:100%;height:100%;overflow:visible;mix-blend-mode:multiply}
 .under:hover{color:var(--ink)}
-.sticker{position:absolute;left:10px;top:4px;width:130px;height:146px;cursor:grab;touch-action:none;user-select:none;transform:rotate(-8deg)}
-.sticker .front,.sticker .back-wrap,.sticker .back{position:absolute;left:0;top:0;width:130px;height:146px}
-.sticker .front{filter:drop-shadow(0 2px 1.5px rgba(23,59,55,.28))}
+.sticker{position:absolute;left:0;top:18px;width:180px;height:103px;cursor:grab;touch-action:none;user-select:none;transform:rotate(-5deg)}
+.sticker .front,.sticker .back-wrap,.sticker .back{position:absolute;left:0;top:0;width:180px;height:103px}
+.sticker .front{filter:drop-shadow(0 2px 1.5px rgba(23,59,55,.28))}\n.sticker .front img,.sticker .back img{width:100%;height:100%;display:block;object-fit:contain;pointer-events:none}\n.sticker .back img{filter:brightness(1.16) sepia(.2);opacity:.72}
 .sticker .back-wrap{transform-origin:0 0;filter:drop-shadow(-4px 6px 5px rgba(23,59,55,.3));pointer-events:none}
 .sticker svg{width:100%;height:100%;display:block}
 .sticker.dragging{cursor:grabbing}
@@ -682,7 +682,7 @@ dialog#cdlg::backdrop{background:rgba(23,59,55,.55);backdrop-filter:blur(6px)}
         <text x="75" y="84" text-anchor="middle" font-family="Instrument Serif,serif" font-style="italic" font-size="17" stroke="none" data-i18n="me2">un rato?</text>
         <text x="75" y="101" text-anchor="middle" font-family="Geist Mono,monospace" font-size="8.5" font-weight="600" stroke="none" data-i18n="me3">▶ JUGAR</text>
       </g></svg></button>
-    <div class="sticker" id="sticker" role="button" tabindex="0" aria-label="Despegar el sticker"><div class="front" id="stFront"><img src="assets/img/nikkita-croco.svg" alt="Nikkita, la mascota cocodrilo" draggable="false" style="width:100%;height:100%;display:block;object-fit:contain"></div><div class="back-wrap" id="stBackWrap"><div class="back" id="stBack"><svg viewBox="0 0 100 112" aria-hidden="true"><g fill="#EFE8DD" stroke="#E2D8C8" stroke-width="1.5"><path d="M30 86 Q8 84 10 62 Q20 76 34 74 Z"/><ellipse cx="50" cy="80" rx="27" ry="25"/><ellipse cx="36" cy="104" rx="9" ry="5"/><ellipse cx="64" cy="104" rx="9" ry="5"/><path d="M22 44 Q22 22 48 20 Q72 18 82 34 Q90 40 88 50 Q86 62 70 64 L34 64 Q22 60 22 44Z"/></g></svg></div></div></div>
+    <div class="sticker" id="sticker" role="button" tabindex="0" aria-label="Despegar el sticker"><div class="front" id="stFront"><img src="assets/img/nikkita-original.svg" alt="Nikkita, el cocodrilo de cuernos dorados" draggable="false"></div><div class="back-wrap" id="stBackWrap"><div class="back" id="stBack"><img src="assets/img/nikkita-original.svg" alt="" aria-hidden="true" draggable="false"></div></div></div>
   </div>
   </div>
   </div>
